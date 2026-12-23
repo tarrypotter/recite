@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>말씀 암송 · 한영 성경 암송</title>
+<meta name="description" content="한글·영어 성경 구절을 단계별로 외우는 암송 노트. 예배별 구절, 누적 암송 현황, 읽기·듣기, 빈칸·타이핑 연습, 타이핑·빈칸 채우기 테스트까지 이 기기에 저장됩니다.">
+<meta name="theme-color" id="metaTheme" content="#0b1a2b">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="말씀 암송">
+<meta name="application-name" content="말씀 암송">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<style>
+:root{
+  --navy:#0a1622; --navy2:#102235; --card:#132539; --card2:#172c42;
+  --ink:#efe7d6; --ink2:#cfd7df; --muted:#93a6b8; --dim:#71879b;
+  --gold:#d8b063; --gold2:#f0d9a1; --line:rgba(216,176,99,.20); --line2:var(--w8);
+  --ok:#7fd8a8; --bad:#ef8a80;
+  --r:20px; --fs:1;
+  /* 표면 틴트 — 테마마다 뒤집힌다 */
+  --w3:rgba(255,255,255,.03); --w35:rgba(255,255,255,.035); --w4:rgba(255,255,255,.04);
+  --w45:rgba(255,255,255,.045); --w5:rgba(255,255,255,.05); --w7:rgba(255,255,255,.07);
+  --w8:rgba(255,255,255,.08); --w9:rgba(255,255,255,.09); --w10:rgba(255,255,255,.10);
+  --w12:rgba(255,255,255,.12); --w14:rgba(255,255,255,.14); --w18:rgba(255,255,255,.18);
+  --shadow:0 10px 26px rgba(0,0,0,.28);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+/* 라이트 테마 — 기기 설정이 밝으면 자동, 설정 시트에서 직접 고를 수도 있다 */
+html[data-theme="light"]{
+  --navy:#f7f3ea; --navy2:#efe8da; --card:#fffdf8; --card2:#fffefb;
+  --ink:#211c14; --ink2:#3b372f; --muted:#655f55; --dim:#6f6a5f;
+  --gold:#a9782c; --gold2:#8a5f1e; --line:rgba(150,110,40,.26); --line2:rgba(60,45,20,.14);
+  --ok:#2c7a52; --bad:#bb4c41;
+  --w3:rgba(60,45,20,.03); --w35:rgba(60,45,20,.035); --w4:rgba(60,45,20,.04);
+  --w45:rgba(60,45,20,.045); --w5:rgba(60,45,20,.05); --w7:rgba(60,45,20,.07);
+  --w8:rgba(60,45,20,.08); --w9:rgba(60,45,20,.09); --w10:rgba(60,45,20,.10);
+  --w12:rgba(60,45,20,.12); --w14:rgba(60,45,20,.14); --w18:rgba(60,45,20,.18);
+  --shadow:0 6px 18px rgba(90,70,30,.08);
+  color-scheme:light;
+}
+html[data-theme="light"] body{
+  background:#f7f3ea;
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(216,176,99,.20), transparent 62%),
+    radial-gradient(90% 50% at 100% 0%, rgba(60,130,110,.14), transparent 72%),
+    linear-gradient(180deg,#fbf8f1 0%, #f7f3ea 42%, #f1ebde 100%);
+}
+html[data-fs="0"]{--fs:.9}
+html[data-fs="2"]{--fs:1.14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; background:var(--navy); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","SUIT",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.5; overscroll-behavior-y:none;
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(216,176,99,.13), transparent 60%),
+    radial-gradient(90% 50% at 100% 0%, rgba(40,90,80,.22), transparent 70%),
+    linear-gradient(180deg,#0b1929 0%, #0a1622 40%, #081120 100%);
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;font-size:16px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+/* ---------- 셸 ---------- */
+.app{max-width:520px;margin:0 auto;padding:calc(var(--sat) + 8px) 16px calc(96px + var(--sab));}
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 2px 14px;}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(160deg,#1b3a44,#122435);border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)}
+.mark svg{width:20px;height:20px;display:block}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:17px;letter-spacing:.2px;font-weight:800}
+.brand span{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+.topbar .spacer{flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:var(--w45);border:1px solid var(--line2);color:var(--ink2)}
+.iconbtn:active{transform:scale(.96);background:var(--w9)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- 공통 ---------- */
+.card{background:linear-gradient(170deg,var(--card),#11202f);border:1px solid var(--line2);
+  border-radius:var(--r);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.eyebrow{font-size:11.5px;letter-spacing:.9px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.h2{font-size:14px;font-weight:800;color:var(--ink2);letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.h2 .cnt{font-size:12px;color:var(--dim);font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:12.5px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 18px;
+  border-radius:14px;font-weight:700;font-size:15px;border:1px solid var(--line2);
+  background:var(--w5);color:var(--ink);transition:transform .12s ease, background .15s}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(160deg,#e8c987,#d3a24f);color:#241a08;border-color:#e6c686;
+  box-shadow:0 8px 20px rgba(216,176,99,.28)}
+.btn.soft{background:rgba(216,176,99,.12);border-color:var(--line);color:var(--gold2)}
+.btn.wide{width:100%}
+.btn.sm{min-height:40px;font-size:13.5px;padding:0 13px;border-radius:12px}
+.btn[disabled]{opacity:.45}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted);min-height:40px}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+
+/* ---------- 홈 ---------- */
+.hero{padding:20px 18px;margin-top:4px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(216,176,99,.22),transparent 65%)}
+.hero .ref{font-size:13px;color:var(--gold2);font-weight:700;margin-top:6px}
+.hero .line{margin-top:12px;font-size:18px;line-height:1.62;font-weight:600;letter-spacing:-.1px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .line.en{margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:500;-webkit-line-clamp:2}
+.hero .acts{display:flex;gap:8px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.stat{padding:13px 10px;text-align:center;border-radius:16px;background:var(--w35);
+  border:1px solid var(--line2)}
+.stat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.stat span{font-size:11px;color:var(--muted)}
+.stat b.gold{color:var(--gold2)}
+
+.sec{margin-top:24px}
+.sec-head{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.list{display:flex;flex-direction:column;gap:10px}
+.vcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:15px 15px;
+  border-radius:18px;background:linear-gradient(170deg,var(--card),#101f2e);border:1px solid var(--line2);
+  box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .12s ease,border-color .2s}
+.vcard:active{transform:scale(.985);border-color:var(--line)}
+.vcard .mid{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.vcard .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.3px;
+  color:var(--gold);background:rgba(216,176,99,.11);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.vcard .tag.mine{color:#9fd8ff;background:rgba(110,180,255,.1);border-color:rgba(110,180,255,.22)}
+.vcard .t{display:block;max-width:100%;font-size:15.5px;font-weight:800;margin-top:7px;letter-spacing:-.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard .r{display:block;max-width:100%;font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard .p{display:block;max-width:100%;font-size:12.5px;color:var(--dim);margin-top:6px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.vcard .side{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+.done-badge{font-size:10.5px;font-weight:800;color:var(--ok);background:rgba(127,216,168,.12);
+  border:1px solid rgba(127,216,168,.25);padding:3px 7px;border-radius:999px;white-space:nowrap}
+.done-badge.none{color:var(--dim);background:var(--w4);border-color:var(--line2)}
+.chev{color:var(--dim)}
+
+.notice{margin-top:18px;padding:13px 14px;border-radius:14px;background:var(--w3);
+  border:1px dashed var(--line2);font-size:12px;color:var(--dim);line-height:1.65}
+
+/* ---------- 언어 세그먼트 ---------- */
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--w5);
+  border:1px solid var(--line2)}
+.seg button{flex:1;min-height:38px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--muted);
+  transition:background .15s,color .15s}
+.seg button[aria-pressed="true"]{background:linear-gradient(170deg,#1d3247,#16283a);color:var(--ink);
+  box-shadow:0 3px 10px rgba(0,0,0,.3), inset 0 0 0 1px var(--line)}
+.seg.small button{min-height:34px;font-size:12.5px}
+
+/* ---------- 학습 화면 ---------- */
+.study-head{display:flex;align-items:flex-start;gap:10px;padding:4px 0 12px}
+.study-head .txt{min-width:0;flex:1}
+.study-head h1{font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.study-head .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.back{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--w5);border:1px solid var(--line2)}
+.back svg{width:20px;height:20px}
+.langwrap{margin-bottom:12px}
+.panel{padding:18px 16px}
+.verse-ko{font-size:21px;line-height:1.9;font-weight:600;letter-spacing:-.2px;word-break:keep-all}
+.verse-ko .no{font-size:12px;color:var(--gold);font-weight:800;vertical-align:super;margin-right:3px}
+.verse-en{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);
+  font-size:15.5px;line-height:1.75;color:var(--ink2);font-family:Georgia,"Times New Roman",serif;word-break:normal}
+.verse-en .no{font-size:11px;color:var(--gold);font-weight:700;vertical-align:super;margin-right:3px}
+.verse-en.solo{margin-top:0;padding-top:0;border-top:0;font-size:17px}
+.verline{margin-top:14px;font-size:11.5px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap}
+.verline span{border:1px solid var(--line2);padding:1px 7px;border-radius:6px}
+
+.speak-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.speak-row .btn{width:100%}
+.rate-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--dim)}
+.rate-row .seg{width:auto;flex:0 0 auto}
+.rate-row .seg button{min-height:30px;padding:0 12px;font-size:12px;flex:0 0 auto}
+.speak-note{margin-top:10px;font-size:12px;color:var(--gold2);background:rgba(216,176,99,.08);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.6}
+.spinning{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* 빈칸 */
+.lvl-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lvl-row .seg{flex:1}
+.blankline{font-size:21px;line-height:2.15;font-weight:600;letter-spacing:-.2px;word-break:keep-all}
+.blankline.en{font-size:17px;line-height:2.1;font-family:Georgia,serif;word-break:normal}
+.tok{white-space:pre-wrap}
+.blank{display:inline-block;margin:0 2px;padding:0 7px;min-width:26px;text-align:center;border-radius:7px;
+  background:rgba(216,176,99,.055);border-bottom:2px solid rgba(216,176,99,.5);
+  color:#cdaa6d;font-weight:800;font-size:.78em;letter-spacing:.10em;line-height:1.8;
+  vertical-align:baseline}
+.blank:active{transform:scale(.97);background:rgba(216,176,99,.18)}
+.blank.open{background:rgba(127,216,168,.15);border-bottom-color:rgba(127,216,168,.6);
+  color:#f2fff8;font-size:.95em;letter-spacing:0;animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}
+.blankbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line2)}
+.blankbar .prog{font-size:12px;color:var(--dim)}
+
+/* 배열 */
+.order-help{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.answer{min-height:88px;padding:12px;border-radius:16px;border:1px dashed rgba(216,176,99,.32);
+  background:rgba(216,176,99,.05);display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;
+  font-size:18px;line-height:1.5;font-weight:600}
+.answer .ph{color:var(--dim);font-size:12.5px;font-weight:600}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:9px 12px;border-radius:12px;background:linear-gradient(170deg,#1c3247,#152738);
+  border:1px solid var(--line2);font-size:15px;font-weight:600;line-height:1.3;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .12s,opacity .15s}
+.chip:active{transform:scale(.95)}
+.chip.used{opacity:.25;pointer-events:none;border-style:dashed}
+.chip.placed{background:rgba(127,216,168,.14);border-color:rgba(127,216,168,.4);color:#e9fff4}
+.chip.placed:active{transform:scale(.96)}
+.chip.wrong{animation:shake .32s;border-color:var(--bad);color:#ffd8d3;background:rgba(239,138,128,.16)}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.order-acts{display:flex;gap:8px;margin-top:14px}
+.done-box{margin-top:16px;padding:16px;border-radius:16px;text-align:center;
+  background:linear-gradient(170deg,rgba(127,216,168,.16),rgba(216,176,99,.1));
+  border:1px solid rgba(127,216,168,.32)}
+.done-box b{display:block;font-size:17px;margin-bottom:4px}
+.done-box p{font-size:12.5px;color:var(--ink2)}
+
+/* 기록 */
+.big{display:flex;align-items:center;gap:14px;padding:18px 16px}
+.big .num{font-size:34px;font-weight:900;letter-spacing:-1px;color:var(--gold2);line-height:1}
+.big .num small{font-size:14px;font-weight:800;color:var(--ink2);margin-left:2px}
+.big .lbl{font-size:12px;color:var(--muted);margin-top:6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.day{text-align:center;padding:9px 0 8px;border-radius:11px;background:var(--w35);
+  border:1px solid var(--line2);font-size:10.5px;color:var(--dim)}
+.day b{display:block;font-size:13px;color:var(--ink2);font-weight:700;margin-bottom:4px}
+.day .dot{width:7px;height:7px;border-radius:50%;background:var(--w12);margin:0 auto}
+.day.on{border-color:rgba(127,216,168,.4);background:rgba(127,216,168,.1)}
+.day.on .dot{background:var(--ok);box-shadow:0 0 8px rgba(127,216,168,.6)}
+.day.today{border-color:var(--line);background:rgba(216,176,99,.1)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:700}
+.dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dates span{font-size:11.5px;color:var(--ink2);background:var(--w5);border:1px solid var(--line2);
+  padding:3px 9px;border-radius:999px}
+
+/* 탭바 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + var(--sab));
+  background:linear-gradient(180deg,rgba(8,17,32,.72),rgba(8,17,32,.97) 45%);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2)}
+.tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px 6px;border-radius:12px;
+  color:var(--dim);font-size:10.5px;font-weight:700;letter-spacing:.1px}
+.tab svg{width:21px;height:21px}
+.tab[aria-selected="true"]{color:var(--gold2);background:rgba(216,176,99,.1)}
+.tab[aria-selected="true"] .dotmark{opacity:0}
+.tab .dotmark{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(88px + var(--sab));transform:translate(-50%,10px);z-index:80;
+  background:rgba(24,40,56,.97);border:1px solid var(--line);color:var(--ink);
+  padding:11px 16px;border-radius:13px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;box-shadow:0 12px 30px rgba(0,0,0,.45);max-width:86%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 480 UI/UX 보강 ============ */
+/* 활동 링 (099) */
+.ring{width:60px;height:60px;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .track{stroke:var(--w10)}
+.ring .bar{stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,.8,.2,1)}
+.ring .val{font-size:13px;font-weight:800;color:var(--gold2);letter-spacing:-.3px}
+.ring.done .val{color:#8fe3b4}
+
+/* 오늘 카드 */
+.today{display:flex;align-items:center;gap:14px;padding:16px 16px;margin-top:2px}
+.today .mid{flex:1;min-width:0}
+.today .bigtxt{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:3px;line-height:1.35}
+.today .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.flame{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 10px;border-radius:14px;
+  background:rgba(255,143,79,.10);border:1px solid rgba(255,143,79,.22);min-width:62px}
+.flame b{font-size:15px;font-weight:900;color:#ffb37a;letter-spacing:-.4px;line-height:1}
+.flame span{font-size:10px;color:#e8a279;font-weight:700}
+.flame .ico{font-size:17px;line-height:1;filter:grayscale(.15)}
+.card.big .flame{flex-direction:row;gap:5px;align-items:center;padding:5px 10px;min-width:auto;border-radius:999px}
+.card.big .flame .ico{font-size:13px}
+.card.big .flame b{font-size:13px}
+.card.big .flame span{font-size:10.5px}
+.flame.s1 .ico{transform:scale(.9)}
+.flame.s2 .ico{transform:scale(1.05)}
+.flame.s3 .ico{transform:scale(1.18);filter:drop-shadow(0 0 8px rgba(255,143,79,.65))}
+
+/* 말씀 종이 카드 (참고: YouVersion·Bible App 류의 말씀 카드 타이포) */
+.paper{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;
+  background:linear-gradient(175deg,#fbf6ec 0%,#f4ecdc 55%,#efe4d0 100%);
+  color:#2a2113;box-shadow:0 18px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 0 1px rgba(120,96,52,.10)}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 108% -10%, rgba(216,176,99,.22), transparent 62%),
+             radial-gradient(90% 60% at -10% 110%, rgba(120,96,52,.10), transparent 60%)}
+.paper:after{content:"”";position:absolute;right:14px;top:-6px;font-family:Georgia,serif;font-size:74px;
+  line-height:1;color:rgba(160,124,60,.16);pointer-events:none}
+.paper .pref{font-size:11.5px;font-weight:800;letter-spacing:.10em;color:#9a7736;text-transform:uppercase}
+.paper .pko{font-size:21px;line-height:1.86;font-weight:700;letter-spacing:-.35px;color:#241c10;
+  word-break:keep-all;margin-top:10px}
+.paper .pen{margin-top:12px;padding-top:12px;border-top:1px solid rgba(120,96,52,.16);
+  font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.72;color:#4b4030}
+.paper .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.paper .pmeta span{font-size:10.5px;font-weight:700;color:#7d6432;background:rgba(160,124,60,.10);
+  border:1px solid rgba(160,124,60,.18);padding:2px 7px;border-radius:6px}
+.paper .pacts{display:flex;gap:8px;margin-top:16px}
+.paper .pacts .btn{min-height:44px;font-size:14px}
+.paper .btn.p-on-paper{background:#241c10;color:#f7efdf;border-color:#241c10}
+.paper .btn.p-ghost{background:rgba(36,28,16,.06);border-color:rgba(36,28,16,.14);color:#4b4030}
+.grp{display:flex;align-items:baseline;gap:7px;margin:18px 2px 2px;font-size:12px;font-weight:800;
+  letter-spacing:.3px;color:var(--gold2)}
+.grp:first-child{margin-top:0}
+.grp span{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:0}
+
+/* 이어서 / 목록 카드 */
+.cont{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:12px;width:100%;text-align:left}
+.cont .mini-ring{width:38px;height:38px;flex:0 0 auto}
+.cont .mini-ring .val{font-size:10px}
+.vsteps{display:flex;gap:4px;align-items:center}
+.vsteps i{width:7px;height:7px;border-radius:50%;background:var(--w14);display:block}
+.vsteps i.on{background:var(--gold);box-shadow:0 0 6px rgba(216,176,99,.5)}
+.vsteps i.done{background:var(--ok);box-shadow:0 0 6px rgba(127,216,168,.5)}
+.vcard .bar-row{display:flex;align-items:center;gap:8px;margin-top:8px;width:100%}
+.vcard .bar-row .done-badge{margin-left:auto}
+.vbar{height:3px;border-radius:99px;background:var(--w8);overflow:hidden;margin-top:9px;width:100%;align-self:stretch}
+.vbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d8b063,#f0d9a1);
+  transition:width .5s ease}
+
+/* 미끄러지는 알약 탭 (039) */
+.tabbar .in{position:relative}
+.tabbar .pill{position:absolute;top:4px;bottom:4px;border-radius:14px;background:rgba(216,176,99,.14);
+  border:1px solid var(--line);transition:left .28s cubic-bezier(.3,.8,.2,1),width .28s cubic-bezier(.3,.8,.2,1);
+  pointer-events:none;opacity:0}
+.tabbar.ready .pill{opacity:1}
+.tab[aria-selected="true"]{background:none}
+
+/* 집중 모드 — 스크롤하면 접히는 헤더 (212·466) */
+.study-head{transition:padding .2s ease}
+.study-head.compact h1{font-size:14px;opacity:.85}
+.study-head.compact .meta{display:none}
+.study-head.compact .back{width:36px;height:36px;border-radius:11px}
+.study-head.compact{padding-bottom:6px}
+
+/* 읽어 주기 버튼 (476) */
+.playrow{display:flex;gap:9px;margin-top:14px}
+.play{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;
+  background:var(--w5);border:1px solid var(--line2);text-align:left}
+.play .circ{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(160deg,#f0d9a1,#d3a24f);color:#241a08;box-shadow:0 6px 16px rgba(216,176,99,.3)}
+.play .circ svg{width:16px;height:16px}
+.play .txt b{display:block;font-size:13px;font-weight:800}
+.play .txt span{font-size:11px;color:var(--muted)}
+.play.on{border-color:rgba(216,176,99,.5);background:rgba(216,176,99,.10)}
+.wave{display:flex;gap:2px;align-items:flex-end;height:14px}
+.wave i{width:2.5px;background:currentColor;border-radius:2px;opacity:.85;animation:wv .9s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}
+.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:4px}50%{height:14px}}
+
+/* 따라 읽기 하이라이트 (368) */
+.paper .s{transition:background-color .25s, color .25s;border-radius:5px;padding:1px 2px;margin:0 -2px}
+.paper .s.on{background:rgba(216,176,99,.30);color:#1b1408}
+.paper .vs{font-size:11.5px;font-weight:800;color:#9a7736;vertical-align:super;margin-right:4px;letter-spacing:0}
+.paper .vsp{display:block;height:9px;line-height:0}
+
+/* 한·영 모드 — 절마다 한글 바로 밑에 영어 */
+.paper .vpairs{margin-top:12px}
+.paper .vpair{padding:13px 0;border-bottom:1px solid rgba(120,96,52,.14)}
+.paper .vpair:first-child{padding-top:0}
+.paper .vpair:last-child{border-bottom:0;padding-bottom:0}
+.paper .vpk{font-size:20px;line-height:1.8;font-weight:700;letter-spacing:-.35px;color:#241c10;word-break:keep-all}
+.paper .vpk .vnum{display:inline-block;min-width:1.35em;font-size:11.5px;font-weight:900;color:#9a7736;letter-spacing:0;margin-right:2px}
+.paper .vpe{margin-top:7px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.7;color:#57493a;word-break:normal}
+@media (max-width:400px){.paper .vpk{font-size:18.5px}.paper .vpe{font-size:13.5px}}
+
+/* 빈칸 — 종이 위 버전 */
+.paper .blank{background:transparent;border-radius:0;border-bottom:2.5px solid rgba(146,108,42,.5);color:#9a7736}
+.paper .blank.open{background:rgba(70,130,95,.13);border-radius:6px;border-bottom-color:rgba(70,130,95,.55);color:#1d3b2a}
+.blurbar{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(120,96,52,.16)}
+.blurbar .pg{font-size:11.5px;font-weight:700;color:#8a6a2f}
+.blurbar .btn{background:rgba(120,96,52,.08);border-color:rgba(120,96,52,.22);color:#5a4a2c}
+.blurbar .track{flex:1;height:4px;border-radius:99px;background:rgba(120,96,52,.16);overflow:hidden}
+.blurbar .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c79a4a,#d8b063)}
+
+/* 단계 칩 */
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps button{flex:1;min-height:40px;border-radius:12px;font-size:12.5px;font-weight:800;
+  background:var(--w45);border:1px solid var(--line2);color:var(--muted)}
+.steps button[aria-pressed="true"]{background:rgba(216,176,99,.14);border-color:var(--line);color:var(--gold2)}
+.steps button b{font-size:13px}
+
+
+/* ---------- 누적 암송 현황 대시보드 ---------- */
+.dash{padding:18px 16px 16px;margin-top:4px}
+.dash-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+.dash-num{font-size:31px;font-weight:900;letter-spacing:-1.2px;line-height:1;color:var(--ink)}
+.dash-num span{font-size:15px;font-weight:800;color:var(--dim);letter-spacing:0}
+.dash-num em{font-size:12px;font-style:normal;font-weight:800;color:var(--muted);margin-left:2px}
+.dbar{height:7px;border-radius:99px;background:var(--w8);overflow:hidden;margin-top:15px}
+.dbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4963f,#f0d9a1);
+  transition:width .6s cubic-bezier(.22,.8,.2,1)}
+.dash .stats{margin-top:13px;gap:8px}
+.dash .stat{padding:11px 8px}
+.dash .stat b{font-size:18px}
+.dash .stat b small{font-size:11px;font-weight:800;color:var(--dim);margin-left:1px;letter-spacing:0}
+.dash .stat.today-on b{color:var(--ok)}
+
+/* ---------- 예배 구분 필터 칩 ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fchip{display:inline-flex;align-items:center;gap:5px;min-height:37px;padding:0 11px;border-radius:999px;
+  background:var(--w45);border:1px solid var(--line2);color:var(--ink2);
+  font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;transition:transform .12s,background .15s}
+.fchip:active{transform:scale(.96)}
+.fchip b{font-size:10.5px;font-weight:800;color:var(--dim);background:var(--w7);
+  border-radius:999px;padding:1px 5px;min-width:17px;text-align:center}
+.fchip[aria-pressed="true"]{background:rgba(216,176,99,.16);border-color:rgba(216,176,99,.45);color:var(--gold2)}
+.fchip[aria-pressed="true"] b{color:#2b1e07;background:var(--gold2)}
+
+/* ---------- 타이핑 연습 · 테스트 ---------- */
+.typebar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.typebar .seg{flex:1}
+.tline{font-size:20px;line-height:1.9;font-weight:600;letter-spacing:-.2px;word-break:keep-all;margin-top:12px}
+.paper .tline{font-size:20px;line-height:1.9;font-weight:700;color:#241c10}
+.tline.en,.paper .tline.en{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.8;word-break:normal}
+.tline .ch{transition:color .08s,background-color .08s;border-radius:3px}
+.tline .ch.ok{color:#8fe3b4}
+.tline .ch.bad{color:#ffd3cd;background:rgba(239,138,128,.22);text-decoration:line-through}
+.tline .ch.pend{color:rgba(239,231,214,.75)}
+.paper .tline .ch.ok{color:#1f7a4d}
+.paper .tline .ch.bad{color:#a5433a;background:rgba(200,80,70,.13);text-decoration:line-through}
+.paper .tline .ch.pend{color:#463a25}
+.tline.hints{letter-spacing:.02em;color:#7a6437}
+.paper .tline.hints{color:#9a7736}
+.tline.blind{font-size:14px;font-weight:600;line-height:1.6;color:var(--dim)}
+.tinput{width:100%;margin-top:14px;min-height:62px;padding:13px 14px;border-radius:14px;
+  background:var(--w7);border:1px solid var(--line);color:var(--ink);
+  font-size:17px;line-height:1.6;resize:none;font-family:inherit;overflow:hidden}
+.paper .tinput{background:rgba(255,255,255,.6);border:1px solid rgba(120,96,52,.28);color:#241c10}
+.tinput:focus{outline:none;border-color:rgba(216,176,99,.55)}
+.paper .tinput:focus{border-color:#b98f43;background:#fffdf7}
+.tacts{display:flex;gap:8px;margin-top:12px}
+.tacts .btn{flex:1}
+.tprog{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:11.5px;color:#8a6a2f;font-weight:700}
+.tprog .track{flex:1;height:4px;border-radius:99px;background:rgba(120,96,52,.16);overflow:hidden}
+.tprog .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c79a4a,#d8b063);transition:width .2s}
+.extra{font-size:11.5px;color:#a5433a;font-weight:800}
+
+/* 점수 · 결과 */
+.score{text-align:center;padding:22px 18px}
+.score .pct{font-size:46px;font-weight:900;letter-spacing:-2px;color:var(--gold2);line-height:1;margin-top:10px}
+.score .pct small{font-size:17px;font-weight:800;margin-left:2px}
+.score .lbl{font-size:12.5px;color:var(--muted);margin-top:9px}
+.linerow{display:flex;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line2);font-size:12.5px;text-align:left}
+.linerow:last-child{border-bottom:0}
+.linerow .no{color:var(--gold);font-weight:800;flex:0 0 auto;min-width:34px}
+.linerow .tx{color:var(--ink2);flex:1;min-width:0;word-break:keep-all}
+.linerow .pc{font-weight:800;color:var(--ink2);flex:0 0 auto}
+.linerow .pc.ok{color:var(--ok)}
+.linerow .pc.bad{color:var(--bad)}
+.wrongbox{margin-top:12px;padding:12px 13px;border-radius:13px;background:rgba(239,138,128,.07);
+  border:1px solid rgba(239,138,128,.2);font-size:12.5px;color:var(--ink2);line-height:1.75;text-align:left}
+.wrongbox b{color:#ffc9c2}
+.wrongbox .hit{color:#ffd3cd;font-weight:800;background:rgba(239,138,128,.2);border-radius:4px;padding:0 2px}
+.wrongbox .lbl{color:var(--gold);font-weight:800;font-size:11.5px}
+
+/* 빈칸 테스트 입력 */
+.binput{display:inline-block;margin:0 2px;padding:3px 6px;min-width:30px;border-radius:7px;
+  background:rgba(216,176,99,.10);border:1px solid rgba(160,124,60,.45);border-bottom-width:2px;
+  color:#241c10;font-size:16px;line-height:1.5;text-align:center;font-family:inherit;font-weight:700}
+.binput:focus{outline:none;border-color:#a87f34;background:#fffdf7}
+.binput.ok{background:rgba(70,130,95,.16);border-color:rgba(70,130,95,.6);color:#1d3b2a}
+.binput.bad{background:rgba(200,80,70,.14);border-color:rgba(200,80,70,.55);text-decoration:line-through;color:#8d352c}
+
+/* 축하 */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+/* ============ 보기 설정 시트 · 테마 · 가독성 ============ */
+/* 바텀 시트 (336) — 화면 아래에서 올라오고 바로 반영 (289) */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,10,18,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-wrap.show{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:520px;background:linear-gradient(180deg,#152a3e,#0e1d2d);
+  border-radius:22px 22px 0 0;border-top:1px solid var(--line);
+  padding:10px 16px calc(20px + var(--sab));max-height:86dvh;overflow:auto;
+  transform:translateY(18px);transition:transform .26s cubic-bezier(.22,.8,.2,1)}
+.sheet-wrap.show .sheet{transform:none}
+.sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--w18);margin:4px auto 12px}
+.sheet-head{display:flex;align-items:center;gap:8px}
+.sheet-head h3{font-size:16px;font-weight:800;flex:1;letter-spacing:-.2px}
+.sheet .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.55}
+.xbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--w5);border:1px solid var(--line2);color:var(--muted);font-size:15px;font-weight:800}
+.slabel{margin-top:20px;font-size:11.5px;font-weight:800;letter-spacing:.7px;color:var(--gold);text-transform:uppercase}
+.themegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.topt{min-height:78px;border-radius:14px;border:1px solid var(--line2);background:var(--w4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  font-size:12px;font-weight:800;color:var(--muted);transition:background .15s,border-color .15s,color .15s}
+.topt:active{transform:scale(.98)}
+.topt[aria-checked="true"]{border-color:rgba(216,176,99,.55);background:rgba(216,176,99,.12);color:var(--gold2)}
+.topt .sw{width:34px;height:22px;border-radius:7px;position:relative;overflow:hidden;
+  border:1px solid var(--line2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.topt .sw.auto{background:linear-gradient(90deg,#12233a 0 50%,rgba(120,96,52,.45) 50% 51.5%,#fffaf0 51.5% 100%)}
+.topt .sw.light{background:#fffaf0}
+.topt .sw.dark{background:#12233a}
+.topt .sw i{position:absolute;left:5px;right:5px;bottom:6px;height:2px;border-radius:2px;background:rgba(150,120,60,.55);display:block}
+.topt .sw.auto i{background:linear-gradient(90deg,#e6cd95 50%,#a9782c 50%)}
+.topt .sw.light i{background:#c9a25c}
+.topt .sw.dark i{background:#e6cd95}
+#segFs{margin-top:10px}
+.fsprev{margin-top:12px;padding:13px 14px;border-radius:13px;background:var(--w4);border:1px solid var(--line2)}
+.fsprev p{font-size:calc(15px * var(--fs));line-height:1.8;color:var(--ink2);word-break:keep-all}
+.fsprev .r{display:block;font-size:calc(11px * var(--fs));font-weight:800;color:var(--gold);letter-spacing:.4px;margin-bottom:5px}
+
+/* 스켈레톤 (439) */
+.skel{display:flex;flex-direction:column;gap:10px}
+.vcard.sk{pointer-events:none;box-shadow:none}
+.skl{display:block;height:11px;border-radius:6px;background:var(--w8);position:relative;overflow:hidden}
+.skl:after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,var(--w12),transparent);animation:shim 1.4s infinite}
+@keyframes shim{100%{transform:translateX(100%)}}
+.skl.w40{width:40%;height:9px}
+.skl.w60{width:60%;margin-top:8px}
+.skl.w80{width:80%;margin-top:8px;height:13px}
+.skl.dot{width:16px;height:16px;border-radius:50%}
+
+/* 빈 상태 (440) */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;
+  padding:28px 20px;border-radius:18px;border:1px dashed var(--line2);background:var(--w3)}
+.empty .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;
+  background:rgba(216,176,99,.10);border:1px solid var(--line);color:var(--gold2)}
+.empty .ico svg{width:24px;height:24px}
+.empty b{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.empty p{font-size:12.5px;color:var(--muted);line-height:1.65;max-width:280px}
+.mini-flame{font-size:12px;margin-right:1px;filter:drop-shadow(0 0 5px rgba(255,143,79,.5))}
+
+/* 글자 크기 설정이 본문에 반영된다 */
+.verse-ko{font-size:calc(21px * var(--fs))}
+.verse-en{font-size:calc(15.5px * var(--fs))}
+.verse-en.solo{font-size:calc(17px * var(--fs))}
+.paper .pko{font-size:calc(21px * var(--fs))}
+.paper .pen{font-size:calc(15px * var(--fs))}
+.paper .vpk{font-size:calc(20px * var(--fs))}
+.paper .vpe{font-size:calc(14.5px * var(--fs))}
+.blankline{font-size:calc(21px * var(--fs))}
+.blankline.en{font-size:calc(17px * var(--fs))}
+.tline{font-size:calc(20px * var(--fs))}
+.tline.en{font-size:calc(17px * var(--fs))}
+@media (max-width:400px){
+  .paper .vpk{font-size:calc(18.5px * var(--fs))}
+  .paper .vpe{font-size:calc(13.5px * var(--fs))}
+}
+/* 절 번호는 왼쪽 홈에 고정폭으로 — 본문 첫 글자가 줄마다 맞도록 */
+.paper .vs,.paper .vpk .vnum{font-variant-numeric:tabular-nums;margin-right:5px}
+.paper .vnum{min-width:1.55em;text-align:right}
+.fchip{min-height:40px}
+
+/* 더 움직이지 않기 (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .spinning{animation:none;opacity:.85}
+}
+
+/* ============ 설교로 채우는 성경 ============ */
+.seg.scroll{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-start}
+.seg.scroll::-webkit-scrollbar{display:none}
+.seg.scroll button{flex:0 0 auto;min-width:76px;padding:0 12px}
+.bhome{display:flex;align-items:center;gap:12px;padding:14px 15px;margin-top:12px;width:100%;text-align:left}.bhome .mid{flex:1;min-width:0}
+.bhome .eb{display:block;font-size:10.5px;font-weight:800;letter-spacing:.7px;color:var(--gold);text-transform:uppercase}
+.bhome .ring .val{font-size:10.5px;letter-spacing:-.2px}
+.bhome b{display:block;font-size:14.5px;font-weight:800;margin-top:5px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.bhome p{font-size:11.5px;color:var(--muted);margin-top:3px}
+.bhome:active{transform:scale(.99)}
+/* 구절 찾기 (급한 검색 — 갓피플성경식 문구 데이타) */
+.search{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 12px;
+  height:46px;border-radius:14px;background:var(--w4);border:1px solid var(--line2);transition:border-color .15s,background .15s}
+.search .sic{width:17px;height:17px;color:var(--dim);flex:0 0 auto}
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--ink);
+  font-size:16px;font-weight:600;letter-spacing:-.1px;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-decoration{display:none}
+.search input::placeholder{color:var(--dim);font-weight:500;letter-spacing:0}
+.search:focus-within{border-color:rgba(216,176,99,.55);background:var(--w7)}
+.qclear{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--w12);color:var(--ink2);font-size:15px;font-weight:800;line-height:1}
+html[data-theme="light"] .search{background:#fffefb;border-color:rgba(60,45,20,.16)}
+html[data-theme="light"] .search:focus-within{background:#fff}
+.tsplit{margin-top:14px}
+.tsplit:first-of-type{margin-top:10px}
+.tsplit .thead{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.tsplit .thead span{font-size:11px;font-weight:700;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums}
+.tbar{height:7px;border-radius:99px;background:var(--w8);overflow:hidden;margin-top:7px}
+.tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4963f,#f0d9a1);transition:width .6s}
+.tsplit .tsub{font-size:11.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.reps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.reps span{font-size:11.5px;font-weight:700;color:var(--gold2);background:rgba(216,176,99,.10);
+  border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.bk-grp{margin-top:12px;border:1px solid var(--line2);border-radius:16px;background:var(--w3);padding:2px 13px 6px}
+.bk-grp summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:12px 0;font-size:13px;font-weight:800;cursor:pointer}
+.bk-grp summary::-webkit-details-marker{display:none}
+.bk-grp summary span{font-size:11px;font-weight:700;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums}
+.bk-grp summary:after{content:"⌄";font-size:13px;color:var(--dim);transition:transform .2s;margin-left:4px}
+.bk-grp[open] summary:after{transform:rotate(180deg)}
+.bkrow{display:flex;align-items:center;gap:9px;padding:7px 1px;border-top:1px solid var(--line2);font-size:12.5px}
+.bkrow .nm{flex:0 0 84px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkrow .barb{flex:1;min-width:40px;height:6px;border-radius:99px;background:var(--w8);overflow:hidden}
+.bkrow .barb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c4963f,#f0d9a1)}
+.bkrow .mt{flex:0 0 auto;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.bkrow.off .nm{color:var(--dim);font-weight:600}
+.bstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bstat div{padding:11px 6px;border-radius:14px;background:var(--w4);border:1px solid var(--line2);text-align:center}
+.bstat b{display:block;font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.bstat b small{font-size:10px;font-weight:700;color:var(--dim);margin-left:1px}
+.bstat span{font-size:10.5px;color:var(--muted)}
+.bsay{margin-top:12px;font-size:12px;line-height:1.7;color:var(--muted);text-align:center}
+
+/* 설정 — 기록 관리 · 업데이트 내역 */
+.verpill{display:inline-block;margin-left:6px;font-size:10.5px;letter-spacing:0;color:var(--gold2);
+  background:rgba(216,176,99,.12);border:1px solid var(--line);border-radius:999px;padding:2px 8px;text-transform:none}
+.setacts{display:flex;gap:8px;margin-top:10px}
+.btn.danger{color:#ef9a90;border-color:rgba(239,138,128,.30);background:rgba(239,138,128,.08)}
+html[data-theme="light"] .btn.danger{color:#a5433a;border-color:rgba(200,80,70,.28);background:rgba(200,80,70,.07)}
+.chg{border:1px solid var(--line2);border-radius:13px;background:var(--w4);padding:0 12px;margin-top:8px}
+.chg summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:11px 0;font-size:12.5px;font-weight:800;cursor:pointer}
+.chg summary::-webkit-details-marker{display:none}
+.chg summary b{font-size:12.5px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.chg summary span{font-size:10.5px;color:var(--dim);font-weight:700;margin-left:auto}
+.chg summary:after{content:"⌄";font-size:13px;color:var(--dim);margin-left:6px;transition:transform .2s}
+.chg[open] summary:after{transform:rotate(180deg)}
+.chg ul{margin:0 0 12px;padding-left:15px;display:flex;flex-direction:column;gap:5px}
+.chg li{font-size:12px;line-height:1.62;color:var(--ink2)}
+
+/* ---- 라이트 테마 컴포넌트 보정 ---- */
+html[data-theme="light"] .card{background:linear-gradient(170deg,#fffefb,#fbf7ee);box-shadow:var(--shadow)}
+html[data-theme="light"] .vcard{background:linear-gradient(170deg,#fffefb,#fbf7ee);box-shadow:0 4px 14px rgba(90,70,30,.07)}
+html[data-theme="light"] .hero:before{background:radial-gradient(circle,rgba(216,176,99,.28),transparent 65%)}
+html[data-theme="light"] .mark{background:linear-gradient(160deg,#fdf6e6,#f0e2c6);border-color:var(--line);
+  box-shadow:0 3px 10px rgba(90,70,30,.12), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .mark svg path{stroke:#8a5f1e}
+html[data-theme="light"] .seg button[aria-pressed="true"]{background:linear-gradient(170deg,#fffdf8,#f4ecdc);
+  color:#211c14;box-shadow:0 2px 6px rgba(90,70,30,.10), inset 0 0 0 1px rgba(150,110,40,.22)}
+html[data-theme="light"] .chip{background:linear-gradient(170deg,#fffdf8,#f5eddd);box-shadow:0 3px 9px rgba(90,70,30,.08)}
+html[data-theme="light"] .chip.placed{color:#1d3b2a}
+html[data-theme="light"] .chip.wrong{color:#8d352c;background:rgba(200,80,70,.12)}
+html[data-theme="light"] .chip.used{opacity:.35}
+html[data-theme="light"] .tabbar{background:linear-gradient(180deg,rgba(251,248,241,.80),rgba(251,248,241,.97) 45%);
+  border-top-color:rgba(60,45,20,.12)}
+html[data-theme="light"] .tabbar .pill{background:rgba(216,176,99,.22)}
+html[data-theme="light"] .toast{background:rgba(255,253,248,.98);border-color:rgba(60,45,20,.14);color:#211c14;
+  box-shadow:0 10px 26px rgba(90,70,30,.18)}
+html[data-theme="light"] .sheet{background:linear-gradient(180deg,#fffdf8,#f6f0e3)}
+html[data-theme="light"] .sheet-wrap{background:rgba(60,45,20,.28)}
+html[data-theme="light"] .vsteps i{background:rgba(60,45,20,.18)}
+html[data-theme="light"] .vbar,html[data-theme="light"] .dbar,html[data-theme="light"] .blurbar .track,
+html[data-theme="light"] .tprog .track{background:rgba(60,45,20,.10)}
+html[data-theme="light"] .ring .track{stroke:rgba(60,45,20,.12)}
+html[data-theme="light"] .ring.done .val{color:#2c7a52}
+html[data-theme="light"] .paper{box-shadow:0 12px 30px rgba(90,70,30,.16), inset 0 1px 0 rgba(255,255,255,.9),
+  inset 0 0 0 1px rgba(120,96,52,.16)}
+html[data-theme="light"] .paper .blank{color:#9a7736}
+html[data-theme="light"] .paper .blank.open{color:#1d3b2a}
+html[data-theme="light"] .blank{color:#8a6420}
+html[data-theme="light"] .blank.open{color:#1d3b2a;background:rgba(70,130,95,.16)}
+html[data-theme="light"] .tline .ch.ok{color:#1f7a4d}
+html[data-theme="light"] .tline .ch.bad{color:#a5433a;background:rgba(200,80,70,.13)}
+html[data-theme="light"] .tline .ch.pend{color:#7a7266}
+html[data-theme="light"] .tinput{background:rgba(255,255,255,.75);border-color:rgba(60,45,20,.16);color:#211c14}
+html[data-theme="light"] .binput{color:#211c14}
+html[data-theme="light"] .wrongbox b{color:#a5433a}
+html[data-theme="light"] .wrongbox .hit{color:#8d352c;background:rgba(200,80,70,.16)}
+html[data-theme="light"] .flame{background:rgba(230,120,40,.10);border-color:rgba(200,110,40,.28)}
+html[data-theme="light"] .flame b{color:#a9521a}
+html[data-theme="light"] .flame span{color:#8a5a2c}
+html[data-theme="light"] .date-badge,html[data-theme="light"] .done-badge.none{color:var(--dim)}
+html[data-theme="light"] .skl{background:rgba(60,45,20,.09)}
+html[data-theme="light"] .skl:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+html[data-theme="light"] .btn.primary{background:linear-gradient(160deg,#e8c987,#cfa04e);color:#241a08;border-color:#dfbc7a;
+  box-shadow:0 6px 16px rgba(180,140,60,.28)}
+html[data-theme="light"] .tbar,html[data-theme="light"] .barb{background:rgba(60,45,20,.10)}
+html[data-theme="light"] .play .circ{color:#241a08}
+html[data-theme="light"] .play{box-shadow:0 2px 8px rgba(90,70,30,.06)}
+html[data-theme="light"] .empty .ico{color:#8a5f1e}
+html[data-theme="light"] .brand span{color:#6a6459}
+
+</style>
+<script>
+/* 첫 페인트 전에 테마를 정해 깜박임을 막는다 (기기 맞춤 기본) */
+(function () {
+  try {
+    var v = JSON.parse(localStorage.getItem('recite.v1') || '{}') || {};
+    var t = v.theme || 'system';
+    var dark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (t === 'light') dark = false;
+    var fs = (v.fs === 0 || v.fs === 1 || v.fs === 2) ? v.fs : 1;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-fs', String(fs));
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 홈 ============ -->
+  <section id="screen-home">
+    <header class="topbar">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 6.2C9.9 4.9 7.4 4.3 4.6 4.4v13.2c2.8-.1 5.3.5 7.4 1.8 2.1-1.3 4.6-1.9 7.4-1.8V4.4c-2.8-.1-5.3.5-7.4 1.8Z" stroke="#e6cd95" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.2v13.2" stroke="#e6cd95" stroke-width="1.5"/></svg>
+      </span>
+      <span class="brand"><b>말씀 암송</b><span>한글 · English · 한·영</span></span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="btnSettings" aria-label="설정" aria-haspopup="dialog" aria-controls="setWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+      </button>
+    </header>
+
+    <div id="dash"></div>
+    <div id="continueCard"></div>
+    <div id="bibleCard"></div>
+
+    <div class="sec">
+      <div class="sec-head"><p class="h2">암송 구절 <span class="cnt" id="listCount"></span></p></div>
+      <div class="search">
+        <svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg>
+        <input id="qSearch" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder="구절·본문 찾기 · 예) 마태 6" aria-label="구절 검색">
+        <button class="qclear" id="qClear" aria-label="검색 지우기" hidden>&times;</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="예배 구분"></div>
+      <div class="list" id="list"></div>
+    </div>
+
+    <p class="notice">세종월드교회 설교 본문(개역개정 · NIV)을 설교 순서대로 담았어요. 예배 구분으로 골라 보고, 배움·채움·익힘·확인 네 단계로 익혀 보세요.</p>
+  </section>
+
+  <!-- ============ 학습 ============ -->
+  <section id="screen-study" hidden>
+    <div class="study-head">
+      <button class="back" id="btnBack" aria-label="목록으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="txt"><h1 id="sTitle">—</h1><p class="meta" id="sMeta"></p></div>
+    </div>
+
+    <div class="langwrap">
+      <div class="seg" id="segLang" role="group" aria-label="언어 선택">
+        <button data-lang="ko" aria-pressed="false">한글</button>
+        <button data-lang="en" aria-pressed="false">English</button>
+        <button data-lang="both" aria-pressed="false">한·영</button>
+      </div>
+    </div>
+
+    <div id="modeBody"></div>
+  </section>
+
+  <!-- ============ 설교로 채우는 성경 ============ -->
+  <section id="screen-bible" hidden>
+    <div class="study-head">
+      <button class="back" id="btnBack3" aria-label="목록으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="txt"><h1>설교로 채우는 성경</h1><p class="meta">설교 본문이 성경 66권을 얼마나 채웠을까</p></div>
+    </div>
+    <div id="bibleBody"></div>
+  </section>
+
+</div>
+
+<!-- 학습 모드 탭바 -->
+<nav class="tabbar" id="tabbar" hidden aria-label="암송 모드">
+  <div class="in" role="tablist">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="tab" data-mode="read" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6 4.7 8.4 4.6 10.5 5.4c.9.3 1.2.9 1.2 1.8v11c0-.9-.3-1.5-1.2-1.8C8.4 15.6 6 15.7 4 16.5v-11ZM20 5.5c-2-.8-4.4-.9-6.5-.1-.9.3-1.2.9-1.2 1.8v11c0-.9.3-1.5 1.2-1.8 2.1-.8 4.5-.7 6.5.1v-11Z"/></svg>
+      <span>읽기</span><i class="dotmark"></i>
+    </button>
+    <button class="tab" data-mode="blank" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h7M4 12h4M4 16h7M15 8h5M15 12h3M15 16h5"/></svg>
+      <span>빈칸</span><i class="dotmark"></i>
+    </button>
+    <button class="tab" data-mode="type" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h9M5 17h12"/><path d="M18.5 10.5 20 12l-1.5 1.5"/></svg>
+      <span>타이핑</span><i class="dotmark"></i>
+    </button>
+    <button class="tab" data-mode="test" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17"/><path d="M9 12.5l2 2 4-4.5"/></svg>
+      <span>테스트</span><i class="dotmark"></i>
+    </button>
+    <button class="tab" data-mode="log" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.2"/></svg>
+      <span>기록</span><i class="dotmark"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- 보기 설정 시트 (테마 · 글자 크기) -->
+<div class="sheet-wrap" id="setWrap" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h3 id="setTitle">설정</h3>
+      <button class="xbtn" id="setClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="sub">고른 값은 이 기기에 저장되고, 바로 반영돼요.</p>
+
+    <p class="slabel">화면 테마</p>
+    <div class="themegrid" role="radiogroup" aria-label="화면 테마">
+      <button class="topt" role="radio" data-themeopt="system" aria-checked="true">
+        <span class="sw auto" aria-hidden="true"><i></i></span>기기 맞춤
+      </button>
+      <button class="topt" role="radio" data-themeopt="light" aria-checked="false">
+        <span class="sw light" aria-hidden="true"><i></i></span>라이트
+      </button>
+      <button class="topt" role="radio" data-themeopt="dark" aria-checked="false">
+        <span class="sw dark" aria-hidden="true"><i></i></span>다크
+      </button>
+    </div>
+
+    <p class="slabel">본문 글자 크기</p>
+    <div class="seg" id="segFs" role="group" aria-label="본문 글자 크기">
+      <button data-fs="0" aria-pressed="false">작게</button>
+      <button data-fs="1" aria-pressed="true">보통</button>
+      <button data-fs="2" aria-pressed="false">크게</button>
+    </div>
+    <div class="fsprev"><span class="r">미리보기 · 시편 23:1</span><p>여호와는 나의 목자시니 내게 부족함이 없으리로다</p></div>
+
+    <p class="slabel">기록 관리</p>
+    <div class="setacts">
+      <button class="btn sm grow" id="btnBackup">기록 내보내기</button>
+      <button class="btn sm grow danger" id="btnResetAll">기록 지우기</button>
+    </div>
+    <p class="sub" style="margin-top:8px">암송 기록·단계·점수를 파일로 보관하거나 이 기기에서 지울 수 있어요. 구절 본문은 그대로예요.</p>
+
+    <p class="slabel">업데이트 내역 <span class="verpill" id="appVer">v1.4.6</span></p>
+    <div id="chgList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS = 'recite.v1';
+  var DEFAULT = { lang: 'both', level: 1, mode: 'read', lastId: null, rate: 1,
+    typeHint: 'show', testType: 'type', testLevel: 1, filter: 'all',
+    theme: 'system', fs: 1,
+    records: {}, steps: {}, hide: {}, edits: {}, custom: [], scores: {} };
+
+  var S = load();
+  var base = [];        /* verses.json 원본 */
+  var verses = [];      /* 병합 결과 */
+  var current = null;   /* 학습 중인 구절 */
+  var ui = { revealed: new Set(), showAll: false, order: null, speechOn: false };
+
+  /* ---------------- 저장 ---------------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT));
+      var v = JSON.parse(raw) || {};
+      var out = JSON.parse(JSON.stringify(DEFAULT));
+      ['lang', 'level', 'mode', 'rate', 'typeHint', 'testType', 'testLevel', 'filter'].forEach(function (k) { if (v[k] !== undefined) out[k] = v[k]; });
+      if (v.scores && typeof v.scores === 'object') out.scores = v.scores;
+      if (out.mode === 'order') { out.mode = 'test'; out.testType = 'order'; }   /* 예전 '배열' 탭 → 테스트 안의 문장 배열 */
+      if (typeof v.lastId === 'string') out.lastId = v.lastId;
+      if (v.theme === 'light' || v.theme === 'dark' || v.theme === 'system') out.theme = v.theme;
+      if (v.fs === 0 || v.fs === 1 || v.fs === 2) out.fs = v.fs;
+      if (v.records && typeof v.records === 'object') out.records = v.records;
+      if (v.hide && typeof v.hide === 'object') out.hide = v.hide;
+      if (v.steps && typeof v.steps === 'object') out.steps = v.steps;
+      if (v.edits && typeof v.edits === 'object') out.edits = v.edits;
+      if (Array.isArray(v.custom)) out.custom = v.custom;
+      return out;
+    } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
+  }
+  var saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+    }, 120);
+  }
+
+  /* ---------------- 테마 · 보기 설정 ---------------- */
+  var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function resolvedTheme() {
+    if (S.theme === 'light') return 'light';
+    if (S.theme === 'dark') return 'dark';
+    return (mqDark && mqDark.matches) ? 'dark' : 'light';
+  }
+  function applyTheme() {
+    var r = resolvedTheme();
+    document.documentElement.setAttribute('data-theme', r);
+    var mt = document.getElementById('metaTheme');
+    if (mt) mt.setAttribute('content', r === 'dark' ? '#0b1a2b' : '#f7f3ea');
+    var opts = document.querySelectorAll('[data-themeopt]');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].setAttribute('aria-checked', opts[i].getAttribute('data-themeopt') === S.theme ? 'true' : 'false');
+    }
+  }
+  function applyFs() {
+    document.documentElement.setAttribute('data-fs', String(S.fs));
+    var bs = document.querySelectorAll('#segFs button');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', Number(bs[i].getAttribute('data-fs')) === S.fs ? 'true' : 'false');
+    }
+  }
+  var APP_VER = '1.4.6';
+  var CHANGELOG = [
+    { v: '1.4.6', d: '2026.12.21', items: [
+      '‘사자 굴에 들어갈지라도(13)’ 설교를 12월 26일 토요예배로 옮기고 목록 맨 위에 올렸어요.'
+    ] },
+    { v: '1.4.5', d: '2026.12.20', items: [
+      '다음 주 예배 설교 3편(성탄절예배 ‘복음’·목요예배 ‘양과 염소(3)’·수요예배 ‘이어지는 왕들의 죄 i (53)’)을 더했어요.'
+    ] },
+    { v: '1.4.4', d: '2026.12.20', items: [
+      '설교 ‘지금이 중요하다(29)’(마태복음 6:33-34)를 더했어요.'
+    ] },
+    { v: '1.4.3', d: '2026.12.18', items: [
+      '‘낙심되고 불안할 때’ 본문에 시편 42:11을 더했어요(시편 42:5, 11).'
+    ] },
+    { v: '1.4.2', d: '2026.12.16', items: [
+      '구절을 새로 열면 항상 읽기 탭부터 열려요'
+    ] },
+    { v: '1.4.1', d: '2026.12.16', items: [
+      '설교 5편(너희는 먼저·잘한 것 같은 데 망한 사람·충성된 종, 무익한 종·낙심되고 불안할 때·사자 굴에 들어갈지라도)을 더했어요.',
+      '‘설교로 채우는 성경’ 집계에 새 설교 본문이 반영돼요.'
+    ] },
+    { v: '1.4.0', d: '2026.12.11', items: [
+      '구절 추가·수정·삭제 화면을 없앴어요. 구절은 설교에 맞춰 관리자가 등록합니다.',
+      '기기 설정에 맞추는 다크·라이트 모드와 보기 설정(테마·글자 크기)을 넣었어요.',
+      '‘설교로 채우는 성경’ — 설교 본문이 성경 66권을 얼마나 채웠는지 연도별·전체로 보여줘요.',
+      '읽기 절 번호 정리, 불러오는 중 뼈대 화면, 빈 화면·접근성 다듬기.',
+      '업데이트 내역과 기록 내보내기를 추가했어요.'
+    ] },
+    { v: '1.3.2', d: '2026.12.11', items: [
+      '읽기에서 마침표 뒤 따옴표가 띄어져 보이던 것을 바로잡았어요.',
+      '앱 안내 문구를 설교 27편에 맞췄어요.'
+    ] },
+    { v: '1.3.1', d: '2026.12.11', items: [
+      '설교 3편(깨어있으라·자기맘대로 사는 인생들·위기앞에서 대처능력)을 더했어요.',
+      '한·영 모드에서 절 단위로 한글과 영어를 나란히 볼 수 있어요.'
+    ] },
+    { v: '1.3.0', d: '2026.12.10', items: [
+      '구절 목록을 못 불러왔을 때 실패 화면과 ‘다시 불러오기’ 버튼을 넣었어요.'
+    ] }
+  ];
+  function renderChangelog() {
+    var el = $('chgList');
+    if (!el) return;
+    el.innerHTML = CHANGELOG.map(function (c, i) {
+      return '<details class="chg"' + (i === 0 ? ' open' : '') + '><summary><b>v' + c.v + '</b><span>' + c.d + '</span></summary><ul>' +
+        c.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></details>';
+    }).join('');
+    var ver = $('appVer');
+    if (ver) ver.textContent = 'v' + APP_VER;
+  }
+  function saveNow() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  function backupRecords() {
+    var text = JSON.stringify({ app: 'recite', version: APP_VER, savedAt: new Date().toISOString(),
+      records: S.records, steps: S.steps, scores: S.scores }, null, 2);
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = 'malssum-record-' + today() + '.json'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.parentNode.removeChild(a); } catch (err) {} }, 1500);
+      toast('기록을 파일로 내보냈어요');
+    } catch (err) {
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          toast('기록을 복사했어요 · 메모에 붙여넣어 두세요');
+        }, function () { toast('이 기기에서는 내보내기를 못 했어요'); });
+      } catch (e2) { toast('이 기기에서는 내보내기를 못 했어요'); }
+    }
+  }
+  function resetAllRecords() {
+    if (!confirm('암송 기록·단계·점수를 모두 지울까요? 되돌릴 수 없어요.')) return;
+    S.records = {}; S.steps = {}; S.scores = {}; S.lastId = null;
+    saveNow();
+    closeSettings(); renderHome();
+    toast('이 기기의 암송 기록을 지웠어요');
+  }
+  function openSettings() {
+    applyTheme(); applyFs(); renderChangelog();
+    $('setWrap').classList.add('show');
+    $('setWrap').setAttribute('aria-hidden', 'false');
+  }
+  function closeSettings() {
+    $('setWrap').classList.remove('show');
+    $('setWrap').setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------------- 도우미 ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dayKey(offset) {
+    var d = new Date(); d.setDate(d.getDate() + offset);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function prettyDate(k) {
+    if (!k) return '—';
+    var p = k.split('-');
+    return p[0] + '. ' + Number(p[1]) + '. ' + Number(p[2]) + '.';
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2100);
+  }
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0);
+  }
+
+  /* ---------------- 구절 병합 ---------------- */
+  function mergeVerses() {
+    var out = [];
+    base.forEach(function (v) {
+      if (S.hide[v.id]) return;
+      var e = S.edits[v.id];
+      out.push(e ? Object.assign({}, v, e, { id: v.id, edited: true }) : Object.assign({}, v));
+    });
+    S.custom.forEach(function (v) {
+      if (S.hide[v.id]) return;
+      out.push(Object.assign({ mine: true }, v));
+    });
+    verses = out;
+    return out;
+  }
+  function findVerse(id) {
+    for (var i = 0; i < verses.length; i++) if (verses[i].id === id) return verses[i];
+    return null;
+  }
+
+  var verseState = 'loading';   /* loading | ok | fail */
+  function fetchVerses() {
+    return fetch('./verses.json?ts=' + Date.now(), { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var items = (data && Array.isArray(data.items)) ? data.items : [];
+        base = items.filter(function (v) { return v && v.id && v.ko; })
+          .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+        mergeVerses();
+        verseState = 'ok';
+        return true;
+      })
+      .catch(function (e) { console.warn('[recite] verses.json 실패', e); verseState = 'fail'; return false; });
+  }
+
+  /* ---------------- 기록 ---------------- */
+  function rec(id) {
+    if (!S.records[id]) S.records[id] = { n: 0, last: '', days: {} };
+    if (!S.records[id].days) S.records[id].days = {};
+    return S.records[id];
+  }
+  function markDone(id) {
+    var r = rec(id), d = today();
+    r.n = Number(r.n || 0) + 1;
+    r.last = d;
+    r.days[d] = 1;
+    save();
+  }
+  function allDays() {
+    var set = {};
+    Object.keys(S.records).forEach(function (id) {
+      var days = (S.records[id] && S.records[id].days) || {};
+      Object.keys(days).forEach(function (d) { set[d] = 1; });
+    });
+    return set;
+  }
+  function streak() {
+    var set = allDays(), n = 0, i = 0;
+    if (!set[today()]) i = -1;             /* 오늘 아직 안 했으면 어제부터 세어 이어지는 연속으로 본다 */
+    for (;;) {
+      var k = dayKey(i);
+      if (set[k]) { n++; i--; } else break;
+      if (n > 4000) break;
+    }
+    return n;
+  }
+  function totalDone() {
+    var n = 0;
+    Object.keys(S.records).forEach(function (id) { n += Number(S.records[id].n || 0); });
+    return n;
+  }
+
+  /* ---------------- 언어 표시 ---------------- */
+  function langLabel(l) { return l === 'ko' ? '한글' : l === 'en' ? 'English' : '한·영'; }
+
+  /* ---------------- 화면: 홈 ---------------- */
+  /* ---------------- 진행도 (배움 → 채움 → 확인 → 완료) ---------------- */
+  var STEPKEYS = ['read', 'blank', 'type', 'test'];
+  var STEPLABELS = ['배움', '채움', '익힘', '확인'];
+  var STEPS_TOTAL = 4;
+  function stepsOf(id) {
+    var st = (S.steps && S.steps[id]) || {};
+    if (st.order && !st.test) { st = Object.assign({}, st, { test: 1 }); }   /* 예전 '배열' 단계는 확인으로 */
+    return st;
+  }
+  function markStep(id, key) {
+    S.steps = S.steps || {};
+    S.steps[id] = S.steps[id] || {};
+    if (!S.steps[id][key]) { S.steps[id][key] = 1; save(); }
+  }
+  function stepCount(id) {
+    var st = stepsOf(id), n = 0;
+    STEPKEYS.forEach(function (k) { if (st[k]) n++; });
+    return n;
+  }
+  var gradSeq = 0;
+  function ring(pct, o) {
+    o = o || {};
+    pct = Math.max(0, Math.min(100, Number(pct) || 0));
+    var size = o.size || 60, sw = o.sw || 5, r = (size - sw) / 2, c = 2 * Math.PI * r;
+    var off = c * (1 - pct / 100);
+    var gid = 'g' + (++gradSeq);
+    return '<div class="ring' + (pct >= 99.5 ? ' done' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+      '<svg viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f0d9a1"/><stop offset="1" stop-color="#c4963f"/></linearGradient></defs>' +
+      '<circle class="track" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="' + sw + '"/>' +
+      '<circle class="bar" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="url(#' + gid + ')" ' +
+      'stroke-width="' + sw + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
+      '<span class="val">' + (o.label || '') + '</span></div>';
+  }
+  function todayVerseCount() {
+    var t = today(), n = 0;
+    Object.keys(S.records).forEach(function (id) {
+      var d = S.records[id] && S.records[id].days;
+      if (d && d[t]) n++;
+    });
+    return n;
+  }
+  function flameHTML(st) {
+    var cls = st >= 7 ? 's3' : st >= 3 ? 's2' : 's1';
+    return '<div class="flame ' + cls + '" aria-label="연속 ' + st + '일"><span class="ico">🔥</span>' +
+      '<b>' + st + '</b><span>일 연속</span></div>';
+  }
+
+  function worshipName(v) {
+    if (v.mine) return '내 구절';
+    var s = String(v.worship || '').replace(/^\d{4}-\d{2}-\d{2}\s*/, '').trim();
+    return s || '그 밖의 구절';
+  }
+  var WORSHIP_ORDER = ['수요예배', '목요예배', '금요예배', '토요예배', '주일예배'];
+  function normalizeQ(s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function queryList() {
+    var q = normalizeQ(qStr);
+    if (!q) return verses;
+    return verses.filter(function (v) {
+      return normalizeQ((v.title || '') + ' ' + (v.ref || '') + ' ' + (v.ko || '') + ' ' + (v.en || '') + ' ' + (v.worship || '')).indexOf(q) >= 0;
+    });
+  }
+  function filterList() {
+    var out = queryList();
+    if (!S.filter || S.filter === 'all') return out;
+    return out.filter(function (v) { return worshipName(v) === S.filter; });
+  }
+  function doneVerseCount() {
+    var n = 0;
+    verses.forEach(function (v) { var r = S.records[v.id]; if (r && Number(r.n || 0) > 0) n++; });
+    return n;
+  }
+
+  function renderHome() {
+    var list = filterList();
+    var qActive = !!normalizeQ(qStr);
+    $('listCount').textContent = list.length ? list.length + '편' : '';
+    var qClearBtn = $('qClear');
+    if (qClearBtn) qClearBtn.hidden = !qStr;
+    if ($('qSearch') && $('qSearch').value !== qStr) $('qSearch').value = qStr;
+
+    /* 누적 암송 현황 */
+    var total = verses.length, doneV = doneVerseCount();
+    var pct = total ? Math.round(doneV / total * 100) : 0;
+    var st = streak(), td = todayVerseCount(), tot = totalDone();
+    var dash = '<div class="card dash"><p class="eyebrow">누적 암송 현황</p>' +
+      '<div class="dash-row"><div class="grow">' +
+        '<p class="dash-num">' + doneV + '<span> / ' + total + '</span> <em>구절</em></p>' +
+        '<p class="small muted" style="margin-top:7px">' +
+          (total ? (doneV ? '전체 ' + total + '편 중 ' + pct + '%를 외웠어요' : '아직 외운 구절이 없어요 · 첫 구절을 시작해 보세요')
+                 : (verseState === 'fail' ? '구절 목록을 불러오지 못했어요 · 다시 시도해 주세요' : '구절을 불러오는 중이에요')) + '</p>' +
+      '</div>' + ring(pct, { label: pct + '%', size: 66, sw: 5.5 }) + '</div>' +
+      '<div class="dbar"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="stats">' +
+        '<div class="stat"><b class="gold">' + tot + '<small>회</small></b><span>누적 암송</span></div>' +
+        '<div class="stat"><b>' + (st >= 3 ? '<span class="mini-flame" aria-hidden="true">🔥</span>' : '') + st + '<small>일</small></b><span>연속 암송</span></div>' +
+        '<div class="stat' + (td ? ' today-on' : '') + '"><b>' + (td ? td + '<small>구절</small>' : '—') + '</b><span>오늘 암송</span></div>' +
+      '</div>' +
+      '</div>';
+    $('dash').innerHTML = dash;
+
+    /* 이어서 암송 */
+    var cont = S.lastId ? findVerse(S.lastId) : null;
+    if (cont) {
+      $('continueCard').innerHTML = '<button class="card cont" data-open="' + esc(cont.id) + '">' +
+        ring(Math.round(stepCount(cont.id) / STEPS_TOTAL * 100), { label: stepCount(cont.id) + '/' + STEPS_TOTAL, size: 38, sw: 3.5 }) +
+        '<span class="grow" style="min-width:0"><span class="small muted" style="display:block">이어서 암송</span>' +
+        '<b style="display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+        esc(cont.title || cont.ref) + '</b>' +
+        '<span class="small muted" style="font-size:11.5px">' + esc(cont.ref) + ' · ' + esc(shortWorship(cont.worship || '')) + '</span></span>' +
+        '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
+    } else { $('continueCard').innerHTML = ''; }
+    renderBibleCard();
+
+    /* 예배 구분 필터 (검색 결과 안에서 세도록) */
+    var pool = queryList();
+    var counts = {}, names = [];
+    pool.forEach(function (v) {
+      var n = worshipName(v);
+      if (!counts[n]) { counts[n] = 0; names.push(n); }
+      counts[n]++;
+    });
+    if (verses.length && S.filter !== 'all' && !counts[S.filter]) { S.filter = 'all'; }
+    var order = WORSHIP_ORDER.filter(function (n) { return counts[n]; })
+      .concat(names.filter(function (n) { return WORSHIP_ORDER.indexOf(n) < 0; }));
+    var chips = '<button class="fchip" data-filter="all" aria-pressed="' + (S.filter === 'all') + '">모든 예배 <b>' + pool.length + '</b></button>';
+    order.forEach(function (n) {
+      chips += '<button class="fchip" data-filter="' + esc(n) + '" aria-pressed="' + (S.filter === n) + '">' +
+        esc(n) + ' <b>' + counts[n] + '</b></button>';
+    });
+    $('filters').innerHTML = chips;
+
+    /* 목록 */
+    if (!list.length) {
+      if (verseState === 'loading' && !verses.length) { $('list').innerHTML = skeletonHTML(4); return; }
+      if (qActive) {
+        $('list').innerHTML = '<div class="empty"><span class="ico">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/></svg></span>' +
+          '<b>‘' + esc(qStr.trim()) + '’에 맞는 구절이 없어요</b>' +
+          '<p>구절 이름이나 본문 단어로 다시 찾아보세요. 예) 마태 6, 염려, 사사기</p>' +
+          '<button class="btn soft sm" id="qClear2" style="margin-top:8px">검색 지우기</button></div>';
+        return;
+      }
+      if (!verses.length) {
+        var failed = verseState === 'fail';
+        $('list').innerHTML = '<div class="empty"><span class="ico">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.2C9.9 4.9 7.4 4.3 4.6 4.4v13.2c2.8-.1 5.3.5 7.4 1.8 2.1-1.3 4.6-1.9 7.4-1.8V4.4c-2.8-.1-5.3.5-7.4 1.8Z"/><path d="M12 6.2v13.2"/></svg></span>' +
+          '<b>' + (failed ? '구절 목록을 불러오지 못했어요' : '아직 담긴 구절이 없어요') + '</b>' +
+          '<p>' + (failed ? '연결을 확인한 뒤 다시 불러와 주세요.' : '잠시 후에 다시 불러와 주세요.') + '</p>' +
+          (failed ? '<button class="btn soft sm" id="btnEmptyReload" style="margin-top:8px">다시 불러오기</button>' : '') +
+          '</div>';
+        return;
+      }
+      $('list').innerHTML = '<div class="notice">이 예배 구절이 아직 없어요. 다른 예배를 골라 보세요.</div>';
+      return;
+    }
+    var groups = [], cur = null;
+    list.forEach(function (v) {
+      var g = groupOf(v);
+      if (!cur || cur.g !== g) { cur = { g: g, items: [] }; groups.push(cur); }
+      cur.items.push(v);
+    });
+    var drawn = '';
+    groups.forEach(function (grp) {
+      drawn += '<div class="grp">' + esc(grp.g) + '<span>' + grp.items.length + '편</span></div>';
+      grp.items.forEach(function (v) {
+      var r = S.records[v.id] || { n: 0, last: '' };
+      var done = Number(r.n || 0), sts = stepsOf(v.id);
+      var pct2 = Math.round(stepCount(v.id) / STEPS_TOTAL * 100);
+      var tag = v.mine ? '<span class="tag mine">내 구절</span>' : (v.worship ? '<span class="tag">' + esc(shortWorship(v.worship)) + '</span>' : '');
+      var preview = S.lang === 'en' ? (v.en || v.ko) : v.ko;
+      var dots = '<span class="vsteps" aria-hidden="true">' +
+        STEPKEYS.map(function (k) { return '<i class="' + (sts[k] ? 'on' : '') + '"></i>'; }).join('') +
+        (done ? '<i class="done"></i>' : '') + '</span>';
+      drawn += '<button class="vcard" data-open="' + esc(v.id) + '">' +
+        '<span class="mid">' + tag +
+          '<span class="t">' + esc(v.title || v.ref) + '</span>' +
+          '<span class="r">' + esc(v.ref) + '</span>' +
+          '<span class="p">' + esc(shorten(preview || '', 52)) + '</span>' +
+          '<span class="bar-row">' + dots + (done ? '<span class="done-badge">' + done + '회</span>' : '') + '</span>' +
+          '<span class="vbar"><span style="width:' + pct2 + '%"></span></span>' +
+        '</span>' +
+        '<span class="side"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>';
+      });
+    });
+    $('list').innerHTML = drawn;
+  }
+  function skeletonHTML(n) {
+    var one = '<div class="vcard sk"><span class="mid"><span class="skl w40"></span>' +
+      '<span class="skl w80"></span><span class="skl w60"></span></span>' +
+      '<span class="side"><span class="skl dot"></span></span></div>';
+    var h = '';
+    for (var i = 0; i < n; i++) h += one;
+    return '<div class="skel" role="status" aria-label="구절 목록을 불러오는 중">' + h + '</div>';
+  }
+  function groupOf(v) {
+    if (v.mine && !v.worship) return '내가 추가한 구절';
+    var m = String(v.worship || '').match(/^(\d{4})-(\d{2})/);
+    return m ? m[1] + '년 ' + Number(m[2]) + '월' : '그 밖의 구절';
+  }
+  function shortWorship(w) {
+    var m = String(w || '').match(/^\d{4}-(\d{2})-(\d{2})\s*(.*)$/);
+    if (m) return Number(m[1]) + '.' + m[2] + ' ' + m[3];
+    return String(w || '');
+  }
+  function shorten(s, n) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  /* ---------------- 화면: 학습 ---------------- */
+  function renderStudy() {
+    if (!current) { go('#/'); return; }
+    $('sTitle').textContent = current.title || current.ref;
+    var meta = [current.ref, current.worship].filter(Boolean).join(' · ');
+    $('sMeta').textContent = meta;
+
+    var seg = $('segLang').querySelectorAll('button');
+    for (var i = 0; i < seg.length; i++) {
+      seg[i].setAttribute('aria-pressed', seg[i].getAttribute('data-lang') === S.lang ? 'true' : 'false');
+    }
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-mode') === S.mode ? 'true' : 'false');
+    }
+
+    var body = $('modeBody');
+    if (S.mode === 'read') body.innerHTML = readHTML();
+    else if (S.mode === 'blank') body.innerHTML = blankHTML();
+    else if (S.mode === 'type') body.innerHTML = typeHTML();
+    else if (S.mode === 'test') body.innerHTML = testHTML(S.testType);
+    else body.innerHTML = logHTML();
+
+    if (S.mode === 'read') syncSpeakButtons();
+    movePill();
+    if (S.mode === 'blank') bindBlanks();
+    if (S.mode === 'test' && S.testType === 'order') bindOrder();
+    if (S.mode === 'type' || (S.mode === 'test' && S.testType === 'type')) bindTypeBox();
+  }
+
+  function verseBlocks(v, opts) {
+    opts = opts || {};
+    var h = '';
+    var showKo = (S.lang === 'ko' || S.lang === 'both') && !!v.ko;
+    if (showKo) h += '<p class="verse-ko">' + esc(v.ko) + '</p>';
+    if (S.lang === 'en' || S.lang === 'both') {
+      var cls = 'verse-en' + (showKo ? '' : ' solo');
+      if (v.en) h += '<p class="' + cls + '">' + esc(v.en) + '</p>';
+      else if (S.lang === 'en') h += '<p class="' + cls + '">영어 본문은 아직 준비 중이에요.</p>';
+    }
+    if (!opts.noVer && (v.koVersion || v.enVersion)) {
+      h += '<div class="verline">' +
+        (v.koVersion && S.lang !== 'en' ? '<span>' + esc(v.koVersion) + '</span>' : '') +
+        (v.enVersion && S.lang !== 'ko' ? '<span>' + esc(v.enVersion) + '</span>' : '') +
+        '</div>';
+    }
+    return h;
+  }
+
+  /* --- 읽기 · 듣기 --- */
+  /* 읽기·듣기가 같은 단위를 쓰도록 절 단위로 나눈 문장 목록을 만든다 */
+  function readUnits(v, lang) {
+    var lines = lang === 'ko' ? v.koVerses : v.enVerses;
+    var text = lang === 'ko' ? (v.ko || '') : (v.en || '');
+    var out = [];
+    if (lines && lines.length > 1) {
+      lines.forEach(function (x) {
+        splitSentences(x.t).forEach(function (s) { out.push({ t: s, line: x }); });
+      });
+      if (out.length) return out;
+    }
+    return splitSentences(text).map(function (s) { return { t: s, line: null }; });
+  }
+  /* 한·영 모드: 절 번호 → 한글 → 영어 순으로 절마다 붙여 그린다 (읽어주기 하이라이트는 언어별 전역 순서 유지) */
+  function pairHTML(v) {
+    var koL = (v.koVerses && v.koVerses.length) ? v.koVerses : null;
+    var enL = (v.enVerses && v.enVerses.length) ? v.enVerses : null;
+    if (!koL || !enL || koL.length !== enL.length || !v.ko || !v.en) return '';
+    var spanChap = koL[0].c !== koL[koL.length - 1].c;
+    var koIdx = 0, enIdx = 0, h = '<div class="vpairs">';
+    for (var i = 0; i < koL.length; i++) {
+      var k = koL[i], e = enL[i];
+      var kS = splitSentences(k.t), eS = splitSentences(e.t);
+      var num = spanChap ? (k.c + ':' + k.v) : String(k.v);
+      h += '<div class="vpair">';
+      h += '<p class="vpk" data-text="ko"><span class="vnum">' + esc(num) + '</span>';
+      for (var a = 0; a < kS.length; a++) {
+        h += '<span class="s" data-s="' + (koIdx + a) + '">' + esc(kS[a]) + '</span>' + (a < kS.length - 1 ? ' ' : '');
+      }
+      koIdx += kS.length;
+      h += '</p><p class="vpe" data-text="en">';
+      for (var b = 0; b < eS.length; b++) {
+        h += '<span class="s" data-s="' + (enIdx + b) + '">' + esc(eS[b]) + '</span>' + (b < eS.length - 1 ? ' ' : '');
+      }
+      enIdx += eS.length;
+      h += '</p></div>';
+    }
+    return h + '</div>';
+  }
+  function sentenceSpans(units) {
+    var withLine = units.filter(function (u) { return u.line; });
+    var spanChap = withLine.length && withLine[0].line.c !== withLine[withLine.length - 1].line.c;
+    var prev = null;
+    return units.map(function (u, i) {
+      var mark = '';
+      if (u.line && u.line !== prev) {
+        mark = '<span class="vs">' + esc(spanChap ? u.line.c + ':' + u.line.v : u.line.v) + '</span> ';
+        if (i > 0) mark = '<span class="vsp"></span>' + mark;
+        prev = u.line;
+      }
+      return '<span class="s" data-s="' + i + '">' + mark + esc(u.t) + '</span>' + (i < units.length - 1 ? ' ' : '');
+    }).join('');
+  }
+  function readHTML() {
+    var v = current;
+    markStep(v.id, 'read');
+    var h = '<div class="paper" data-lang="ko" data-role="read">';
+    h += '<p class="pref">' + esc(v.ref) + (v.worship ? ' · ' + esc(shortWorship(v.worship)) : '') + '</p>';
+    var paired = (S.lang === 'both') ? pairHTML(v) : '';
+    if (paired) {
+      h += paired;
+    } else {
+      if (S.lang !== 'en') h += '<p class="pko" data-text="ko">' + sentenceSpans(readUnits(v, 'ko')) + '</p>';
+      if ((S.lang === 'en' || S.lang === 'both') && v.en) {
+        h += '<p class="pen" data-text="en">' + sentenceSpans(readUnits(v, 'en')) + '</p>';
+      }
+    }
+    h += '<div class="pmeta">' + (v.koVersion && S.lang !== 'en' ? '<span>' + esc(v.koVersion) + '</span>' : '') +
+      (v.enVersion && S.lang !== 'ko' ? '<span>' + esc(v.enVersion) + '</span>' : '') + '</div>';
+    h += '</div>';
+
+    h += '<div class="playrow">' +
+      '<button class="play" data-speak="ko"><span class="circ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+      '<span class="txt"><b>한글로 듣기</b><span>개역개정 · 따라 읽기</span></span></button>' +
+      '<button class="play" data-speak="en"><span class="circ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+      '<span class="txt"><b>English</b><span>NIV · listen along</span></span></button></div>';
+
+    h += '<div class="rate-row"><span>속도</span><div class="seg small" id="segRate">' +
+      '<button data-rate="0.75" aria-pressed="' + (S.rate === 0.75) + '">느리게</button>' +
+      '<button data-rate="1" aria-pressed="' + (S.rate === 1) + '">보통</button></div>' +
+      '<span class="grow"></span><button class="btn ghost sm" data-stop' + (speaking ? '' : ' hidden') + '>■ 멈춤</button></div>';
+
+    if (!speechOK()) {
+      h += '<p class="speak-note">이 브라우저에서는 읽어주기를 지원하지 않아요. 소리 내어 직접 읽어 보세요.</p>';
+    }
+    h += '<button class="btn soft wide" style="margin-top:16px" data-goto="blank">다 외웠으면 빈칸으로 확인하기 →</button>';
+    return h;
+  }
+
+  /* --- 빈칸 --- */
+  function tokensOf(text) {
+    return String(text || '').split(/\s+/).filter(function (t) { return t.length; });
+  }
+  function hideSetFor(v, level, maxN) {
+    /* 가림 단어를 문장 전체에 고르게 흩뿌린다 — 한 줄이 통째로 타일이 되지 않게 */
+    var text = (S.lang === 'en') ? (v.en || v.ko) : v.ko;
+    var toks = tokensOf(text);
+    var ratio = level === 1 ? 0.25 : level === 2 ? 0.5 : 0.85;
+    var seed = v.id + '|' + level + '|' + S.lang;
+    var idx = [];
+    toks.forEach(function (t, i) { if (/[0-9A-Za-z가-힣]/.test(t)) idx.push(i); });
+    var need = Math.max(1, Math.round(idx.length * ratio));
+    if (maxN && need > maxN) need = maxN;   /* 테스트는 빈칸 수를 묶어 한 호흡에 끝낼 수 있게 */
+    var set = {};
+    if (need >= idx.length) { idx.forEach(function (i) { set[i] = 1; }); return set; }
+    for (var k = 0; k < need; k++) {
+      var start = Math.floor(idx.length * k / need);
+      var end = Math.floor(idx.length * (k + 1) / need);
+      var span = Math.max(1, end - start);
+      set[idx[start + (hash(seed + ':' + k) % span)]] = 1;
+    }
+    return set;
+  }
+  var CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function hintText(tok) {
+    var m = tok.match(/[가-힣]/);
+    if (m) {
+      var code = tok.charCodeAt(tok.indexOf(m[0])) - 0xAC00;
+      if (code >= 0 && code < 11172) return CHOSUNG[Math.floor(code / 588)] + '···';
+    }
+    var first = tok.replace(/^[^0-9A-Za-z가-힣]+/, '');
+    return (first ? first[0] : tok[0]) + '···';
+  }
+  function hintFor(tok) { return esc(hintText(tok)); }
+  function blankHTML() {
+    var v = current;
+    var isEn = S.lang === 'en';
+    var text = isEn ? (v.en || '') : v.ko;
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    var toks = tokensOf(text);
+    var hide = hideSetFor(v, S.level);
+    var total = Object.keys(hide).length;
+    var opened = 0;
+    Object.keys(hide).forEach(function (k) { if (ui.revealed.has(Number(k)) || ui.showAll) opened++; });
+    var pct = total ? Math.round(opened / total * 100) : 0;
+
+    var lvl = [1, 2, 3].map(function (n) {
+      return '<button data-level="' + n + '" aria-pressed="' + (S.level === n) + '">' + n + '단계</button>';
+    }).join('');
+
+    var out = [];
+    toks.forEach(function (t, i) {
+      if (!hide[i]) { out.push('<span class="tok">' + esc(t) + '</span>'); return; }
+      var open = ui.revealed.has(i) || ui.showAll;
+      var bare = t.replace(/[^\w가-힣]/g, '');
+      var dots = '•'.repeat(Math.min(9, Math.max(2, bare.length)));
+      var label = open ? esc(t) : (S.level === 3 ? hintFor(t) : dots);
+      out.push('<button class="blank' + (open ? ' open' : '') + '" data-i="' + i + '" aria-label="빈칸 ' + (i + 1) + '">' + label + '</button>');
+    });
+
+    var h = '<div class="steps" id="segLevel">' + lvl + '</div>';
+    h += '<div class="paper"><p class="pref">' + esc(v.ref) + ' · ' + S.level + '단계</p>';
+    h += '<p class="pko blankline' + (isEn ? ' en' : '') + '">' + out.join(' ') + '</p>';
+    h += '<div class="blurbar"><span class="pg" id="blankProg">' + opened + '/' + total + '</span>' +
+      '<span class="track"><i style="width:' + pct + '%"></i></span>' +
+      '<button class="btn sm p-ghost" id="btnToggleAll" style="min-height:34px">' + (ui.showAll ? '다시 가리기' : '전체 보기') + '</button></div></div>';
+    h += '<button class="btn soft wide" style="margin-top:14px" data-goto="type">타이핑으로 한 번 더 익히기 →</button>';
+    h += '<p class="notice" style="margin-top:10px">가려진 빈칸을 탭하면 그 단어가 열려요. 3단계는 첫 글자(초성)만 보여 줍니다.' +
+      (S.lang === 'both' ? ' 한·영 모드에서는 한글 본문으로 연습해요.' : '') + '</p>';
+    return h;
+  }
+  function bindBlanks() {
+    var v = current;
+    var toks = tokensOf(S.lang === 'en' ? (v.en || '') : v.ko);
+    var hide = hideSetFor(v, S.level);
+    var total = Object.keys(hide).length;
+    function prog() {
+      var opened = 0;
+      Object.keys(hide).forEach(function (k) { if (ui.revealed.has(Number(k)) || ui.showAll) opened++; });
+      var el = $('blankProg');
+      if (el) el.textContent = opened + '/' + total;
+      var bar = document.querySelector('.blurbar .track i');
+      if (bar) bar.style.width = (total ? Math.round(opened / total * 100) : 0) + '%';
+      if (total && opened >= total) markStep(v.id, 'blank');   /* 빈칸을 끝까지 열어 봤다 = 채움 단계 */
+    }
+    prog();
+    var bl = $('modeBody').querySelectorAll('.blank');
+    for (var i = 0; i < bl.length; i++) {
+      bl[i].addEventListener('click', function () {
+        var idx = Number(this.getAttribute('data-i'));
+        if (ui.showAll) return;
+        ui.revealed.add(idx);
+        this.classList.add('open');
+        this.textContent = toks[idx];
+        prog();
+      });
+    }
+    var segLevel = $('segLevel');
+    if (!segLevel) return;
+    segLevel.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      S.level = Number(b.getAttribute('data-level'));
+      ui.revealed = new Set(); ui.showAll = false; save(); renderStudy();
+    });
+    $('btnToggleAll').addEventListener('click', function () {
+      ui.showAll = !ui.showAll;
+      if (ui.showAll) ui.revealed = new Set();
+      renderStudy();
+    });
+  }
+
+  /* --- 배열 --- */
+  function chunksOf(text, max) {
+    var toks = tokensOf(text);
+    if (toks.length <= max) return toks.slice();
+    /* 긴 본문(설교 본문 전체)은 문장 단위로 끊어 한 조각이 한 호흡에 들어오게 한다 */
+    if (toks.length > 24) {
+      var sents = (String(text || '').match(/[^.!?。]+[.!?。]+[”’"')]*|[^.!?。]+$/g) || [String(text || '')])
+        .map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+      var per = Math.max(8, Math.min(18, Math.round(toks.length / 12)));
+      var parts = [];
+      sents.forEach(function (s) {
+        var t = tokensOf(s);
+        if (t.length <= per * 1.7) { parts.push(s); return; }
+        for (var i = 0; i < t.length; i += per) parts.push(t.slice(i, i + per).join(' '));
+      });
+      while (parts.length > 48) {
+        var merged = [];
+        for (var k = 0; k < parts.length; k += 2) merged.push(parts.slice(k, k + 2).join(' '));
+        parts = merged;
+      }
+      if (parts.length > 1) return parts;
+    }
+    var size = Math.ceil(toks.length / max);
+    var out = [];
+    for (var i = 0; i < toks.length; i += size) out.push(toks.slice(i, i + size).join(' '));
+    return out;
+  }
+  function buildOrder(v) {
+    var isEn = S.lang === 'en';
+    var text = isEn ? (v.en || v.ko) : v.ko;
+    var parts = chunksOf(text, 10);
+    var pool = parts.map(function (t, i) { return { t: t, i: i }; });
+    var shuffled = pool.slice();
+    for (var k = shuffled.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = shuffled[k]; shuffled[k] = shuffled[j]; shuffled[j] = tmp;
+    }
+    var sameOrder = shuffled.every(function (x, i) { return x.i === i; });
+    if (sameOrder && shuffled.length > 1) { shuffled.push(shuffled.shift()); }
+    return { parts: parts, pool: shuffled, placed: [], wrong: 0, done: false };
+  }
+  function orderHTML() {
+    var v = current;
+    var isEn = S.lang === 'en';
+    var text = isEn ? (v.en || '') : v.ko;
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    if (!ui.order || ui.order.id !== v.id || ui.order.level !== S.level || ui.order.lang !== S.lang) {
+      ui.order = buildOrder(v); ui.order.id = v.id; ui.order.level = S.level; ui.order.lang = S.lang;
+    }
+    var o = ui.order;
+    var placed = o.placed.map(function (i) {
+      return '<button class="chip placed" data-unplace="' + i + '">' + esc(o.parts[i]) + '</button>';
+    }).join('');
+    var pool = o.pool.map(function (x) {
+      var used = o.placed.indexOf(x.i) >= 0;
+      return '<button class="chip' + (used ? ' used' : '') + '" data-take="' + x.i + '">' + esc(x.t) + '</button>';
+    }).join('');
+    var h = '<p class="order-help">' + (isEn ? 'Tap the words in order to build the verse.' :
+      '섞인 말씀 조각을 순서대로 탭해 문장을 완성해 보세요.') + (S.lang === 'both' ? ' (한글 본문으로 연습)' : '') + '</p>';
+    h += '<div class="card panel"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
+      '<p class="eyebrow grow">' + esc(v.ref) + '</p>' +
+      '<span class="small" style="color:var(--gold2);font-weight:800">' + o.placed.length + ' / ' + o.parts.length + '</span></div>' +
+      '<div class="answer" id="answer">' + (placed || '<span class="ph">여기에 차례대로 쌓여요</span>') + '</div>';
+    h += o.done ? '' : '<div class="pool" id="pool">' + pool + '</div>';
+    h += '<div class="order-acts"><button class="btn sm" data-undo>되돌리기</button>' +
+      '<button class="btn sm" data-shuffle>다시 섞기</button>' +
+      '<button class="btn sm soft grow" data-reveal>정답 보기</button></div></div>';
+    if (o.done) {
+      h += '<div class="done-box"><b>완성했어요 🎉</b><p>' + (o.wrong === 0 ? '한 번에 다 맞혔네요!' : '틀린 횟수 ' + o.wrong + '번') + '</p>' +
+        '<div class="row" style="gap:8px;margin-top:12px"><button class="btn primary grow" data-done>암송 완료로 기록</button>' +
+        '<button class="btn grow" data-shuffle>다시 섞기</button></div></div>';
+    }
+    return h;
+  }
+  function bindOrder() {
+    var o = ui.order;
+    var pool = $('pool'), answer = $('answer');
+    if (pool) pool.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-take]'); if (!b || o.done) return;
+      var i = Number(b.getAttribute('data-take'));
+      if (o.placed.indexOf(i) >= 0) return;
+      if (i === o.placed.length) {
+        o.placed.push(i);
+        renderStudy();
+      } else {
+        o.wrong++;
+        b.classList.add('wrong');
+        setTimeout(function () { b.classList.remove('wrong'); }, 340);
+        if (navigator.vibrate) { try { navigator.vibrate(20); } catch (err) {} }
+      }
+    });
+    if (answer) answer.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-unplace]'); if (!b || o.done) return;
+      var i = Number(b.getAttribute('data-unplace'));
+      o.placed = o.placed.filter(function (x) { return x !== i; });
+      renderStudy();
+    });
+    if (o.placed.length === o.parts.length && !o.done) {
+      o.done = true;
+      markStep(current.id, 'test');
+      recordTest(Math.max(0, 100 - o.wrong * 8), 'order');
+      setTimeout(function () {
+        renderStudy();
+        var box = document.querySelector('.done-box');
+        if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (!o.cheat) confetti();
+      }, 60);
+    }
+  }
+
+  /* --- 기록 --- */
+  function logHTML() {
+    var v = current, r = rec(v.id), st = streak(), sc = stepCount(v.id);
+    var days = r.days || {};
+    var week = '';
+    for (var i = 6; i >= 0; i--) {
+      var k = dayKey(-i);
+      var on = days[k] ? ' on' : '';
+      var isToday = k === today() ? ' today' : '';
+      var d = new Date(); d.setDate(d.getDate() - i);
+      week += '<div class="day' + on + isToday + '"><b>' + d.getDate() + '</b><div class="dot"></div>' +
+        '일월화수목금토'.charAt(d.getDay()) + '</div>';
+    }
+    var dates = Object.keys(days).sort().reverse().slice(0, 8)
+      .map(function (d) { return '<span>' + prettyDate(d) + '</span>'; }).join('');
+    var sts = stepsOf(v.id);
+    var stepsRow = '<div class="today" style="padding:0;background:none;border:0;margin-top:6px">' +
+      ring(Math.round(sc / STEPS_TOTAL * 100), { label: sc + '/' + STEPS_TOTAL, size: 54, sw: 4.5 }) +
+      '<div class="mid" style="margin-left:12px"><p class="eyebrow">이 구절 숙달</p>' +
+      '<p class="small" style="margin-top:4px;color:var(--ink2)">' +
+      STEPLABELS.map(function (t, i) {
+        var k = STEPKEYS[i];
+        return '<span style="color:' + (sts[k] ? 'var(--gold2)' : 'var(--dim)') + '">' + (sts[k] ? '● ' : '○ ') + t + '</span>';
+      }).join(' &nbsp; ') + '</p></div></div>';
+    var sc2 = (S.scores && S.scores[v.id]) || null;
+
+    var h = '<div class="card big"><div><div style="display:flex;align-items:center;gap:8px">' +
+      '<div class="num">' + st + '<small>일</small></div>' + flameHTML(st) + '</div>' +
+      '<p class="lbl">연속 암송</p></div><div class="grow"></div>' +
+      '<div style="text-align:right"><div class="num">' + totalDone() + '<small>회</small></div>' +
+      '<p class="lbl">전체 암송</p></div></div>';
+    h += '<div class="card panel" style="margin-top:12px"><div style="display:flex;align-items:center;gap:10px">' +
+      '<p class="h2 grow">이번 주</p>' +
+      '<span class="small" style="color:var(--dim)">' + Object.keys(days).length + '일 암송</span></div>' +
+      '<div class="week">' + week + '</div></div>';
+    h += '<div class="card panel" style="margin-top:12px"><p class="h2">이 구절</p>' +
+      '<div class="kv"><span>암송 완료</span><b>' + Number(r.n || 0) + '회</b></div>' +
+      '<div class="kv"><span>최근 암송일</span><b>' + prettyDate(r.last) + '</b></div>' +
+      '<div class="kv"><span>암송한 날</span><b>' + Object.keys(days).length + '일</b></div>' +
+      (sc2 ? '<div class="kv"><span>최근 테스트</span><b style="color:var(--gold2)">' + Number(sc2.s || 0) + '% · ' + prettyDate(sc2.d) + '</b></div>' : '') +
+      (dates ? '<div class="dates">' + dates + '</div>' : '<p class="small muted" style="margin-top:10px">아직 기록이 없어요. 외운 뒤 아래 버튼을 눌러 주세요.</p>') +
+      stepsRow +
+      '<div class="row" style="gap:8px;margin-top:14px"><button class="btn primary grow" data-mark>오늘 암송 완료</button>' +
+      '<button class="btn sm" data-reset>기록 지우기</button></div></div>';
+    return h;
+  }
+
+
+  /* ================= 타이핑 연습 · 테스트 ================= */
+  /* 띄어쓰기는 한 칸으로 눌러 비교하고, 원문 위치 → 비교 위치 지도를 함께 만든다 */
+  function cleanInfo(s) {
+    s = String(s == null ? '' : s);
+    var out = '', rev = new Array(s.length), gap = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (/\s/.test(ch)) { gap = true; rev[i] = -1; continue; }
+      if (gap && out) { out += ' '; }
+      rev[i] = out.length; out += ch; gap = false;
+    }
+    return { s: out, rev: rev };
+  }
+  function plainLen(s) { return String(s == null ? '' : s).replace(/\s/g, '').length; }
+  function lev(a, b) {
+    var n = a.length, m = b.length;
+    if (!n) return m;
+    if (!m) return n;
+    if (n * m > 2500000) return Math.abs(n - m);
+    var prev = new Array(m + 1), cur = new Array(m + 1), i, j;
+    for (j = 0; j <= m; j++) prev[j] = j;
+    for (i = 1; i <= n; i++) {
+      cur[0] = i;
+      var ca = a.charCodeAt(i - 1);
+      for (j = 1; j <= m; j++) {
+        var cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        var v = prev[j - 1] + cost;
+        if (prev[j] + 1 < v) v = prev[j] + 1;
+        if (cur[j - 1] + 1 < v) v = cur[j - 1] + 1;
+        cur[j] = v;
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[m];
+  }
+  function typeLines(v, lang) {
+    var lines = lang === 'en' ? v.enVerses : v.koVerses;
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    var out = [];
+    if (lines && lines.length) {
+      lines.forEach(function (x) { if (x && x.t) out.push({ t: x.t, c: x.c, v: x.v }); });
+    }
+    if (!out.length) splitSentences(text).forEach(function (s) { out.push({ t: s }); });
+    return out;
+  }
+  function lineLabel(L, i) { return L.v ? (L.c + ':' + L.v) : (i + 1) + '절'; }
+
+  /* 따라치기 — 원문 글자마다 비교 위치를 붙여 그린다 */
+  function lineSpans(text) {
+    var ci = cleanInfo(text), h = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i), j = ci.rev[i];
+      if (j < 0) { h += ch === ' ' ? ' ' : ''; continue; }
+      h += '<span class="ch pend" data-j="' + j + '">' + esc(ch) + '</span>';
+    }
+    return h;
+  }
+
+  var composing = false;
+  function growInput(el) {
+    if (!el || el.tagName !== 'TEXTAREA') return;
+    el.style.height = 'auto';
+    el.style.height = Math.min(240, Math.max(56, el.scrollHeight)) + 'px';
+  }
+
+  /* ---------- 연습 ---------- */
+  function typeState(v, lang) {
+    var key = v.id + '|' + lang + '|' + S.typeHint;
+    if (!ui.type || ui.type.key !== key) {
+      ui.type = { key: key, idx: 0, lines: typeLines(v, lang), finished: false };
+    }
+    ui.type.lines = typeLines(v, lang);
+    if (ui.type.idx >= ui.type.lines.length) { ui.type.idx = ui.type.lines.length - 1; ui.type.finished = true; }
+    return ui.type;
+  }
+  function typeHTML() {
+    var v = current, lang = S.lang === 'en' ? 'en' : 'ko';
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    var st = typeState(v, lang), lines = st.lines, n = lines.length;
+
+    var head = '<div class="typebar"><div class="seg small" id="segHint" role="group" aria-label="힌트 수준">' +
+      [['show', '본문 보기'], ['hint', '첫 글자'], ['blind', '가리기']].map(function (x) {
+        return '<button data-hint="' + x[0] + '" aria-pressed="' + (S.typeHint === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+
+    if (st.finished) {
+      markStep(v.id, 'type');
+      return head + '<div class="card panel" style="text-align:center;padding:24px 18px">' +
+        '<p class="eyebrow">타이핑 연습 완료</p>' +
+        '<p style="font-size:19px;font-weight:800;margin-top:9px">' + n + '절을 모두 입력했어요</p>' +
+        '<p class="small muted" style="margin-top:6px">이제 테스트로 제대로 외웠는지 확인해 볼까요?</p>' +
+        '<div class="row" style="gap:8px;margin-top:16px"><button class="btn primary grow" data-goto="test">테스트로 →</button>' +
+        '<button class="btn grow" data-type-restart>다시 연습</button></div></div>';
+    }
+
+    var L = lines[st.idx], label = lineLabel(L, st.idx);
+    var lineHTML;
+    if (S.typeHint === 'show') lineHTML = '<p class="tline' + (lang === 'en' ? ' en' : '') + '" id="tline">' + lineSpans(L.t) + '</p>';
+    else if (S.typeHint === 'hint') lineHTML = '<p class="tline hints' + (lang === 'en' ? ' en' : '') + '" id="tline">' + esc(tokensOf(L.t).map(hintText).join(' ')) + '</p>';
+    else lineHTML = '<p class="tline blind" id="tline">' + (lang === 'en' ? 'Type the verse from memory.' : '외운 대로 입력해 보세요.') + '</p>';
+
+    var h = head;
+    h += '<div class="paper">' +
+      '<p class="pref">' + esc(v.ref) + ' · ' +
+        (S.typeHint === 'show' ? '따라치기' : S.typeHint === 'hint' ? '첫 글자 힌트' : '가리고') + '</p>' +
+      lineHTML +
+      '<textarea class="tinput" id="tinput" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + (lang === 'en' ? 'Type here…' : '여기에 입력…') + '"></textarea>' +
+      '<div class="tprog"><span>' + label + '</span><span id="tStat">0 / ' + plainLen(L.t) + '자</span>' +
+        '<span class="track"><i id="tBar" style="width:0%"></i></span><span class="extra" id="tExtra"></span></div>' +
+      '</div>';
+    h += '<div class="tacts"><button class="btn" data-type-skip>다음 절 →</button>' +
+      '<button class="btn soft grow" data-goto="test">테스트로</button></div>';
+    h += '<p class="notice" style="margin-top:10px">' + (st.idx + 1) + ' / ' + n + '절 · 글자를 맞히면 초록, 틀리면 빨강으로 바뀌어요. 한 절을 다 맞히면 다음 절로 넘어갑니다.</p>';
+    return h;
+  }
+  function bindTypeBox() {
+    var el = $('tinput');
+    if (!el) return;
+    growInput(el);
+    if (ui.focusType) {
+      ui.focusType = false;
+      setTimeout(function () {
+        var t = $('tinput');
+        if (!t) return;
+        t.focus();
+        try { t.setSelectionRange(t.value.length, t.value.length); } catch (e) {}
+      }, 60);
+    }
+  }
+  function onTypeInput(el) {
+    if (!el || el.id !== 'tinput') return;
+    var v = current;
+    if (!v) return;
+    growInput(el);
+    if (S.mode === 'test') {
+      if (ui.test) ui.test.answers[ui.test.idx] = el.value;
+      return;
+    }
+    if (S.mode !== 'type' || !ui.type) return;
+    var L = ui.type.lines[ui.type.idx];
+    if (!L) return;
+    var ci = cleanInfo(L.t), cy = cleanInfo(el.value);
+    /* 조합 중인 마지막 글자는 아직 확정 전이니 빼고 본다 (한글 IME) */
+    var typed = cy.s;
+    if (composing && typed.length) typed = typed.slice(0, -1);
+    var keep = null;
+    if (typed.length * ci.s.length <= 200000) keep = lcsMarks(typed, ci.s);
+    var spans = document.querySelectorAll('#tline .ch');
+    var ok = 0;
+    for (var i = 0; i < spans.length; i++) {
+      var j = Number(spans[i].getAttribute('data-j'));
+      var cls = 'pend';
+      if (keep) {
+        if (keep[j]) cls = 'ok';
+        else if (j < typed.length) cls = 'bad';
+      } else if (j < typed.length) {
+        cls = typed.charAt(j) === ci.s.charAt(j) ? 'ok' : 'bad';
+      }
+      if (cls === 'ok') ok++;
+      if (spans[i].className !== 'ch ' + cls) spans[i].className = 'ch ' + cls;
+    }
+    var stat = $('tStat'), bar = $('tBar'), extra = $('tExtra');
+    var total = plainLen(ci.s);
+    if (stat) stat.textContent = ok + ' / ' + total + '자';
+    if (bar) bar.style.width = Math.round(ok / Math.max(1, total) * 100) + '%';
+    if (extra) extra.textContent = typed.length > ci.s.length ? '+' + (typed.length - ci.s.length) + '자' : '';
+    if (!composing && ci.s.length && cy.s === ci.s) {
+      var st = ui.type;
+      st.idx++;
+      if (st.idx >= st.lines.length) {
+        st.finished = true;
+        toast('타이핑 연습 완료 · ' + st.lines.length + '절');
+      } else {
+        ui.focusType = true;
+      }
+      save();
+      renderStudy();
+    }
+  }
+
+  /* ---------- 테스트 ---------- */
+  function testState(v, lang, kind) {
+    var key = v.id + '|' + lang + '|' + kind;
+    if (!ui.test || ui.test.key !== key) ui.test = { key: key, kind: kind, idx: 0, answers: {}, graded: false, res: null };
+    ui.test.lines = typeLines(v, lang);
+    return ui.test;
+  }
+  function captureTestInput() {
+    var el = $('tinput');
+    if (el && ui.test) ui.test.answers[ui.test.idx] = el.value;
+  }
+  function recordTest(score, kind) {
+    if (!current) return;
+    markStep(current.id, 'test');
+    S.scores = S.scores || {};
+    S.scores[current.id] = { s: Math.round(score), d: today(), k: kind };
+    save();
+  }
+  function lcsMarks(a, b) {
+    var n = a.length, m = b.length, keep = new Array(m);
+    for (var q = 0; q < m; q++) keep[q] = false;
+    if (!n || !m || n * m > 200000) return keep;
+    var w = m + 1;
+    var dp = new Uint16Array((n + 1) * w);
+    for (var i = 1; i <= n; i++) {
+      var ca = a.charCodeAt(i - 1);
+      for (var j = 1; j <= m; j++) {
+        dp[i * w + j] = ca === b.charCodeAt(j - 1)
+          ? dp[(i - 1) * w + j - 1] + 1
+          : Math.max(dp[(i - 1) * w + j], dp[i * w + j - 1]);
+      }
+    }
+    var x = n, y = m;
+    while (x > 0 && y > 0) {
+      if (a.charCodeAt(x - 1) === b.charCodeAt(y - 1)) { keep[y - 1] = true; x--; y--; }
+      else if (dp[(x - 1) * w + y] >= dp[x * w + y - 1]) x--;
+      else y--;
+    }
+    return keep;
+  }
+  function markWrong(t, y) {
+    var keep = lcsMarks(String(y || ''), String(t || ''));
+    var h = '';
+    for (var i = 0; i < t.length; i++) {
+      h += keep[i] ? esc(t.charAt(i)) : '<span class="hit">' + esc(t.charAt(i)) + '</span>';
+    }
+    return h;
+  }
+  function testActions() {
+    return '<div class="tacts" style="margin-top:14px"><button class="btn" data-test-retry>다시 하기</button>' +
+      '<button class="btn primary grow" data-mark>암송 완료로 기록</button></div>' +
+      '<div class="tacts" style="margin-top:8px"><button class="btn ghost wide" data-goto="read">읽기로 돌아가기</button></div>';
+  }
+  function testHTML(kind) {
+    var v = current, lang = S.lang === 'en' ? 'en' : 'ko';
+    var body = '<div class="typebar"><div class="seg small" id="segTestType" role="group" aria-label="테스트 방식">' +
+      [['type', '타이핑'], ['blank', '빈칸 채우기'], ['order', '문장 배열']].map(function (x) {
+        return '<button data-testtype="' + x[0] + '" aria-pressed="' + (S.testType === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div></div>';
+
+    if (S.testType === 'order') return body + orderHTML();
+
+    var st = testState(v, lang, S.testType);
+    if (st.graded) return body + testResultHTML(st);
+    if (S.testType === 'blank') return body + testBlankHTML(v, lang, st);
+
+    var lines = st.lines, n = lines.length, L = lines[st.idx];
+    var h = '<div class="card panel">' +
+      '<p class="pref" style="color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.1em">확인 · ' + esc(v.ref) + (n > 1 ? ' · ' + lineLabel(L, st.idx) : '') + '</p>' +
+      '<p class="small muted" style="margin-top:9px">본문을 보지 않고 외운 대로 입력해 보세요. (' + (st.idx + 1) + ' / ' + n + '절)</p>' +
+      '<p class="tline blind" style="margin-top:10px;color:var(--ink2)">' + (lang === 'en' ? 'Type from memory.' : '기억나는 대로 적어 보세요.') + '</p>' +
+      '<textarea class="tinput" id="tinput" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + (lang === 'en' ? 'Type here…' : '여기에 입력…') + '">' +
+        esc(st.answers[st.idx] || '') + '</textarea>' +
+      '<div class="tacts">' + (st.idx > 0 ? '<button class="btn" data-test-prev>← 이전</button>' : '') +
+        (st.idx < n - 1 ? '<button class="btn primary grow" data-test-next>다음 절 →</button>'
+                        : '<button class="btn primary grow" data-test-grade>채점하기</button>') + '</div></div>';
+    h += '<p class="notice" style="margin-top:10px">' + n + '절을 모두 적고 채점하기를 누르면 정답률과 틀린 부분을 보여 드려요. 띄어쓰기는 채점에서 빼고 봅니다.</p>';
+    return body + h;
+  }
+  function gradeTypingTest(st) {
+    var totalD = 0, totalL = 0, rows = [];
+    st.lines.forEach(function (L, i) {
+      var t = cleanInfo(L.t).s.replace(/ /g, ''), y = cleanInfo(st.answers[i] || '').s.replace(/ /g, '');
+      var d = lev(y, t);
+      totalD += d; totalL += t.length;
+      rows.push({
+        label: lineLabel(L, i), t: t, y: y, d: d,
+        acc: t.length ? Math.max(0, Math.round((1 - d / t.length) * 100)) : (y ? 0 : 100)
+      });
+    });
+    st.graded = true;
+    st.res = { score: totalL ? Math.max(0, Math.round((1 - totalD / totalL) * 100)) : 0, rows: rows, kind: 'type' };
+    recordTest(st.res.score, 'type');
+  }
+  function testBlankHTML(v, lang, st) {
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    if (!text) return '<div class="card panel"><p class="muted">이 언어 본문이 없어요.</p></div>';
+    var toks = tokensOf(text);
+    var hide = hideSetFor(v, S.testLevel || 1, 16);
+    var total = Object.keys(hide).length;
+    var lvl = [1, 2, 3].map(function (n) {
+      return '<button data-level="' + n + '" aria-pressed="' + ((S.testLevel || 1) === n) + '">' + n + '단계</button>';
+    }).join('');
+    var out = [];
+    toks.forEach(function (t, i) {
+      if (!hide[i]) { out.push('<span class="tok">' + esc(t) + '</span>'); return; }
+      var bare = t.replace(/[^\w가-힣]/g, '');
+      var w = Math.max(2.2, (lang === 'en' ? bare.length * 0.62 : bare.length * 1.02) + 0.9);
+      out.push('<input class="binput" data-bi="' + i + '" style="width:' + w.toFixed(1) + 'em" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="빈칸 ' + (i + 1) + '">');
+    });
+    var h = '<div class="steps" id="segTLevel">' + lvl + '</div>';
+    h += '<div class="paper"><p class="pref">' + esc(v.ref) + ' · ' + (S.testLevel || 1) + '단계 빈칸 테스트</p>' +
+      '<p class="pko blankline' + (lang === 'en' ? ' en' : '') + '">' + out.join(' ') + '</p>' +
+      '<div class="blurbar"><span class="pg">빈칸 ' + total + '개</span><span class="grow"></span>' +
+      '<button class="btn sm p-ghost" data-test-grade style="min-height:34px">채점하기</button></div></div>';
+    h += '<p class="notice" style="margin-top:10px">빈칸에 단어를 직접 입력하고 채점하기를 누르세요. 띄어쓰기와 문장부호는 채점에서 빼고 봅니다.</p>';
+    return h;
+  }
+  function blankKey(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  }
+  function gradeBlankTest(v, lang, st) {
+    var text = lang === 'en' ? (v.en || '') : (v.ko || '');
+    var toks = tokensOf(text);
+    var inputs = document.querySelectorAll('.binput');
+    var right = 0, total = 0, wrong = [];
+    for (var k = 0; k < inputs.length; k++) {
+      var el = inputs[k], i = Number(el.getAttribute('data-bi'));
+      var want = toks[i] || '', got = el.value;
+      total++;
+      var ok = !!blankKey(got) && blankKey(got) === blankKey(want);
+      el.readOnly = true;
+      el.classList.add(ok ? 'ok' : 'bad');
+      if (ok) right++;
+      else wrong.push({ want: want, got: got });
+    }
+    var score = total ? Math.round(right / total * 100) : 0;
+    st.graded = true;
+    st.res = { score: score, rows: [], kind: 'blank', blank: { right: right, total: total, wrong: wrong } };
+    recordTest(score, 'blank');
+  }
+  function testResultHTML(st) {
+    var r = st.res, okAll = r.score >= 90;
+    var h = '<div class="card panel score"><p class="eyebrow">' + (okAll ? '확인 완료' : '한 번 더') + '</p>' +
+      '<p class="pct">' + r.score + '<small>%</small></p>' +
+      '<p class="lbl">' + (r.kind === 'blank'
+        ? ('빈칸 ' + r.blank.total + '개 중 ' + r.blank.right + '개 정답')
+        : (st.lines.length + '절 중 ' + r.rows.filter(function (x) { return x.d === 0; }).length + '절 완벽')) + '</p></div>';
+
+    if (r.kind === 'blank') {
+      if (r.blank.wrong.length) {
+        h += '<div class="card panel" style="margin-top:12px"><p class="h2">틀린 빈칸 <span class="cnt">' + r.blank.wrong.length + '</span></p>' +
+          '<div class="wrongbox" style="margin-top:10px">';
+        r.blank.wrong.slice(0, 12).forEach(function (x) {
+          h += '<div><span style="color:#ffb0a6;font-weight:800">' + esc(x.got || '(비움)') + '</span> → <b>' + esc(x.want) + '</b></div>';
+        });
+        if (r.blank.wrong.length > 12) h += '<div style="color:var(--dim)">… ' + (r.blank.wrong.length - 12) + '개 더</div>';
+        h += '</div></div>';
+      } else {
+        h += '<div class="done-box" style="margin-top:12px"><b>빈칸을 모두 맞혔어요 🎉</b><p>이 구절은 이제 외운 것 같아요.</p></div>';
+      }
+      return h + testActions();
+    }
+
+    var rows = '';
+    r.rows.forEach(function (x) {
+      rows += '<div class="linerow"><span class="no">' + esc(x.label) + '</span><span class="tx">' +
+        (x.d === 0 ? '완벽해요' : x.d + '자 차이') + '</span>' +
+        '<span class="pc ' + (x.d === 0 ? 'ok' : 'bad') + '">' + x.acc + '%</span></div>';
+    });
+    h += '<div class="card panel" style="margin-top:12px"><p class="h2">절별 정답률</p>' + rows + '</div>';
+    var wrong = r.rows.filter(function (x) { return x.d > 0; }).slice(0, 3);
+    if (wrong.length) {
+      h += '<div class="wrongbox"><b>틀린 부분</b> <span style="color:var(--dim)">— 붉은 글자가 빠지거나 달라진 곳</span>';
+      wrong.forEach(function (x) {
+        var cut = x.t.length > 70 ? x.t.slice(0, 70) + '…' : x.t;
+        h += '<div style="margin-top:9px"><span class="lbl">' + esc(x.label) + '</span><div style="margin-top:2px">' + markWrong(cut, x.y) + '</div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="done-box" style="margin-top:12px"><b>모든 절을 정확히 입력했어요 🎉</b><p>완벽해요. 암송 완료로 기록해 두세요.</p></div>';
+    }
+    return h + testActions();
+  }
+
+  /* ---------------- 축하 (093) ---------------- */
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas');
+    cv.className = 'confetti';
+    document.body.appendChild(cv);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
+    cv.style.width = window.innerWidth + 'px'; cv.style.height = window.innerHeight + 'px';
+    var ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    var colors = ['#f0d9a1', '#d3a24f', '#7fd8a8', '#e8c987', '#ffffff'];
+    var parts = [];
+    for (var i = 0; i < 70; i++) {
+      parts.push({
+        x: window.innerWidth / 2 + (Math.random() - .5) * 120,
+        y: window.innerHeight * 0.42 + (Math.random() - .5) * 40,
+        vx: (Math.random() - .5) * 7, vy: -Math.random() * 9 - 2,
+        s: 3 + Math.random() * 4, c: colors[i % colors.length],
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, life: 1
+      });
+    }
+    var t0 = performance.now();
+    function frame(t) {
+      var dt = Math.min(32, t - t0) / 16.6; t0 = t;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var alive = false;
+      parts.forEach(function (p) {
+        p.vy += 0.34 * dt; p.vx *= 0.995;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        p.life -= 0.007 * dt;
+        if (p.life > 0 && p.y < window.innerHeight + 30) {
+          alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+        }
+      });
+      if (alive) requestAnimationFrame(frame); else cv.remove();
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () { if (cv.parentNode) cv.remove(); }, 3200);
+  }
+
+  /* ---------------- 읽어주기 ---------------- */
+  function speechOK() {
+    return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  }
+  function pickVoice(lang) {
+    if (!speechOK()) return null;
+    var vs = window.speechSynthesis.getVoices() || [];
+    var want = lang.toLowerCase();
+    var exact = vs.filter(function (v) { return String(v.lang || '').replace('_', '-').toLowerCase() === want; });
+    if (exact.length) return exact[0];
+    var near = vs.filter(function (v) { return String(v.lang || '').toLowerCase().indexOf(want.slice(0, 2)) === 0; });
+    return near.length ? near[0] : null;
+  }
+  function splitSentences(text) {
+    var parts = String(text || '').match(/[^.!?。？！\n]+[.!?。？！]*/g) || [text];
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      if (p.length <= 110) { out.push(p); return; }
+      var buf = '';
+      (p.match(/[^,，·]+[,，·]?/g) || [p]).forEach(function (q) {   /* 긴 문장은 쉼표에서 끊는다 */
+        if ((buf + q).length > 110) { if (buf) out.push(buf.trim()); buf = q; }
+        else buf += q;
+      });
+      if (buf.trim()) out.push(buf.trim());
+    });
+    var merged = [];   /* 마침표·느낌표 뒤에 떨어진 닫는 따옴표는 앞 문장에 붙인다 */
+    out.forEach(function (p) {
+      if (!p) return;
+      if (merged.length) {
+        var close = p.match(/^[”’"'\)\]]+/);
+        if (close) { merged[merged.length - 1] += close[0]; p = p.slice(close[0].length); if (!p) return; }
+      }
+      merged.push(p);
+    });
+    return merged.length ? merged : [String(text || '')];
+  }
+  var speaking = null;   /* 재생 중 언어 ('ko-KR' | 'en-US') */
+  function clearHighlight() {
+    var on = document.querySelectorAll('.paper .s.on');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('on');
+  }
+  function highlightSentence(lang, idx) {
+    var sel = lang === 'ko-KR' ? '[data-text="ko"] .s' : '[data-text="en"] .s';
+    var spans = document.querySelectorAll(sel);
+    for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('on', i === idx);
+  }
+  function stopSpeak() {
+    if (!speechOK()) return;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    speaking = null; clearHighlight();
+    syncSpeakButtons();
+  }
+  function speak(text, lang, ref, units) {
+    if (!speechOK()) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
+    stopSpeak();
+    var chunks = units && units.length ? units.map(function (u) { return u.t; }) : splitSentences(text);
+    if (!chunks.length) { toast('읽을 본문이 없어요'); return; }
+    var started = false;
+    speaking = lang;              /* 버튼이 바로 반응하도록 먼저 켠다 */
+    syncSpeakButtons();
+    chunks.forEach(function (c, i) {
+      var u = new window.SpeechSynthesisUtterance(c);
+      u.lang = lang; u.rate = Number(S.rate) || 1; u.pitch = 1;
+      var v = pickVoice(lang); if (v) u.voice = v;
+      u.onstart = function () { started = true; highlightSentence(lang, i); };
+      if (i === chunks.length - 1) {
+        u.onend = function () { speaking = null; clearHighlight(); syncSpeakButtons(); };
+        u.onerror = function (ev) {
+          var code = ev && ev.error;
+          speaking = null; clearHighlight(); syncSpeakButtons();
+          if (code && code !== 'interrupted' && code !== 'canceled') {
+            toast('읽어주기를 시작하지 못했어요 · 기기 음성 설정을 확인해 주세요');
+          }
+        };
+      }
+      try { window.speechSynthesis.speak(u); } catch (e) { speaking = null; syncSpeakButtons(); }
+    });
+    /* 음성이 아예 없어 시작조차 못 하는 기기: 무반응으로 끝나지 않게 안내하고 되돌린다 */
+    setTimeout(function () {
+      if (!started && speaking === lang && !window.speechSynthesis.speaking) {
+        speaking = null; syncSpeakButtons();
+        toast('읽어주기를 시작하지 못했어요 · 기기 음성 설정을 확인해 주세요');
+      }
+    }, 2600);
+  }
+  function syncSpeakButtons() {
+    var stop = document.querySelector('[data-stop]');
+    if (stop) stop.hidden = !speaking;
+    var btns = document.querySelectorAll('[data-speak]');
+    for (var i = 0; i < btns.length; i++) {
+      var l = btns[i].getAttribute('data-speak');
+      var code = l === 'ko' ? 'ko-KR' : 'en-US';
+      var on = speaking === code;
+      btns[i].classList.toggle('on', on);
+      var circ = btns[i].querySelector('.circ');
+      if (circ) {
+        if (!circ.dataset.play) circ.dataset.play = circ.innerHTML;
+        circ.innerHTML = on
+          ? '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>'
+          : circ.dataset.play;
+      }
+    }
+  }
+  function movePill() {
+    var bar = document.querySelector('.tabbar');
+    if (!bar || bar.hidden) return;
+    var box = bar.querySelector('.in');
+    var active = box && box.querySelector('.tab[aria-selected="true"]');
+    var pill = box && box.querySelector('.pill');
+    if (!active || !pill) return;
+    var r = active.getBoundingClientRect(), pr = box.getBoundingClientRect();
+    pill.style.left = (r.left - pr.left) + 'px';
+    pill.style.width = r.width + 'px';
+    bar.classList.add('ready');
+  }
+  window.addEventListener('resize', function () { setTimeout(movePill, 60); }, { passive: true });
+
+  if (speechOK()) {
+    try { window.speechSynthesis.onvoiceschanged = function () { /* 음성 목록 갱신 */ }; } catch (e) {}
+  }
+
+  /* ================= 설교로 채우는 성경 ================= */
+  var BIBLE_TOT = { books: 66, chapters: 1189, verses: 31102,
+    ot: { books: 39, chapters: 929, verses: 23145 },
+    nt: { books: 27, chapters: 260, verses: 7957 } };
+  /* 66권: 이름 · 장 수 · 절 수 · 짧은 이름 */
+  var BOOKS = [
+    ['창세기',50,1533,'창'],['출애굽기',40,1213,'출'],['레위기',27,859,'레'],['민수기',36,1288,'민'],
+    ['신명기',34,959,'신'],['여호수아',24,658,'수'],['사사기',21,618,'삿'],['룻기',4,85,'룻'],
+    ['사무엘상',31,810,'삼상'],['사무엘하',24,695,'삼하'],['열왕기상',22,816,'왕상'],['열왕기하',25,719,'왕하'],
+    ['역대상',29,942,'대상'],['역대하',36,822,'대하'],['에스라',10,280,'스'],['느헤미야',13,406,'느'],
+    ['에스더',10,167,'에'],['욥기',42,1070,'욥'],['시편',150,2461,'시'],['잠언',31,915,'잠'],
+    ['전도서',12,222,'전'],['아가',8,117,'아'],['이사야',66,1292,'사'],['예레미야',52,1364,'렘'],
+    ['예레미야애가',5,154,'애'],['에스겔',48,1273,'겔'],['다니엘',12,357,'단'],['호세아',14,197,'호'],
+    ['요엘',3,73,'욜'],['아모스',9,146,'암'],['오바댜',1,21,'옵'],['요나',4,48,'욘'],
+    ['미가',7,105,'미'],['나훔',3,47,'나'],['하박국',3,56,'합'],['스바냐',3,53,'습'],
+    ['학개',2,38,'학'],['스가랴',14,211,'슥'],['말라기',4,55,'말'],
+    ['마태복음',28,1071,'마'],['마가복음',16,678,'막'],['누가복음',24,1151,'눅'],['요한복음',21,879,'요'],
+    ['사도행전',28,1007,'행'],['로마서',16,433,'롬'],['고린도전서',16,437,'고전'],['고린도후서',13,257,'고후'],
+    ['갈라디아서',6,149,'갈'],['에베소서',6,155,'엡'],['빌립보서',4,104,'빌'],['골로새서',4,95,'골'],
+    ['데살로니가전서',5,89,'살전'],['데살로니가후서',3,47,'살후'],['디모데전서',6,113,'딤전'],['디모데후서',4,83,'딤후'],
+    ['디도서',3,46,'딛'],['빌레몬서',1,25,'몬'],['히브리서',13,303,'히'],['야고보서',5,108,'약'],
+    ['베드로전서',5,105,'벧전'],['베드로후서',3,61,'벧후'],['요한일서',5,105,'요일'],['요한이서',1,13,'요이'],
+    ['요한삼서',1,14,'요삼'],['유다서',1,25,'유'],['요한계시록',22,404,'계']
+  ];
+  var BOOK_IDX = {};
+  BOOKS.forEach(function (b, i) {
+    BOOK_IDX[b[0]] = i;
+    if (b[3] && BOOK_IDX[b[3]] == null) BOOK_IDX[b[3]] = i;
+  });
+  function commaNum(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function bookOf(ref) {
+    var s = String(ref || '').replace(/\s+/g, '');
+    var m = s.match(/^([1-3]?[가-힣]+?)(\d+:)/);
+    if (!m) return -1;
+    var k = m[1];
+    if (BOOK_IDX[k] != null) return BOOK_IDX[k];
+    for (var i = 0; i < BOOKS.length; i++) {
+      if (BOOKS[i][0].indexOf(k) === 0) return i;
+    }
+    return -1;
+  }
+  /* 설교 하나가 다룬 장·절 — verses.json의 절 목록을 먼저 쓰고, 없으면 ref를 푼다 */
+  function itemUnits(v) {
+    var b = bookOf(v.ref);
+    var chapters = {}, vs = [], seen = {};
+    var lines = v.koVerses;
+    if (b >= 0 && Array.isArray(lines) && lines.length) {
+      lines.forEach(function (x) {
+        var c = Number(x.c), n = Number(x.v);
+        if (!c || !n) return;
+        chapters[c] = 1;
+        var k = c + ':' + n;
+        if (!seen[k]) { seen[k] = 1; vs.push(k); }
+      });
+    }
+    if (b >= 0 && !vs.length) {
+      var r = String(v.ref || '').replace(/\s+/g, '').match(/(\d+):(\d+)(?:-(\d+):(\d+)|-(\d+))?/);
+      if (r) {
+        var c1 = Number(r[1]), v1 = Number(r[2]);
+        chapters[c1] = 1;
+        if (r[3] && r[4]) {
+          chapters[Number(r[3])] = 1;
+          if (Number(r[3]) === c1) { for (var x1 = v1; x1 <= Number(r[4]); x1++) vs.push(c1 + ':' + x1); }
+          else vs.push(c1 + ':' + v1);      /* 여러 장 범위는 장까지만 센다 */
+        } else if (r[5]) {
+          for (var x2 = v1; x2 <= Number(r[5]); x2++) vs.push(c1 + ':' + x2);
+        } else {
+          vs.push(c1 + ':' + v1);
+        }
+      }
+    }
+    return { book: b, chapters: Object.keys(chapters).map(Number), verses: vs };
+  }
+  function yearOf(v) {
+    var s = String(v.date || v.worship || '');
+    return /^\d{4}/.test(s) ? s.slice(0, 4) : '';
+  }
+  function bibleYears() {
+    var y = {};
+    verses.forEach(function (v) { var k = yearOf(v); if (k) y[k] = 1; });
+    return Object.keys(y).sort().reverse();
+  }
+  function bcvCoverage(items) {
+    var per = {}, chCite = {}, vCite = {}, used = 0;
+    items.forEach(function (v) {
+      var u = itemUnits(v);
+      if (u.book < 0) return;
+      used++;
+      var B = per[u.book] || (per[u.book] = { ch: {}, v: {} });
+      u.chapters.forEach(function (c) { B.ch[c] = 1; var k = u.book + ':' + c; chCite[k] = (chCite[k] || 0) + 1; });
+      u.verses.forEach(function (kv) { B.v[kv] = 1; var k = u.book + ':' + kv; vCite[k] = (vCite[k] || 0) + 1; });
+    });
+    var chKeys = Object.keys(chCite), vKeys = Object.keys(vCite);
+    var t = { per: per, sermons: items.length, used: used,
+      books: Object.keys(per).length, chapters: chKeys.length, verses: vKeys.length,
+      cites: 0, vcites: 0, repeats: [],
+      ot: { books: 0, chapters: 0, verses: 0 }, nt: { books: 0, chapters: 0, verses: 0 } };
+    chKeys.forEach(function (k) { t.cites += chCite[k]; });
+    vKeys.forEach(function (k) { t.vcites += vCite[k]; });
+    chKeys.forEach(function (k) { t[Number(k.split(':')[0]) < 39 ? 'ot' : 'nt'].chapters++; });
+    vKeys.forEach(function (k) { t[Number(k.split(':')[0]) < 39 ? 'ot' : 'nt'].verses++; });
+    Object.keys(per).forEach(function (k) { t[Number(k) < 39 ? 'ot' : 'nt'].books++; });
+    chKeys.forEach(function (k) {
+      if (chCite[k] > 1) { var p = k.split(':'); t.repeats.push({ b: Number(p[0]), c: Number(p[1]), n: chCite[k] }); }
+    });
+    t.repeats.sort(function (a, b) { return b.n - a.n || a.b - b.b; });
+    t.vreps = [];
+    vKeys.forEach(function (k) {
+      if (vCite[k] > 1) { var p = k.split(':'); t.vreps.push({ b: Number(p[0]), c: Number(p[1]), v: Number(p[2]), n: vCite[k] }); }
+    });
+    t.vreps.sort(function (a, b) { return b.n - a.n || a.b - b.b || a.c - b.c || a.v - b.v; });
+    t.dupChapters = t.cites - t.chapters;
+    t.dupVerses = t.vcites - t.verses;
+    return t;
+  }
+  function pctOf(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function pctText(a, b) {
+    if (!b) return '0';
+    var p = a / b * 100;
+    if (p >= 10) return String(Math.round(p));
+    if (p >= 1) return String(Math.round(p * 10) / 10);
+    return String(Math.round(p * 100) / 100);
+  }
+
+  var bYear = null;
+  var qStr = '';
+  function renderBible() {
+    var years = bibleYears();
+    if (bYear !== 'all' && years.indexOf(bYear) < 0) {
+      var cy = String(new Date().getFullYear());
+      bYear = years.indexOf(cy) >= 0 ? cy : (years[0] || 'all');
+    }
+    var items = bYear === 'all' ? verses : verses.filter(function (v) { return yearOf(v) === bYear; });
+    var t = bcvCoverage(items);
+    var pv = pctOf(t.verses, BIBLE_TOT.verses);
+    var pvTxt = pctText(t.verses, BIBLE_TOT.verses);
+
+    var h = '<div class="seg scroll" id="segYear" role="group" aria-label="기간">' +
+      '<button data-year="all" aria-pressed="' + (bYear === 'all') + '">전체 누적</button>';
+    years.forEach(function (y) {
+      h += '<button data-year="' + y + '" aria-pressed="' + (bYear === y) + '">' + y + '년</button>';
+    });
+    h += '</div>';
+
+    h += '<div class="card dash" style="margin-top:12px">' +
+      '<p class="eyebrow">' + (bYear === 'all' ? '전체 누적' : bYear + '년') + ' · 설교 ' + t.sermons + '편</p>' +
+      '<div class="dash-row"><div class="grow">' +
+        '<p class="dash-num">' + t.books + '<span> / 66</span> <em>권</em></p>' +
+        '<p class="small muted" style="margin-top:7px">' + t.chapters + '장 · ' + commaNum(t.verses) + '절을 다뤘어요</p>' +
+      '</div>' + ring(pv, { label: pvTxt + '%', size: 66, sw: 5.5 }) + '</div>' +
+      '<div class="dbar"><span style="width:' + pv + '%"></span></div>' +
+      '<div class="bstat">' +
+        '<div><b>' + t.books + '<small>/66</small></b><span>권</span></div>' +
+        '<div><b>' + t.chapters + '<small>/' + commaNum(BIBLE_TOT.chapters) + '</small></b><span>장</span></div>' +
+        '<div><b>' + commaNum(t.verses) + '<small>/' + commaNum(BIBLE_TOT.verses) + '</small></b><span>절</span></div>' +
+      '</div>' +
+      '<p class="bsay">' + (t.verses
+        ? '설교 본문만으로 성경 전체 ' + commaNum(BIBLE_TOT.verses) + '절 중 ' + pvTxt + '%를 담았어요'
+        : '아직 집계된 설교 본문이 없어요') + '</p>' +
+    '</div>';
+
+    var otp = pctOf(t.ot.verses, BIBLE_TOT.ot.verses);
+    var ntp = pctOf(t.nt.verses, BIBLE_TOT.nt.verses);
+    h += '<div class="card panel"><p class="h2">구약 · 신약</p>' +
+      '<div class="tsplit"><div class="thead">구약<span>' + t.ot.books + ' / 39권</span></div>' +
+        '<div class="tbar"><i style="width:' + otp + '%"></i></div>' +
+        '<p class="tsub">' + t.ot.chapters + ' / ' + commaNum(BIBLE_TOT.ot.chapters) + '장 · ' +
+          commaNum(t.ot.verses) + ' / ' + commaNum(BIBLE_TOT.ot.verses) + '절 · ' + pctText(t.ot.verses, BIBLE_TOT.ot.verses) + '%</p></div>' +
+      '<div class="tsplit"><div class="thead">신약<span>' + t.nt.books + ' / 27권</span></div>' +
+        '<div class="tbar"><i style="width:' + ntp + '%"></i></div>' +
+        '<p class="tsub">' + t.nt.chapters + ' / ' + commaNum(BIBLE_TOT.nt.chapters) + '장 · ' +
+          commaNum(t.nt.verses) + ' / ' + commaNum(BIBLE_TOT.nt.verses) + '절 · ' + pctText(t.nt.verses, BIBLE_TOT.nt.verses) + '%</p></div>' +
+    '</div>';
+
+    h += '<div class="card panel"><p class="h2">공통·반복 본문</p>' +
+      '<p class="small muted" style="margin-top:7px">' +
+        (t.repeats.length
+          ? '같은 본문을 여러 설교에서 다시 다뤘어요. 합치면 ' + t.cites + '장이지만 실제로는 ' + t.chapters + '장이에요.'
+          : (t.chapters ? '아직 같은 본문을 두 번 이상 다룬 설교는 없어요.' : '설교가 쌓이면 여기에 보여요.')) +
+      '</p>' +
+      (t.repeats.length ? '<div class="reps">' + t.repeats.slice(0, 8).map(function (r) {
+        return '<span>' + BOOKS[r.b][0] + ' ' + r.c + '장 · ' + r.n + '회</span>';
+      }).join('') + '</div>' : '') +
+      (t.vreps.length ? '<p class="bsay" style="text-align:left;margin-top:8px">같은 절을 다시 다룬 곳 · ' +
+        t.vreps.slice(0, 5).map(function (r) {
+          return BOOKS[r.b][0] + ' ' + r.c + ':' + r.v + ' <b style="color:var(--gold2)">' + r.n + '회</b>';
+        }).join(' · ') + '</p>' : '') +
+      '<p class="bsay" style="text-align:left">인용한 절 ' + commaNum(t.vcites) + '개 · 중복을 빼면 ' + commaNum(t.verses) + '개' +
+        (t.dupVerses > 0 ? ' (겹친 절 ' + commaNum(t.dupVerses) + ')' : '') + '</p>' +
+    '</div>';
+
+    function rows(from, to) {
+      var out = '';
+      for (var i = from; i < to; i++) {
+        var B = t.per[i];
+        var n = B ? Object.keys(B.ch).length : 0;
+        out += '<div class="bkrow' + (n ? '' : ' off') + '"><span class="nm">' + BOOKS[i][0] + '</span>' +
+          '<span class="barb"><i style="width:' + pctOf(n, BOOKS[i][1]) + '%"></i></span>' +
+          '<span class="mt">' + n + '/' + BOOKS[i][1] + '장</span></div>';
+      }
+      return out;
+    }
+    h += '<details class="bk-grp"' + (t.ot.books ? ' open' : '') + '><summary><b>구약</b><span>' + t.ot.books + ' / 39권 채움</span></summary>' + rows(0, 39) + '</details>';
+    h += '<details class="bk-grp"' + (t.nt.books ? ' open' : '') + '><summary><b>신약</b><span>' + t.nt.books + ' / 27권 채움</span></summary>' + rows(39, 66) + '</details>';
+    h += '<p class="bsay" style="margin-top:14px">기준 · 개역개정 66권 ' + commaNum(BIBLE_TOT.chapters) + '장 ' + commaNum(BIBLE_TOT.verses) + '절</p>';
+    $('bibleBody').innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+  function renderBibleCard() {
+    var el = $('bibleCard');
+    if (!el) return;
+    if (!verses.length) { el.innerHTML = ''; return; }
+    var t = bcvCoverage(verses);
+    var pv = pctOf(t.verses, BIBLE_TOT.verses);
+    var pvTxt = pctText(t.verses, BIBLE_TOT.verses);
+    el.innerHTML = '<button class="card bhome" data-nav="bible">' +
+      ring(pv, { label: pvTxt + '%', size: 46, sw: 3.8 }) +
+      '<span class="mid"><span class="eb">설교로 채우는 성경</span>' +
+      '<b>' + t.books + '권 · ' + t.chapters + '장 · ' + commaNum(t.verses) + '절</b>' +
+      '<p>설교 ' + t.used + '편이 담은 본문이에요</p></span>' +
+      '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
+  }
+
+  /* ---------------- 라우팅 ---------------- */
+  function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  function show(screen) {
+    $('screen-home').hidden = screen !== 'home';
+    $('screen-study').hidden = screen !== 'study';
+    $('screen-bible').hidden = screen !== 'bible';
+    $('tabbar').hidden = screen !== 'study';
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    var h = location.hash.replace(/^#/, '');
+    if (h.indexOf('/v/') === 0) {
+      var id = decodeURIComponent(h.slice(3));
+      var v = findVerse(id);
+      if (!v) { show('home'); renderHome(); return; }
+      var changed = !current || current.id !== v.id;
+      current = v;
+      if (changed) {
+        ui.revealed = new Set(); ui.showAll = false; ui.order = null;
+        ui.type = null; ui.test = null; ui.focusType = false; stopSpeak();
+        S.mode = 'read';   /* 새 구절은 항상 읽기 탭부터 */
+      }
+      S.lastId = v.id; save();
+      show('study'); renderStudy();
+      return;
+    }
+    if (h === '/bible') { show('bible'); renderBible(); return; }
+    if (h === '/manage') { location.replace(location.pathname + location.search + '#/'); return; }
+    show('home'); renderHome();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bindGlobal() {
+    document.addEventListener('click', function (e) {
+      var th = e.target.closest('[data-themeopt]');
+      if (th) {
+        S.theme = th.getAttribute('data-themeopt'); save(); applyTheme();
+        toast(S.theme === 'system' ? '기기 설정에 맞춰요' : (S.theme === 'light' ? '라이트 모드로 봐요' : '다크 모드로 봐요'));
+        return;
+      }
+      var fsb = e.target.closest('#segFs button');
+      if (fsb) { S.fs = Number(fsb.getAttribute('data-fs')); save(); applyFs(); return; }
+      if (e.target.closest('#btnBackup')) { backupRecords(); return; }
+      if (e.target.closest('#btnResetAll')) { resetAllRecords(); return; }
+      if (e.target.closest('#btnSettings')) { openSettings(); return; }
+      if (e.target.closest('#setClose') || e.target.id === 'setWrap') { closeSettings(); return; }
+      var fbt = e.target.closest('[data-filter]');
+      if (fbt) { S.filter = fbt.getAttribute('data-filter'); save(); renderHome(); return; }
+      var hbt = e.target.closest('#segHint button');
+      if (hbt) { S.typeHint = hbt.getAttribute('data-hint'); ui.type = null; save(); renderStudy(); return; }
+      var tbt = e.target.closest('#segTestType button');
+      if (tbt) { S.testType = tbt.getAttribute('data-testtype'); ui.test = null; save(); renderStudy(); return; }
+      var tlv = e.target.closest('#segTLevel button');
+      if (tlv) { S.testLevel = Number(tlv.getAttribute('data-level')); ui.test = null; save(); renderStudy(); return; }
+      if (e.target.closest('[data-type-skip]')) {
+        if (ui.type) {
+          ui.type.idx++;
+          if (ui.type.idx >= ui.type.lines.length) { ui.type.idx = ui.type.lines.length - 1; ui.type.finished = true; }
+          renderStudy();
+        }
+        return;
+      }
+      if (e.target.closest('[data-type-restart]')) { ui.type = null; renderStudy(); return; }
+      if (e.target.closest('[data-test-next]')) {
+        captureTestInput();
+        if (ui.test) ui.test.idx = Math.min(ui.test.lines.length - 1, ui.test.idx + 1);
+        renderStudy(); return;
+      }
+      if (e.target.closest('[data-test-prev]')) {
+        captureTestInput();
+        if (ui.test) ui.test.idx = Math.max(0, ui.test.idx - 1);
+        renderStudy(); return;
+      }
+      if (e.target.closest('[data-test-grade]')) {
+        var lang0 = S.lang === 'en' ? 'en' : 'ko';
+        if (S.testType === 'blank') gradeBlankTest(current, lang0, ui.test || testState(current, lang0, 'blank'));
+        else { captureTestInput(); if (ui.test) gradeTypingTest(ui.test); }
+        renderStudy();
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (e.target.closest('[data-test-retry]')) { ui.test = null; renderStudy(); window.scrollTo(0, 0); return; }
+      var open = e.target.closest('[data-open]');
+      if (open) {
+        S.mode = 'read'; save();   /* 목록·이어서 카드로 구절을 열면 읽기 탭부터 */
+        go('#/v/' + encodeURIComponent(open.getAttribute('data-open')));
+        return;
+      }
+      var listen = e.target.closest('[data-listen]');
+      if (listen) {
+        var v = findVerse(listen.getAttribute('data-listen'));
+        if (!v) return;
+        var text = S.lang === 'en' ? (v.en || v.ko) : v.ko;
+        speak(text, S.lang === 'en' ? 'en-US' : 'ko-KR', v.ref, readUnits(v, S.lang === 'en' ? 'en' : 'ko'));
+        toast('읽어 드릴게요 · ' + (S.lang === 'en' ? 'English' : '한글'));
+        return;
+      }
+      var sp = e.target.closest('[data-speak]');
+      if (sp) {
+        var lang = sp.getAttribute('data-speak');
+        if (speaking === (lang === 'ko' ? 'ko-KR' : 'en-US')) { stopSpeak(); return; }
+        var body = lang === 'ko' ? current.ko : (current.en || '');
+        if (!body) { toast(lang === 'ko' ? '한글 본문이 없어요' : '영어 본문이 없어요'); return; }
+        speak(body, lang === 'ko' ? 'ko-KR' : 'en-US', current.ref, readUnits(current, lang));
+        return;
+      }
+      if (e.target.closest('[data-stop]')) { stopSpeak(); return; }
+      var rate = e.target.closest('[data-rate]');
+      if (rate) {
+        S.rate = Number(rate.getAttribute('data-rate')); save();
+        if (speaking) { var wasKo = speaking === 'ko-KR'; stopSpeak(); speak(wasKo ? current.ko : (current.en || ''), wasKo ? 'ko-KR' : 'en-US', current.ref, readUnits(current, wasKo ? 'ko' : 'en')); }
+        renderStudy();
+        return;
+      }
+      if (e.target.closest('#btnBack')) { go('#/'); return; }
+      if (e.target.closest('#btnBack3')) { go('#/'); return; }
+      var nav = e.target.closest('[data-nav]');
+      if (nav) { go('#/' + nav.getAttribute('data-nav')); return; }
+      if (e.target.closest('#qClear') || e.target.closest('#qClear2')) {
+        qStr = ''; if ($('qSearch')) $('qSearch').value = ''; renderHome(); return;
+      }
+      var yb = e.target.closest('#segYear button');
+      if (yb) { bYear = yb.getAttribute('data-year'); renderBible(); return; }
+      if (e.target.closest('#btnReload2') || e.target.closest('#btnEmptyReload')) {
+        verseState = 'loading'; renderHome();
+        fetchVerses().then(function (ok) { mergeVerses(); renderHome(); toast(ok ? '구절 목록을 다시 불러왔어요' : '아직 불러오지 못했어요'); });
+        return;
+      }
+      var goto = e.target.closest('[data-goto]');
+      if (goto) {
+        S.mode = goto.getAttribute('data-goto'); save();
+        ui.revealed = new Set(); ui.showAll = false; stopSpeak(); renderStudy();
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (e.target.closest('[data-undo]')) { if (ui.order) { ui.order.placed.pop(); renderStudy(); } return; }
+      if (e.target.closest('[data-shuffle]')) { ui.order = null; renderStudy(); return; }
+      if (e.target.closest('[data-reveal]')) {
+        if (ui.order) { ui.order.placed = ui.order.parts.map(function (_, i) { return i; }); ui.order.cheat = true; }
+        renderStudy(); toast('정답을 채웠어요'); return;
+      }
+      if (e.target.closest('[data-done]')) { markDone(current.id); toast('암송 완료로 기록했어요'); renderStudy(); renderHome(); return; }
+      if (e.target.closest('[data-mark]')) {
+        markDone(current.id);
+        confetti();
+        toast('오늘 암송 완료 · 연속 ' + streak() + '일');
+        if (navigator.vibrate) { try { navigator.vibrate([12, 40, 12]); } catch (err) {} }
+        renderStudy(); renderHome(); return;
+      }
+      if (e.target.closest('[data-reset]')) {
+        if (!current) return;
+        if (!confirm('이 구절의 암송 기록을 지울까요?')) return;
+        delete S.records[current.id]; save(); renderStudy(); renderHome(); toast('기록을 지웠어요'); return;
+      }
+      var tab = e.target.closest('.tab');
+      if (tab) {
+        S.mode = tab.getAttribute('data-mode'); save();
+        ui.revealed = new Set(); ui.showAll = false; stopSpeak(); renderStudy();
+        return;
+      }
+      var lg = e.target.closest('#segLang button');
+      if (lg) {
+        S.lang = lg.getAttribute('data-lang'); save();
+        ui.revealed = new Set(); ui.showAll = false; ui.order = null; stopSpeak(); renderStudy();
+        return;
+      }
+    });
+
+    $('modeBody').addEventListener('input', function (e) {      var t = e.target;
+      if (t && (t.id === 'tinput')) onTypeInput(t);
+    });
+    $('modeBody').addEventListener('compositionstart', function () { composing = true; });
+    $('modeBody').addEventListener('compositionend', function (e) {
+      composing = false;
+      if (e.target && e.target.id === 'tinput') onTypeInput(e.target);
+    });
+    $('modeBody').addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('binput')) { try { t.select(); } catch (err) {} }
+    });
+    window.addEventListener('hashchange', route);
+    if ($('qSearch')) {
+      $('qSearch').addEventListener('input', function () {
+        qStr = this.value;
+        var c = $('qClear'); if (c) c.hidden = !qStr;
+        renderHome();
+      });
+      $('qSearch').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { this.blur(); }
+      });
+    }
+    if (mqDark) {
+      var onScheme = function () { if (S.theme === 'system') applyTheme(); };
+      if (mqDark.addEventListener) mqDark.addEventListener('change', onScheme);
+      else if (mqDark.addListener) mqDark.addListener(onScheme);
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && $('setWrap') && $('setWrap').classList.contains('show')) closeSettings();
+    });
+    window.addEventListener('scroll', function () {
+      var head = document.querySelector('#screen-study .study-head');
+      if (!head || $('screen-study').hidden) return;
+      head.classList.toggle('compact', window.scrollY > 36);
+    }, { passive: true });
+    window.addEventListener('pagehide', function () { if (speechOK()) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
+  }
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    applyTheme();
+    applyFs();
+    bindGlobal();
+    show('home'); renderHome();
+    fetchVerses().then(function () {
+      route();
+      renderHome();
+      if (!base.length) toast('verses.json을 못 읽었어요 · 잠시 후 다시 시도해 주세요');
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (e) { console.warn('SW 실패', e); });
+      });
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
