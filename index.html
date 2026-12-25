@@ -196,6 +196,12 @@ h1,h2,h3,p{margin:0}
 .seg button[aria-pressed="true"]{background:linear-gradient(170deg,#1d3247,#16283a);color:var(--ink);
   box-shadow:0 3px 10px rgba(0,0,0,.3), inset 0 0 0 1px var(--line)}
 .seg.small button{min-height:34px;font-size:12.5px}
+.seg{position:relative}
+.seg button{position:relative;z-index:1;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}
+.seg button:active{transform:scale(.95)}
+.seg .fx-s{border-radius:11px;background:linear-gradient(170deg,#1d3247,#16283a);box-shadow:0 3px 10px rgba(0,0,0,.3), inset 0 0 0 1px var(--line)}
+html[data-theme="light"] .seg .fx-s{background:linear-gradient(170deg,#fffdf8,#f4ecdc);box-shadow:0 2px 6px rgba(90,70,30,.10), inset 0 0 0 1px rgba(150,110,40,.22)}
+.seg.fx button[aria-pressed="true"],html[data-theme="light"] .seg.fx button[aria-pressed="true"]{background:none;box-shadow:none}
 
 /* ---------- 학습 화면 ---------- */
 .study-head{display:flex;align-items:flex-start;gap:10px;padding:4px 0 12px}
@@ -383,6 +389,15 @@ h1,h2,h3,p{margin:0}
 .tabbar.ready .pill{opacity:1}
 .tab[aria-selected="true"]{background:none}
 
+/* 앱 모음과 같은 눌림과 미끄러짐 (아래 FX) */
+html{overflow-x:clip}
+.fx-s{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1)}
+.tabbar .pill{transition:left .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1)}
+.tab{position:relative;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}
+.tab:active{transform:scale(.9)}
+.tab svg{transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.tab[aria-selected="true"] svg{transform:translateY(-1px) scale(1.06)}
+
 /* 집중 모드 — 스크롤하면 접히는 헤더 (212·466) */
 .study-head{transition:padding .2s ease}
 .study-head.compact h1{font-size:14px;opacity:.85}
@@ -527,12 +542,12 @@ h1,h2,h3,p{margin:0}
 /* 바텀 시트 (336) — 화면 아래에서 올라오고 바로 반영 (289) */
 .sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
   background:rgba(4,10,18,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  opacity:0;pointer-events:none;transition:opacity .2s}
+  opacity:0;pointer-events:none;transition:opacity .3s}
 .sheet-wrap.show{opacity:1;pointer-events:auto}
 .sheet{width:100%;max-width:520px;background:linear-gradient(180deg,#152a3e,#0e1d2d);
   border-radius:22px 22px 0 0;border-top:1px solid var(--line);
   padding:10px 16px calc(20px + var(--sab));max-height:86dvh;overflow:auto;
-  transform:translateY(18px);transition:transform .26s cubic-bezier(.22,.8,.2,1)}
+  transform:translateY(105%);transition:transform .42s cubic-bezier(.32,.72,0,1)}
 .sheet-wrap.show .sheet{transform:none}
 .sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--w18);margin:4px auto 12px}
 .sheet-head{display:flex;align-items:center;gap:8px}
@@ -988,6 +1003,54 @@ html[data-theme="light"] .brand span{color:#6a6459}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* 앱 모음과 같은 움직임: 고른 칸 뒤의 배경이 새 칸으로 미끄러지고(slide), 화면은 가는 쪽에서 살짝 밀려 들어와요(view).
+   slide(살필 곳, [[칸을 담은 상자, 고른 칸, {x, y: 안쪽 여백, line: 밑줄 두께, pad: 글자 폭에 맞추기}]]). 상자를 다시 그려도 앞자리에서 이어져요. */
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function put(s, at, still) {
+    s.style.transition = still || calm.matches ? 'none' : '';
+    s.style.transform = 'translate(' + at[0] + 'px,' + at[1] + 'px)'; s.style.width = at[2] + 'px'; s.style.height = at[3] + 'px'; s.style.opacity = 1;
+    s.fxAt = at.join();
+  }
+  function slide(root, rules) {
+    if (!root || !window.MutationObserver) return;
+    var live = {}, ro = window.ResizeObserver ? new ResizeObserver(function () { run(true); }) : null;
+    function run(still) {
+      var now = {};
+      rules.forEach(function (r) {
+        var o = r[2] || {}, boxes = r[0] ? root.querySelectorAll(r[0]) : [root];
+        [].forEach.call(boxes, function (box) {
+          var a = box.querySelector(r[1]), s = box.fxS && box.fxS.parentNode === box ? box.fxS : null;
+          if (!a || !a.offsetWidth) { if (s) { s.style.opacity = 0; s.fxAt = ''; } return; }
+          var x = (o.x || 0) + (o.pad ? parseFloat(getComputedStyle(a).paddingLeft) || 0 : 0), y = o.y || 0;
+          var at = [a.offsetLeft + x, a.offsetTop + y, a.offsetWidth - 2 * x, a.offsetHeight - 2 * y];
+          if (o.line) { at[1] = a.offsetTop + a.offsetHeight - o.line; at[3] = o.line; }
+          var key = r[0] + [].map.call(box.querySelectorAll('a,button'), function (c) { return c.textContent.replace(/[\d\s]+/g, ''); }).join('|');
+          now[key] = at;
+          if (!s) {
+            s = document.createElement('span'); s.className = 'fx-s'; s.setAttribute('aria-hidden', 'true');
+            box.appendChild(s); box.fxS = s; box.classList.add('fx'); if (ro) ro.observe(box);
+            put(s, live[key] || at, true);
+          }
+          if (s.fxAt === at.join()) return;
+          var jump = still || !s.fxAt; if (!jump) s.getBoundingClientRect();
+          put(s, at, jump);
+        });
+      });
+      live = now;
+    }
+    new MutationObserver(function () { run(); }).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-current', 'aria-selected', 'aria-pressed'] });
+    run(true);
+  }
+  function view(el, dir) {
+    if (!el || !dir || calm.matches || !el.animate) return;
+    el.animate([{ opacity: 0, transform: 'translateX(' + (dir > 0 ? 28 : -28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.32,.72,0,1)' });
+  }
+  document.addEventListener('touchstart', function () {}, { passive: true });   // 아이폰에서도 누르는 동안의 모양이 보이게
+  window.FX = { slide: slide, view: view };
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -2635,7 +2698,10 @@ html[data-theme="light"] .brand span{color:#6a6459}
 
   /* ---------------- 라우팅 ---------------- */
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  var shown = '';
   function show(screen) {
+    if (shown && shown !== screen) FX.view($('screen-' + screen), screen === 'home' ? -1 : 1);   // 들어갈 때는 오른쪽, 돌아올 때는 왼쪽에서
+    shown = screen;
     $('screen-home').hidden = screen !== 'home';
     $('screen-study').hidden = screen !== 'study';
     $('screen-bible').hidden = screen !== 'bible';
@@ -2665,6 +2731,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
   }
 
   /* ---------------- 이벤트 ---------------- */
+  FX.slide(document.body, [['.seg', '[aria-pressed="true"]']]);
   function bindGlobal() {
     document.addEventListener('click', function (e) {
       var th = e.target.closest('[data-themeopt]');
@@ -2789,8 +2856,10 @@ html[data-theme="light"] .brand span{color:#6a6459}
       }
       var tab = e.target.closest('.tab');
       if (tab) {
+        var all = [].slice.call(tab.parentNode.querySelectorAll('.tab')), was = S.mode;
         S.mode = tab.getAttribute('data-mode'); save();
         ui.revealed = new Set(); ui.showAll = false; stopSpeak(); renderStudy();
+        FX.view($('modeBody'), all.indexOf(tab) - all.findIndex(function (x) { return x.getAttribute('data-mode') === was; }));
         return;
       }
       var lg = e.target.closest('#segLang button');
