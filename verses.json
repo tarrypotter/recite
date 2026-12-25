@@ -1,7 +1,7 @@
 {
  "format": "recite-verses",
  "version": 2,
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
  "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-26 설교 40편(같은 본문은 최신 설교로 묶어 36개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
@@ -242,17 +242,167 @@
    "source": "복음 (2026-12-25)"
   },
   {
-   "id": "mat25-31-46",
-   "title": "양과 염소(3)",
+   "id": "mat25-1-46",
+   "title": "보시기에 좋았더라",
    "date": "2026-12-24",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-24 목요예배",
-   "ref": "마태복음 25:31-46",
+   "ref": "마태복음 25:1-46",
    "koVersion": "개역개정",
    "enVersion": "NIV",
-   "ko": "인자가 자기 영광으로 모든 천사와 함께 올 때에 자기 영광의 보좌에 앉으리니 모든 민족을 그 앞에 모으고 각각 구분하기를 목자가 양과 염소를 구분하는 것 같이 하여 양은 그 오른편에 염소는 왼편에 두리라 그 때에 임금이 그 오른편에 있는 자들에게 이르시되 내 아버지께 복 받을 자들이여 나아와 창세로부터 너희를 위하여 예비된 나라를 상속받으라 내가 주릴 때에 너희가 먹을 것을 주었고 목마를 때에 마시게 하였고 나그네 되었을 때에 영접하였고 헐벗었을 때에 옷을 입혔고 병들었을 때에 돌보았고 옥에 갇혔을 때에 와서 보았느니라 이에 의인들이 대답하여 이르되 주여 우리가 어느 때에 주께서 주리신 것을 보고 음식을 대접하였으며 목마르신 것을 보고 마시게 하였나이까 어느 때에 나그네 되신 것을 보고 영접하였으며 헐벗으신 것을 보고 옷 입혔나이까 어느 때에 병드신 것이나 옥에 갇히신 것을 보고 가서 뵈었나이까 하리니 임금이 대답하여 이르시되 내가 진실로 너희에게 이르노니 너희가 여기 내 형제 중에 지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라 하시고 또 왼편에 있는 자들에게 이르시되 저주를 받은 자들아 나를 떠나 마귀와 그 사자들을 위하여 예비된 영원한 불에 들어가라 내가 주릴 때에 너희가 먹을 것을 주지 아니하였고 목마를 때에 마시게 하지 아니하였고 나그네 되었을 때에 영접하지 아니하였고 헐벗었을 때에 옷 입히지 아니하였고 병들었을 때와 옥에 갇혔을 때에 돌보지 아니하였느니라 하시니 그들도 대답하여 이르되 주여 우리가 어느 때에 주께서 주리신 것이나 목마르신 것이나 나그네 되신 것이나 헐벗으신 것이나 병드신 것이나 옥에 갇히신 것을 보고 공양하지 아니하더이까 이에 임금이 대답하여 이르시되 내가 진실로 너희에게 이르노니 이 지극히 작은 자 하나에게 하지 아니한 것이 곧 내게 하지 아니한 것이니라 하시리니 그들은 영벌에, 의인들은 영생에 들어가리라",
-   "en": "“When the Son of Man comes in his glory, and all the angels with him, he will sit on his glorious throne. All the nations will be gathered before him, and he will separate the people one from another as a shepherd separates the sheep from the goats. He will put the sheep on his right and the goats on his left. “Then the King will say to those on his right, ‘Come, you who are blessed by my Father; take your inheritance, the kingdom prepared for you since the creation of the world. For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink, I was a stranger and you invited me in, I needed clothes and you clothed me, I was sick and you looked after me, I was in prison and you came to visit me.’ “Then the righteous will answer him, ‘Lord, when did we see you hungry and feed you, or thirsty and give you something to drink? When did we see you a stranger and invite you in, or needing clothes and clothe you? When did we see you sick or in prison and go to visit you?’ “The King will reply, ‘Truly I tell you, whatever you did for one of the least of these brothers and sisters of mine, you did for me.’ “Then he will say to those on his left, ‘Depart from me, you who are cursed, into the eternal fire prepared for the devil and his angels. For I was hungry and you gave me nothing to eat, I was thirsty and you gave me nothing to drink, I was a stranger and you did not invite me in, I needed clothes and you did not clothe me, I was sick and in prison and you did not look after me.’ “They also will answer, ‘Lord, when did we see you hungry or thirsty or a stranger or needing clothes or sick or in prison, and did not help you?’ “He will reply, ‘Truly I tell you, whatever you did not do for one of the least of these, you did not do for me.’ “Then they will go away to eternal punishment, but the righteous to eternal life.”",
+   "ko": "그 때에 천국은 마치 등을 들고 신랑을 맞으러 나간 열 처녀와 같다 하리니 그 중의 다섯은 미련하고 다섯은 슬기 있는 자라 미련한 자들은 등을 가지되 기름을 가지지 아니하고 슬기 있는 자들은 그릇에 기름을 담아 등과 함께 가져갔더니 신랑이 더디 오므로 다 졸며 잘새 밤중에 소리가 나되 보라 신랑이로다 맞으러 나오라 하매 이에 그 처녀들이 다 일어나 등을 준비할새 미련한 자들이 슬기 있는 자들에게 이르되 우리 등불이 꺼져가니 너희 기름을 좀 나눠 달라 하거늘 슬기 있는 자들이 대답하여 이르되 우리와 너희가 쓰기에 다 부족할까 하노니 차라리 파는 자들에게 가서 너희 쓸 것을 사라 하니 그들이 사러 간 사이에 신랑이 오므로 준비하였던 자들은 함께 혼인 잔치에 들어가고 문은 닫힌지라 그 후에 남은 처녀들이 와서 이르되 주여 주여 우리에게 열어 주소서 대답하여 이르되 진실로 너희에게 이르노니 내가 너희를 알지 못하노라 하였느니라 그런즉 깨어 있으라 너희는 그 날과 그 때를 알지 못하느니라 또 어떤 사람이 타국에 갈 때 그 종들을 불러 자기 소유를 맡김과 같으니 각각 그 재능대로 한 사람에게는 금 다섯 달란트를, 한 사람에게는 두 달란트를, 한 사람에게는 한 달란트를 주고 떠났더니 다섯 달란트 받은 자는 바로 가서 그것으로 장사하여 또 다섯 달란트를 남기고 두 달란트 받은 자도 그같이 하여 또 두 달란트를 남겼으되 한 달란트 받은 자는 가서 땅을 파고 그 주인의 돈을 감추어 두었더니 오랜 후에 그 종들의 주인이 돌아와 그들과 결산할새 다섯 달란트 받았던 자는 다섯 달란트를 더 가지고 와서 이르되 주인이여 내게 다섯 달란트를 주셨는데 보소서 내가 또 다섯 달란트를 남겼나이다 그 주인이 이르되 잘하였도다 착하고 충성된 종아 네가 적은 일에 충성하였으매 내가 많은 것을 네게 맡기리니 네 주인의 즐거움에 참여할지어다 하고 두 달란트 받았던 자도 와서 이르되 주인이여 내게 두 달란트를 주셨는데 보소서 내가 또 두 달란트를 남겼나이다 그 주인이 이르되 잘하였도다 착하고 충성된 종아 네가 적은 일에 충성하였으매 내가 많은 것을 네게 맡기리니 네 주인의 즐거움에 참여할지어다 하고 한 달란트 받았던 자는 와서 이르되 주인이여 당신은 굳은 사람이라 심지 않은 데서 거두고 헤치지 않은 데서 모으는 줄을 내가 알았으므로 두려워하여 나가서 당신의 달란트를 땅에 감추어 두었었나이다 보소서 당신의 것을 가지셨나이다 그 주인이 대답하여 이르되 악하고 게으른 종아 나는 심지 않은 데서 거두고 헤치지 않은 데서 모으는 줄로 네가 알았느냐 그러면 네가 마땅히 내 돈을 취리하는 자들에게나 맡겼다가 내가 돌아와서 내 원금과 이자를 받게 하였을 것이니라 하고 그에게서 그 한 달란트를 빼앗아 열 달란트 가진 자에게 주라 무릇 있는 자는 받아 풍족하게 되고 없는 자는 그 있는 것까지 빼앗기리라 이 무익한 종을 바깥 어두운 데로 내쫓으라 거기서 슬피 울며 이를 갈리라 하니라 인자가 자기 영광으로 모든 천사와 함께 올 때에 자기 영광의 보좌에 앉으리니 모든 민족을 그 앞에 모으고 각각 구분하기를 목자가 양과 염소를 구분하는 것 같이 하여 양은 그 오른편에 염소는 왼편에 두리라 그 때에 임금이 그 오른편에 있는 자들에게 이르시되 내 아버지께 복 받을 자들이여 나아와 창세로부터 너희를 위하여 예비된 나라를 상속받으라 내가 주릴 때에 너희가 먹을 것을 주었고 목마를 때에 마시게 하였고 나그네 되었을 때에 영접하였고 헐벗었을 때에 옷을 입혔고 병들었을 때에 돌보았고 옥에 갇혔을 때에 와서 보았느니라 이에 의인들이 대답하여 이르되 주여 우리가 어느 때에 주께서 주리신 것을 보고 음식을 대접하였으며 목마르신 것을 보고 마시게 하였나이까 어느 때에 나그네 되신 것을 보고 영접하였으며 헐벗으신 것을 보고 옷 입혔나이까 어느 때에 병드신 것이나 옥에 갇히신 것을 보고 가서 뵈었나이까 하리니 임금이 대답하여 이르시되 내가 진실로 너희에게 이르노니 너희가 여기 내 형제 중에 지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라 하시고 또 왼편에 있는 자들에게 이르시되 저주를 받은 자들아 나를 떠나 마귀와 그 사자들을 위하여 예비된 영원한 불에 들어가라 내가 주릴 때에 너희가 먹을 것을 주지 아니하였고 목마를 때에 마시게 하지 아니하였고 나그네 되었을 때에 영접하지 아니하였고 헐벗었을 때에 옷 입히지 아니하였고 병들었을 때와 옥에 갇혔을 때에 돌보지 아니하였느니라 하시니 그들도 대답하여 이르되 주여 우리가 어느 때에 주께서 주리신 것이나 목마르신 것이나 나그네 되신 것이나 헐벗으신 것이나 병드신 것이나 옥에 갇히신 것을 보고 공양하지 아니하더이까 이에 임금이 대답하여 이르시되 내가 진실로 너희에게 이르노니 이 지극히 작은 자 하나에게 하지 아니한 것이 곧 내게 하지 아니한 것이니라 하시리니 그들은 영벌에, 의인들은 영생에 들어가리라",
+   "en": "“At that time the kingdom of heaven will be like ten virgins who took their lamps and went out to meet the bridegroom. Five of them were foolish and five were wise. The foolish ones took their lamps but did not take any oil with them. The wise ones, however, took oil in jars along with their lamps. The bridegroom was a long time in coming, and they all became drowsy and fell asleep. “At midnight the cry rang out: ‘Here’s the bridegroom! Come out to meet him!’ “Then all the virgins woke up and trimmed their lamps. The foolish ones said to the wise, ‘Give us some of your oil; our lamps are going out.’ “‘No,’ they replied, ‘there may not be enough for both us and you. Instead, go to those who sell oil and buy some for yourselves.’ “But while they were on their way to buy the oil, the bridegroom arrived. The virgins who were ready went in with him to the wedding banquet. And the door was shut. “Later the others also came. ‘Lord, Lord,’ they said, ‘open the door for us!’ “But he replied, ‘Truly I tell you, I don’t know you.’ “Therefore keep watch, because you do not know the day or the hour. “Again, it will be like a man going on a journey, who called his servants and entrusted his wealth to them. To one he gave five bags of gold, to another two bags, and to another one bag, each according to his ability. Then he went on his journey. The man who had received five bags of gold went at once and put his money to work and gained five bags more. So also, the one with two bags of gold gained two more. But the man who had received one bag went off, dug a hole in the ground and hid his master’s money. “After a long time the master of those servants returned and settled accounts with them. The man who had received five bags of gold brought the other five. ‘Master,’ he said, ‘you entrusted me with five bags of gold. See, I have gained five more.’ “His master replied, ‘Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Come and share your master’s happiness!’ “The man with two bags of gold also came. ‘Master,’ he said, ‘you entrusted me with two bags of gold; see, I have gained two more.’ “His master replied, ‘Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Come and share your master’s happiness!’ “Then the man who had received one bag of gold came. ‘Master,’ he said, ‘I knew that you are a hard man, harvesting where you have not sown and gathering where you have not scattered seed. So I was afraid and went out and hid your gold in the ground. See, here is what belongs to you.’ “His master replied, ‘You wicked, lazy servant! So you knew that I harvest where I have not sown and gather where I have not scattered seed? Well then, you should have put my money on deposit with the bankers, so that when I returned I would have received it back with interest. “‘So take the bag of gold from him and give it to the one who has ten bags. For whoever has will be given more, and they will have an abundance. Whoever does not have, even what they have will be taken from them. And throw that worthless servant outside, into the darkness, where there will be weeping and gnashing of teeth.’ “When the Son of Man comes in his glory, and all the angels with him, he will sit on his glorious throne. All the nations will be gathered before him, and he will separate the people one from another as a shepherd separates the sheep from the goats. He will put the sheep on his right and the goats on his left. “Then the King will say to those on his right, ‘Come, you who are blessed by my Father; take your inheritance, the kingdom prepared for you since the creation of the world. For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink, I was a stranger and you invited me in, I needed clothes and you clothed me, I was sick and you looked after me, I was in prison and you came to visit me.’ “Then the righteous will answer him, ‘Lord, when did we see you hungry and feed you, or thirsty and give you something to drink? When did we see you a stranger and invite you in, or needing clothes and clothe you? When did we see you sick or in prison and go to visit you?’ “The King will reply, ‘Truly I tell you, whatever you did for one of the least of these brothers and sisters of mine, you did for me.’ “Then he will say to those on his left, ‘Depart from me, you who are cursed, into the eternal fire prepared for the devil and his angels. For I was hungry and you gave me nothing to eat, I was thirsty and you gave me nothing to drink, I was a stranger and you did not invite me in, I needed clothes and you did not clothe me, I was sick and in prison and you did not look after me.’ “They also will answer, ‘Lord, when did we see you hungry or thirsty or a stranger or needing clothes or sick or in prison, and did not help you?’ “He will reply, ‘Truly I tell you, whatever you did not do for one of the least of these, you did not do for me.’ “Then they will go away to eternal punishment, but the righteous to eternal life.”",
    "koVerses": [
+    {
+     "c": 25,
+     "v": 1,
+     "t": "그 때에 천국은 마치 등을 들고 신랑을 맞으러 나간 열 처녀와 같다 하리니"
+    },
+    {
+     "c": 25,
+     "v": 2,
+     "t": "그 중의 다섯은 미련하고 다섯은 슬기 있는 자라"
+    },
+    {
+     "c": 25,
+     "v": 3,
+     "t": "미련한 자들은 등을 가지되 기름을 가지지 아니하고"
+    },
+    {
+     "c": 25,
+     "v": 4,
+     "t": "슬기 있는 자들은 그릇에 기름을 담아 등과 함께 가져갔더니"
+    },
+    {
+     "c": 25,
+     "v": 5,
+     "t": "신랑이 더디 오므로 다 졸며 잘새"
+    },
+    {
+     "c": 25,
+     "v": 6,
+     "t": "밤중에 소리가 나되 보라 신랑이로다 맞으러 나오라 하매"
+    },
+    {
+     "c": 25,
+     "v": 7,
+     "t": "이에 그 처녀들이 다 일어나 등을 준비할새"
+    },
+    {
+     "c": 25,
+     "v": 8,
+     "t": "미련한 자들이 슬기 있는 자들에게 이르되 우리 등불이 꺼져가니 너희 기름을 좀 나눠 달라 하거늘"
+    },
+    {
+     "c": 25,
+     "v": 9,
+     "t": "슬기 있는 자들이 대답하여 이르되 우리와 너희가 쓰기에 다 부족할까 하노니 차라리 파는 자들에게 가서 너희 쓸 것을 사라 하니"
+    },
+    {
+     "c": 25,
+     "v": 10,
+     "t": "그들이 사러 간 사이에 신랑이 오므로 준비하였던 자들은 함께 혼인 잔치에 들어가고 문은 닫힌지라"
+    },
+    {
+     "c": 25,
+     "v": 11,
+     "t": "그 후에 남은 처녀들이 와서 이르되 주여 주여 우리에게 열어 주소서"
+    },
+    {
+     "c": 25,
+     "v": 12,
+     "t": "대답하여 이르되 진실로 너희에게 이르노니 내가 너희를 알지 못하노라 하였느니라"
+    },
+    {
+     "c": 25,
+     "v": 13,
+     "t": "그런즉 깨어 있으라 너희는 그 날과 그 때를 알지 못하느니라"
+    },
+    {
+     "c": 25,
+     "v": 14,
+     "t": "또 어떤 사람이 타국에 갈 때 그 종들을 불러 자기 소유를 맡김과 같으니"
+    },
+    {
+     "c": 25,
+     "v": 15,
+     "t": "각각 그 재능대로 한 사람에게는 금 다섯 달란트를, 한 사람에게는 두 달란트를, 한 사람에게는 한 달란트를 주고 떠났더니"
+    },
+    {
+     "c": 25,
+     "v": 16,
+     "t": "다섯 달란트 받은 자는 바로 가서 그것으로 장사하여 또 다섯 달란트를 남기고"
+    },
+    {
+     "c": 25,
+     "v": 17,
+     "t": "두 달란트 받은 자도 그같이 하여 또 두 달란트를 남겼으되"
+    },
+    {
+     "c": 25,
+     "v": 18,
+     "t": "한 달란트 받은 자는 가서 땅을 파고 그 주인의 돈을 감추어 두었더니"
+    },
+    {
+     "c": 25,
+     "v": 19,
+     "t": "오랜 후에 그 종들의 주인이 돌아와 그들과 결산할새"
+    },
+    {
+     "c": 25,
+     "v": 20,
+     "t": "다섯 달란트 받았던 자는 다섯 달란트를 더 가지고 와서 이르되 주인이여 내게 다섯 달란트를 주셨는데 보소서 내가 또 다섯 달란트를 남겼나이다"
+    },
+    {
+     "c": 25,
+     "v": 21,
+     "t": "그 주인이 이르되 잘하였도다 착하고 충성된 종아 네가 적은 일에 충성하였으매 내가 많은 것을 네게 맡기리니 네 주인의 즐거움에 참여할지어다 하고"
+    },
+    {
+     "c": 25,
+     "v": 22,
+     "t": "두 달란트 받았던 자도 와서 이르되 주인이여 내게 두 달란트를 주셨는데 보소서 내가 또 두 달란트를 남겼나이다"
+    },
+    {
+     "c": 25,
+     "v": 23,
+     "t": "그 주인이 이르되 잘하였도다 착하고 충성된 종아 네가 적은 일에 충성하였으매 내가 많은 것을 네게 맡기리니 네 주인의 즐거움에 참여할지어다 하고"
+    },
+    {
+     "c": 25,
+     "v": 24,
+     "t": "한 달란트 받았던 자는 와서 이르되 주인이여 당신은 굳은 사람이라 심지 않은 데서 거두고 헤치지 않은 데서 모으는 줄을 내가 알았으므로"
+    },
+    {
+     "c": 25,
+     "v": 25,
+     "t": "두려워하여 나가서 당신의 달란트를 땅에 감추어 두었었나이다 보소서 당신의 것을 가지셨나이다"
+    },
+    {
+     "c": 25,
+     "v": 26,
+     "t": "그 주인이 대답하여 이르되 악하고 게으른 종아 나는 심지 않은 데서 거두고 헤치지 않은 데서 모으는 줄로 네가 알았느냐"
+    },
+    {
+     "c": 25,
+     "v": 27,
+     "t": "그러면 네가 마땅히 내 돈을 취리하는 자들에게나 맡겼다가 내가 돌아와서 내 원금과 이자를 받게 하였을 것이니라 하고"
+    },
+    {
+     "c": 25,
+     "v": 28,
+     "t": "그에게서 그 한 달란트를 빼앗아 열 달란트 가진 자에게 주라"
+    },
+    {
+     "c": 25,
+     "v": 29,
+     "t": "무릇 있는 자는 받아 풍족하게 되고 없는 자는 그 있는 것까지 빼앗기리라"
+    },
+    {
+     "c": 25,
+     "v": 30,
+     "t": "이 무익한 종을 바깥 어두운 데로 내쫓으라 거기서 슬피 울며 이를 갈리라 하니라"
+    },
     {
      "c": 25,
      "v": 31,
@@ -337,6 +487,156 @@
    "enVerses": [
     {
      "c": 25,
+     "v": 1,
+     "t": "“At that time the kingdom of heaven will be like ten virgins who took their lamps and went out to meet the bridegroom."
+    },
+    {
+     "c": 25,
+     "v": 2,
+     "t": "Five of them were foolish and five were wise."
+    },
+    {
+     "c": 25,
+     "v": 3,
+     "t": "The foolish ones took their lamps but did not take any oil with them."
+    },
+    {
+     "c": 25,
+     "v": 4,
+     "t": "The wise ones, however, took oil in jars along with their lamps."
+    },
+    {
+     "c": 25,
+     "v": 5,
+     "t": "The bridegroom was a long time in coming, and they all became drowsy and fell asleep."
+    },
+    {
+     "c": 25,
+     "v": 6,
+     "t": "“At midnight the cry rang out: ‘Here’s the bridegroom! Come out to meet him!’"
+    },
+    {
+     "c": 25,
+     "v": 7,
+     "t": "“Then all the virgins woke up and trimmed their lamps."
+    },
+    {
+     "c": 25,
+     "v": 8,
+     "t": "The foolish ones said to the wise, ‘Give us some of your oil; our lamps are going out.’"
+    },
+    {
+     "c": 25,
+     "v": 9,
+     "t": "“‘No,’ they replied, ‘there may not be enough for both us and you. Instead, go to those who sell oil and buy some for yourselves.’"
+    },
+    {
+     "c": 25,
+     "v": 10,
+     "t": "“But while they were on their way to buy the oil, the bridegroom arrived. The virgins who were ready went in with him to the wedding banquet. And the door was shut."
+    },
+    {
+     "c": 25,
+     "v": 11,
+     "t": "“Later the others also came. ‘Lord, Lord,’ they said, ‘open the door for us!’"
+    },
+    {
+     "c": 25,
+     "v": 12,
+     "t": "“But he replied, ‘Truly I tell you, I don’t know you.’"
+    },
+    {
+     "c": 25,
+     "v": 13,
+     "t": "“Therefore keep watch, because you do not know the day or the hour."
+    },
+    {
+     "c": 25,
+     "v": 14,
+     "t": "“Again, it will be like a man going on a journey, who called his servants and entrusted his wealth to them."
+    },
+    {
+     "c": 25,
+     "v": 15,
+     "t": "To one he gave five bags of gold, to another two bags, and to another one bag, each according to his ability. Then he went on his journey."
+    },
+    {
+     "c": 25,
+     "v": 16,
+     "t": "The man who had received five bags of gold went at once and put his money to work and gained five bags more."
+    },
+    {
+     "c": 25,
+     "v": 17,
+     "t": "So also, the one with two bags of gold gained two more."
+    },
+    {
+     "c": 25,
+     "v": 18,
+     "t": "But the man who had received one bag went off, dug a hole in the ground and hid his master’s money."
+    },
+    {
+     "c": 25,
+     "v": 19,
+     "t": "“After a long time the master of those servants returned and settled accounts with them."
+    },
+    {
+     "c": 25,
+     "v": 20,
+     "t": "The man who had received five bags of gold brought the other five. ‘Master,’ he said, ‘you entrusted me with five bags of gold. See, I have gained five more.’"
+    },
+    {
+     "c": 25,
+     "v": 21,
+     "t": "“His master replied, ‘Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Come and share your master’s happiness!’"
+    },
+    {
+     "c": 25,
+     "v": 22,
+     "t": "“The man with two bags of gold also came. ‘Master,’ he said, ‘you entrusted me with two bags of gold; see, I have gained two more.’"
+    },
+    {
+     "c": 25,
+     "v": 23,
+     "t": "“His master replied, ‘Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Come and share your master’s happiness!’"
+    },
+    {
+     "c": 25,
+     "v": 24,
+     "t": "“Then the man who had received one bag of gold came. ‘Master,’ he said, ‘I knew that you are a hard man, harvesting where you have not sown and gathering where you have not scattered seed."
+    },
+    {
+     "c": 25,
+     "v": 25,
+     "t": "So I was afraid and went out and hid your gold in the ground. See, here is what belongs to you.’"
+    },
+    {
+     "c": 25,
+     "v": 26,
+     "t": "“His master replied, ‘You wicked, lazy servant! So you knew that I harvest where I have not sown and gather where I have not scattered seed?"
+    },
+    {
+     "c": 25,
+     "v": 27,
+     "t": "Well then, you should have put my money on deposit with the bankers, so that when I returned I would have received it back with interest."
+    },
+    {
+     "c": 25,
+     "v": 28,
+     "t": "“‘So take the bag of gold from him and give it to the one who has ten bags."
+    },
+    {
+     "c": 25,
+     "v": 29,
+     "t": "For whoever has will be given more, and they will have an abundance. Whoever does not have, even what they have will be taken from them."
+    },
+    {
+     "c": 25,
+     "v": 30,
+     "t": "And throw that worthless servant outside, into the darkness, where there will be weeping and gnashing of teeth.’"
+    },
+    {
+     "c": 25,
      "v": 31,
      "t": "“When the Son of Man comes in his glory, and all the angels with him, he will sit on his glorious throne."
     },
@@ -417,195 +717,105 @@
     }
    ],
    "order": 3,
-   "source": "양과 염소(3) (2026-12-24)"
+   "source": "보시기에 좋았더라 (2026-12-24)"
   },
   {
-   "id": "2ki14-8-24",
-   "title": "이어지는 왕들의 죄 i (53)",
+   "id": "mat1-18-25",
+   "title": "그 이름 예수",
    "date": "2026-12-23",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-23 수요예배",
-   "ref": "열왕기하 14:8-24",
+   "ref": "마태복음 1:18-25",
    "koVersion": "개역개정",
    "enVersion": "NIV",
-   "ko": "아마샤가 예후의 손자 여호아하스의 아들 이스라엘의 왕 요아스에게 사자를 보내 이르되 오라 우리가 서로 대면하자 한지라 이스라엘의 왕 요아스가 유다의 왕 아마샤에게 사람을 보내 이르되 레바논 가시나무가 레바논 백향목에게 전갈을 보내어 이르기를 네 딸을 내 아들에게 주어 아내로 삼게 하라 하였더니 레바논 들짐승이 지나가다가 그 가시나무를 짓밟았느니라 네가 에돔을 쳐서 파하였으므로 마음이 교만하였으니 스스로 영광을 삼아 왕궁에나 네 집으로 돌아가라 어찌하여 화를 자취하여 너와 유다가 함께 망하고자 하느냐 하나 아마샤가 듣지 아니하므로 이스라엘의 왕 요아스가 올라와서 그와 유다의 왕 아마샤가 유다의 벧세메스에서 대면하였더니 유다가 이스라엘 앞에서 패하여 각기 장막으로 도망한지라 이스라엘 왕 요아스가 벧세메스에서 아하시야의 손자 요아스의 아들 유다 왕 아마샤를 사로잡고 예루살렘에 이르러 예루살렘 성벽을 에브라임 문에서부터 성 모퉁이 문까지 사백 규빗을 헐고 또 여호와의 성전과 왕궁 곳간에 있는 금 은과 모든 기명을 탈취하고 또 사람을 볼모로 잡고서 사마리아로 돌아갔더라 요아스의 남은 사적과 그의 업적과 또 유다의 왕 아마샤와 싸운 일은 이스라엘 왕 역대지략에 기록되지 아니하였느냐 요아스가 그의 조상들과 함께 자매 이스라엘 왕들과 사마리아에 함께 장사되고 그의 아들 여로보암이 대신하여 왕이 되니라 이스라엘의 왕 여호아하스의 아들 요아스가 죽은 후에도 유다의 왕 요아스의 아들 아마샤가 십오 년간을 생존하였더라 아마샤의 남은 행적은 유다 왕 역대지략에 기록되지 아니하였느냐 예루살렘에서 무리가 그를 반역한 고로 그가 라기스로 도망하였더니 반역한 무리가 사람을 라기스로 따라 보내 그를 거기서 죽이게 하고 그 시체를 말에 실어다가 예루살렘에서 그의 조상들과 함께 다윗 성에 장사하니라 유다 온 백성이 아사랴를 그의 아버지 아마샤를 대신하여 왕으로 삼으니 그 때에 그의 나이가 십육 세라 아마샤가 그의 조상들과 함께 잔 후에 아사랴가 엘랏을 건축하여 유다에 복귀시켰더라 유다의 왕 요아스의 아들 아마샤 제십오년에 이스라엘의 왕 요아스의 아들 여로보암이 사마리아에서 왕이 되어 사십일 년간 다스렸으며 여호와 보시기에 악을 행하여 이스라엘에게 범죄하게 한 느밧의 아들 여로보암의 모든 죄에서 떠나지 아니하였더라",
-   "en": "Then Amaziah sent messengers to Jehoash son of Jehoahaz, the son of Jehu, king of Israel, with the challenge: “Come, let us face each other in battle.” But Jehoash king of Israel replied to Amaziah king of Judah: “A thistle in Lebanon sent a message to a cedar in Lebanon, ‘Give your daughter to my son in marriage.’ Then a wild beast in Lebanon came along and trampled the thistle underfoot. You have indeed defeated Edom and now you are arrogant. Glory in your victory, but stay at home! Why ask for trouble and cause your own downfall and that of Judah also?” Amaziah, however, would not listen, so Jehoash king of Israel attacked. He and Amaziah king of Judah faced each other at Beth Shemesh in Judah. Judah was routed by Israel, and every man fled to his home. Jehoash king of Israel captured Amaziah king of Judah, the son of Joash, the son of Ahaziah, at Beth Shemesh. Then Jehoash went to Jerusalem and broke down the wall of Jerusalem from the Ephraim Gate to the Corner Gate—a section about four hundred cubits long. He took all the gold and silver and all the articles found in the temple of the Lord and in the treasuries of the royal palace. He also took hostages and returned to Samaria. As for the other events of the reign of Jehoash, what he did and his achievements, including his war against Amaziah king of Judah, are they not written in the book of the annals of the kings of Israel? Jehoash rested with his ancestors and was buried in Samaria with the kings of Israel. And Jeroboam his son succeeded him as king. Amaziah son of Joash king of Judah lived for fifteen years after the death of Jehoash son of Jehoahaz king of Israel. As for the other events of Amaziah’s reign, are they not written in the book of the annals of the kings of Judah? They conspired against him in Jerusalem, and he fled to Lachish, but they sent men after him to Lachish and killed him there. He was brought back by horse and was buried in Jerusalem with his ancestors, in the City of David. Then all the people of Judah took Azariah, who was sixteen years old, and made him king in place of his father Amaziah. He was the one who rebuilt Elath and restored it to Judah after Amaziah rested with his ancestors. In the fifteenth year of Amaziah son of Joash king of Judah, Jeroboam son of Jehoash king of Israel became king in Samaria, and he reigned forty-one years. He did evil in the eyes of the Lord and did not turn away from any of the sins of Jeroboam son of Nebat, which he had caused Israel to commit.",
+   "ko": "예수 그리스도의 나심은 이러하니라 그의 어머니 마리아가 요셉과 약혼하고 동거하기 전에 성령으로 잉태된 것이 나타났더니 그의 남편 요셉은 의로운 사람이라 그를 드러내지 아니하고 가만히 끊고자 하여 이 일을 생각할 때에 주의 사자가 현몽하여 이르되 다윗의 자손 요셉아 네 아내 마리아 데려오기를 무서워하지 말라 그에게 잉태된 자는 성령으로 된 것이라 아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 그들의 죄에서 구원할 자이심이라 하니라 이 모든 일이 된 것은 주께서 선지자로 하신 말씀을 이루려 하심이니 이르시되 보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라 요셉이 잠에서 깨어 일어나 주의 사자의 분부대로 행하여 그의 아내를 데려왔으나 아들을 낳기까지 동침하지 아니하더니 낳으매 이름을 예수라 하니라",
+   "en": "This is how the birth of Jesus the Messiah came about: His mother Mary was pledged to be married to Joseph, but before they came together, she was found to be pregnant through the Holy Spirit. Because Joseph her husband was faithful to the law, and yet did not want to expose her to public disgrace, he had in mind to divorce her quietly. But after he had considered this, an angel of the Lord appeared to him in a dream and said, “Joseph son of David, do not be afraid to take Mary home as your wife, because what is conceived in her is from the Holy Spirit. She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins.” All this took place to fulfill what the Lord had said through the prophet: “The virgin will conceive and give birth to a son, and they will call him Immanuel” (which means “God with us”). When Joseph woke up, he did what the angel of the Lord had commanded him and took Mary home as his wife. But he did not consummate their marriage until she gave birth to a son. And he gave him the name Jesus.",
    "koVerses": [
     {
-     "c": 14,
-     "v": 8,
-     "t": "아마샤가 예후의 손자 여호아하스의 아들 이스라엘의 왕 요아스에게 사자를 보내 이르되 오라 우리가 서로 대면하자 한지라"
-    },
-    {
-     "c": 14,
-     "v": 9,
-     "t": "이스라엘의 왕 요아스가 유다의 왕 아마샤에게 사람을 보내 이르되 레바논 가시나무가 레바논 백향목에게 전갈을 보내어 이르기를 네 딸을 내 아들에게 주어 아내로 삼게 하라 하였더니 레바논 들짐승이 지나가다가 그 가시나무를 짓밟았느니라"
-    },
-    {
-     "c": 14,
-     "v": 10,
-     "t": "네가 에돔을 쳐서 파하였으므로 마음이 교만하였으니 스스로 영광을 삼아 왕궁에나 네 집으로 돌아가라 어찌하여 화를 자취하여 너와 유다가 함께 망하고자 하느냐 하나"
-    },
-    {
-     "c": 14,
-     "v": 11,
-     "t": "아마샤가 듣지 아니하므로 이스라엘의 왕 요아스가 올라와서 그와 유다의 왕 아마샤가 유다의 벧세메스에서 대면하였더니"
-    },
-    {
-     "c": 14,
-     "v": 12,
-     "t": "유다가 이스라엘 앞에서 패하여 각기 장막으로 도망한지라"
-    },
-    {
-     "c": 14,
-     "v": 13,
-     "t": "이스라엘 왕 요아스가 벧세메스에서 아하시야의 손자 요아스의 아들 유다 왕 아마샤를 사로잡고 예루살렘에 이르러 예루살렘 성벽을 에브라임 문에서부터 성 모퉁이 문까지 사백 규빗을 헐고"
-    },
-    {
-     "c": 14,
-     "v": 14,
-     "t": "또 여호와의 성전과 왕궁 곳간에 있는 금 은과 모든 기명을 탈취하고 또 사람을 볼모로 잡고서 사마리아로 돌아갔더라"
-    },
-    {
-     "c": 14,
-     "v": 15,
-     "t": "요아스의 남은 사적과 그의 업적과 또 유다의 왕 아마샤와 싸운 일은 이스라엘 왕 역대지략에 기록되지 아니하였느냐"
-    },
-    {
-     "c": 14,
-     "v": 16,
-     "t": "요아스가 그의 조상들과 함께 자매 이스라엘 왕들과 사마리아에 함께 장사되고 그의 아들 여로보암이 대신하여 왕이 되니라"
-    },
-    {
-     "c": 14,
-     "v": 17,
-     "t": "이스라엘의 왕 여호아하스의 아들 요아스가 죽은 후에도 유다의 왕 요아스의 아들 아마샤가 십오 년간을 생존하였더라"
-    },
-    {
-     "c": 14,
+     "c": 1,
      "v": 18,
-     "t": "아마샤의 남은 행적은 유다 왕 역대지략에 기록되지 아니하였느냐"
+     "t": "예수 그리스도의 나심은 이러하니라 그의 어머니 마리아가 요셉과 약혼하고 동거하기 전에 성령으로 잉태된 것이 나타났더니"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 19,
-     "t": "예루살렘에서 무리가 그를 반역한 고로 그가 라기스로 도망하였더니 반역한 무리가 사람을 라기스로 따라 보내 그를 거기서 죽이게 하고"
+     "t": "그의 남편 요셉은 의로운 사람이라 그를 드러내지 아니하고 가만히 끊고자 하여"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 20,
-     "t": "그 시체를 말에 실어다가 예루살렘에서 그의 조상들과 함께 다윗 성에 장사하니라"
+     "t": "이 일을 생각할 때에 주의 사자가 현몽하여 이르되 다윗의 자손 요셉아 네 아내 마리아 데려오기를 무서워하지 말라 그에게 잉태된 자는 성령으로 된 것이라"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 21,
-     "t": "유다 온 백성이 아사랴를 그의 아버지 아마샤를 대신하여 왕으로 삼으니 그 때에 그의 나이가 십육 세라"
+     "t": "아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 그들의 죄에서 구원할 자이심이라 하니라"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 22,
-     "t": "아마샤가 그의 조상들과 함께 잔 후에 아사랴가 엘랏을 건축하여 유다에 복귀시켰더라"
+     "t": "이 모든 일이 된 것은 주께서 선지자로 하신 말씀을 이루려 하심이니 이르시되"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 23,
-     "t": "유다의 왕 요아스의 아들 아마샤 제십오년에 이스라엘의 왕 요아스의 아들 여로보암이 사마리아에서 왕이 되어 사십일 년간 다스렸으며"
+     "t": "보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 24,
-     "t": "여호와 보시기에 악을 행하여 이스라엘에게 범죄하게 한 느밧의 아들 여로보암의 모든 죄에서 떠나지 아니하였더라"
+     "t": "요셉이 잠에서 깨어 일어나 주의 사자의 분부대로 행하여 그의 아내를 데려왔으나"
+    },
+    {
+     "c": 1,
+     "v": 25,
+     "t": "아들을 낳기까지 동침하지 아니하더니 낳으매 이름을 예수라 하니라"
     }
    ],
    "enVerses": [
     {
-     "c": 14,
-     "v": 8,
-     "t": "Then Amaziah sent messengers to Jehoash son of Jehoahaz, the son of Jehu, king of Israel, with the challenge: “Come, let us face each other in battle.”"
-    },
-    {
-     "c": 14,
-     "v": 9,
-     "t": "But Jehoash king of Israel replied to Amaziah king of Judah: “A thistle in Lebanon sent a message to a cedar in Lebanon, ‘Give your daughter to my son in marriage.’ Then a wild beast in Lebanon came along and trampled the thistle underfoot."
-    },
-    {
-     "c": 14,
-     "v": 10,
-     "t": "You have indeed defeated Edom and now you are arrogant. Glory in your victory, but stay at home! Why ask for trouble and cause your own downfall and that of Judah also?”"
-    },
-    {
-     "c": 14,
-     "v": 11,
-     "t": "Amaziah, however, would not listen, so Jehoash king of Israel attacked. He and Amaziah king of Judah faced each other at Beth Shemesh in Judah."
-    },
-    {
-     "c": 14,
-     "v": 12,
-     "t": "Judah was routed by Israel, and every man fled to his home."
-    },
-    {
-     "c": 14,
-     "v": 13,
-     "t": "Jehoash king of Israel captured Amaziah king of Judah, the son of Joash, the son of Ahaziah, at Beth Shemesh. Then Jehoash went to Jerusalem and broke down the wall of Jerusalem from the Ephraim Gate to the Corner Gate—a section about four hundred cubits long."
-    },
-    {
-     "c": 14,
-     "v": 14,
-     "t": "He took all the gold and silver and all the articles found in the temple of the Lord and in the treasuries of the royal palace. He also took hostages and returned to Samaria."
-    },
-    {
-     "c": 14,
-     "v": 15,
-     "t": "As for the other events of the reign of Jehoash, what he did and his achievements, including his war against Amaziah king of Judah, are they not written in the book of the annals of the kings of Israel?"
-    },
-    {
-     "c": 14,
-     "v": 16,
-     "t": "Jehoash rested with his ancestors and was buried in Samaria with the kings of Israel. And Jeroboam his son succeeded him as king."
-    },
-    {
-     "c": 14,
-     "v": 17,
-     "t": "Amaziah son of Joash king of Judah lived for fifteen years after the death of Jehoash son of Jehoahaz king of Israel."
-    },
-    {
-     "c": 14,
+     "c": 1,
      "v": 18,
-     "t": "As for the other events of Amaziah’s reign, are they not written in the book of the annals of the kings of Judah?"
+     "t": "This is how the birth of Jesus the Messiah came about: His mother Mary was pledged to be married to Joseph, but before they came together, she was found to be pregnant through the Holy Spirit."
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 19,
-     "t": "They conspired against him in Jerusalem, and he fled to Lachish, but they sent men after him to Lachish and killed him there."
+     "t": "Because Joseph her husband was faithful to the law, and yet did not want to expose her to public disgrace, he had in mind to divorce her quietly."
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 20,
-     "t": "He was brought back by horse and was buried in Jerusalem with his ancestors, in the City of David."
+     "t": "But after he had considered this, an angel of the Lord appeared to him in a dream and said, “Joseph son of David, do not be afraid to take Mary home as your wife, because what is conceived in her is from the Holy Spirit."
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 21,
-     "t": "Then all the people of Judah took Azariah, who was sixteen years old, and made him king in place of his father Amaziah."
+     "t": "She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins.”"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 22,
-     "t": "He was the one who rebuilt Elath and restored it to Judah after Amaziah rested with his ancestors."
+     "t": "All this took place to fulfill what the Lord had said through the prophet:"
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 23,
-     "t": "In the fifteenth year of Amaziah son of Joash king of Judah, Jeroboam son of Jehoash king of Israel became king in Samaria, and he reigned forty-one years."
+     "t": "“The virgin will conceive and give birth to a son, and they will call him Immanuel” (which means “God with us”)."
     },
     {
-     "c": 14,
+     "c": 1,
      "v": 24,
-     "t": "He did evil in the eyes of the Lord and did not turn away from any of the sins of Jeroboam son of Nebat, which he had caused Israel to commit."
+     "t": "When Joseph woke up, he did what the angel of the Lord had commanded him and took Mary home as his wife."
+    },
+    {
+     "c": 1,
+     "v": 25,
+     "t": "But he did not consummate their marriage until she gave birth to a son. And he gave him the name Jesus."
     }
    ],
    "order": 4,
-   "source": "이어지는 왕들의 죄 i (53) (2026-12-23)"
+   "source": "그 이름 예수 (2026-12-23)"
   },
   {
    "id": "mat6-33-34",
@@ -873,7 +1083,7 @@
   },
   {
    "id": "2ki10-30-36",
-   "title": "잘한 것 같은 데 망한 사람(52)",
+   "title": "잘한 것 같은데 망한 사람",
    "date": "2026-12-16",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-16 수요예배",
@@ -957,11 +1167,11 @@
     }
    ],
    "order": 8,
-   "source": "잘한 것 같은 데 망한 사람(52) (2026-12-16)"
+   "source": "잘한 것 같은데 망한 사람 (2026-12-16)"
   },
   {
    "id": "mat6-30-33",
-   "title": "너희는 먼저(28)",
+   "title": "너희는 먼저",
    "date": "2026-12-13",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-13 주일예배",
@@ -1015,7 +1225,7 @@
     }
    ],
    "order": 9,
-   "source": "너희는 먼저(28) (2026-12-13)"
+   "source": "너희는 먼저 (2026-12-13)"
   },
   {
    "id": "dan6-1-15",
@@ -1187,7 +1397,7 @@
   },
   {
    "id": "jdg21-25",
-   "title": "자기맘대로 사는 인생들",
+   "title": "자기 맘대로 사는 인생들",
    "date": "2026-12-11",
    "speaker": "임헌규 담임목사",
    "worship": "2026-12-11 금요예배",
@@ -1211,7 +1421,7 @@
     }
    ],
    "order": 11,
-   "source": "자기맘대로 사는 인생들 (2026-12-11)"
+   "source": "자기 맘대로 사는 인생들 (2026-12-11)"
   },
   {
    "id": "mat25-1-13",
