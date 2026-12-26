@@ -93,7 +93,7 @@ html[data-fs="2"]{--fs:1.14}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  min-height:100dvh; background:var(--navy); color:var(--ink);
+  min-height:100vh;min-height:100dvh; background:var(--navy); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","SUIT",system-ui,"Segoe UI",Roboto,sans-serif;
   font-size:16px; line-height:1.5; overscroll-behavior-y:none;
   background-image:
@@ -149,7 +149,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- 홈 ---------- */
 .hero{padding:20px 18px;margin-top:4px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;
+.hero:before{content:"";position:absolute;top:-40%;right:-30%;bottom:auto;left:auto;width:220px;height:220px;
   background:radial-gradient(circle,rgba(216,176,99,.22),transparent 65%)}
 .hero .ref{font-size:13px;color:var(--gold2);font-weight:700;margin-top:6px}
 .hero .line{margin-top:12px;font-size:18px;line-height:1.62;font-weight:600;letter-spacing:-.1px;
@@ -316,7 +316,7 @@ html[data-theme="light"] .seg .fx-s{background:linear-gradient(170deg,#fffdf8,#f
 /* ============ 480 UI/UX 보강 ============ */
 /* 활동 링 (099) */
 .ring{width:60px;height:60px;flex:0 0 auto;position:relative;display:grid;place-items:center}
-.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring svg{position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(-90deg)}
 .ring .track{stroke:var(--w10)}
 .ring .bar{stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,.8,.2,1)}
 .ring .val{font-size:13px;font-weight:800;color:var(--gold2);letter-spacing:-.3px}
@@ -345,7 +345,7 @@ html[data-theme="light"] .seg .fx-s{background:linear-gradient(170deg,#fffdf8,#f
   background:linear-gradient(175deg,#fbf6ec 0%,#f4ecdc 55%,#efe4d0 100%);
   color:#2a2113;box-shadow:0 18px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75),
     inset 0 0 0 1px rgba(120,96,52,.10)}
-.paper:before{content:"";position:absolute;inset:0;pointer-events:none;
+.paper:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
   background:radial-gradient(120% 70% at 108% -10%, rgba(216,176,99,.22), transparent 62%),
              radial-gradient(90% 60% at -10% 110%, rgba(120,96,52,.10), transparent 60%)}
 .paper:after{content:"”";position:absolute;right:14px;top:-6px;font-family:Georgia,serif;font-size:74px;
@@ -536,17 +536,17 @@ html{overflow-x:clip}
 .binput.bad{background:rgba(200,80,70,.14);border-color:rgba(200,80,70,.55);text-decoration:line-through;color:#8d352c}
 
 /* 축하 */
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:90}
 
 /* ============ 보기 설정 시트 · 테마 · 가독성 ============ */
 /* 바텀 시트 (336) — 화면 아래에서 올라오고 바로 반영 (289) */
-.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+.sheet-wrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
   background:rgba(4,10,18,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   opacity:0;pointer-events:none;transition:opacity .3s}
 .sheet-wrap.show{opacity:1;pointer-events:auto}
 .sheet{width:100%;max-width:520px;background:linear-gradient(180deg,#152a3e,#0e1d2d);
   border-radius:22px 22px 0 0;border-top:1px solid var(--line);
-  padding:10px 16px calc(20px + var(--sab));max-height:86dvh;overflow:auto;
+  padding:10px 16px calc(20px + var(--sab));max-height:86vh;max-height:86dvh;overflow:auto;
   transform:translateY(105%);transition:transform .42s cubic-bezier(.32,.72,0,1)}
 .sheet-wrap.show .sheet{transform:none}
 .sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--w18);margin:4px auto 12px}
@@ -580,7 +580,7 @@ html{overflow-x:clip}
 .skel{display:flex;flex-direction:column;gap:10px}
 .vcard.sk{pointer-events:none;box-shadow:none}
 .skl{display:block;height:11px;border-radius:6px;background:var(--w8);position:relative;overflow:hidden}
-.skl:after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+.skl:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;transform:translateX(-100%);
   background:linear-gradient(90deg,transparent,var(--w12),transparent);animation:shim 1.4s infinite}
 @keyframes shim{100%{transform:translateX(100%)}}
 .skl.w40{width:40%;height:9px}
@@ -746,6 +746,54 @@ html[data-theme="light"] .play{box-shadow:0 2px 8px rgba(90,70,30,.06)}
 html[data-theme="light"] .empty .ico{color:#8a5f1e}
 html[data-theme="light"] .brand span{color:#6a6459}
 
+/* ============ 태블릿 · 접는 폰 · PC ============
+   폰은 그대로 한 줄. 600px부터 현황과 카드가 나란히, 목록은 두 줄.
+   가로로 넓으면(960px부터) 왼쪽에 현황, 오른쪽에 구절 목록. */
+@media (min-width:600px){
+  .app{max-width:760px;padding-left:22px;padding-right:22px}
+  [data-screen="home"] .app{max-width:920px}
+  .htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+  .htop2{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .htop2>div{display:flex;flex:1 1 0}
+  .htop2>div:empty{display:none}
+  .htop2 .cont,.htop2 .bhome{margin-top:0}
+  .htop2 .cont .grow>.small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dash{display:flex}
+  .dash{width:100%}
+  .list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .list>.grp,.list>.empty,.list>.notice,.list>.skel{grid-column:1/-1}
+  .list>.grp{margin-bottom:-4px}
+  .tabbar .in{max-width:640px}
+  .panel,.paper{padding-left:26px;padding-right:26px}
+}
+@media (min-width:960px){
+  [data-screen="home"] .app{max-width:1120px}
+  .hcols{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:26px;align-items:start}
+  .htop{display:block;position:-webkit-sticky;position:sticky;top:calc(var(--sat) + 8px)}
+  .htop2{margin-top:12px}
+  .hcols>.sec{margin-top:4px}
+}
+/* 태블릿: 읽는 글자와 누르는 칸을 조금 크게 (글자 크기 설정은 그대로 곱해집니다) */
+@media (hover:none) and (min-width:720px) and (min-height:600px){
+  html{--fs:1.12}
+  html[data-fs="0"]{--fs:1}
+  html[data-fs="2"]{--fs:1.28}
+  .vcard .t{font-size:16.5px}
+  .vcard .r,.vcard .p{font-size:13.5px}
+  .fchip{min-height:44px;padding:0 14px;font-size:13.5px}
+  .seg button{min-height:44px;font-size:14.5px}
+  .steps button{min-height:46px;font-size:13.5px}
+  .tab{font-size:12.5px;padding:9px 4px 8px}
+  .chip{font-size:16.5px;padding:11px 14px}
+}
+/* 가로로 눕힌 폰·접은 바깥 화면: 아래 메뉴를 얇게 */
+@media (min-width:560px) and (max-height:430px){
+  .tabbar{padding-top:4px;padding-bottom:calc(4px + var(--sab))}
+  .tab{flex-direction:row;justify-content:center;gap:7px;padding:8px 4px}
+  .tab .dotmark{display:none}
+  .app{padding-bottom:calc(64px + var(--sab))}
+}
+
 </style>
 <script>
 /* 첫 페인트 전에 테마를 정해 깜박임을 막는다 (기기 맞춤 기본) */
@@ -823,10 +871,10 @@ html[data-theme="light"] .brand span{color:#6a6459}
 </script>
 <style>
 /* 앱으로 열 때 잠깐 뜨는 시작 화면. 휴대폰이 먼저 그리는 첫 화면(manifest 배경색, splash/ 그림)과 색·아이콘 자리가 같아야 이어져 보입니다 */
-#launch{display:none;position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:#0a1622;box-shadow:0 0 0 160px #0a1622;color:#efe7d6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,SUIT,system-ui,"Segoe UI",Roboto,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#launch{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483600;overflow:hidden;background:#0a1622;box-shadow:0 0 0 160px #0a1622;color:#efe7d6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,SUIT,system-ui,"Segoe UI",Roboto,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
 #launch.on{display:block}
 #launch.off{opacity:0;pointer-events:none;transition:opacity .32s ease}
-#launch>div{position:absolute;inset:0;transform:translateY(var(--y,0px))}
+#launch>div{position:absolute;top:0;right:0;bottom:0;left:0;transform:translateY(var(--y,0px))}
 #launch img{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px}
 #launch p{position:absolute;left:0;right:0;top:calc(50% + 78px);margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.02em;animation:launchName .5s .08s both}
 #launch small{display:block;margin-bottom:2px;font-size:13px;font-weight:500;letter-spacing:0;color:#d8b063}
@@ -877,9 +925,11 @@ html[data-theme="light"] .brand span{color:#6a6459}
       </button>
     </header>
 
-    <div id="dash"></div>
-    <div id="continueCard"></div>
-    <div id="bibleCard"></div>
+    <div class="hcols">
+    <div class="htop">
+      <div id="dash"></div>
+      <div class="htop2"><div id="continueCard"></div><div id="bibleCard"></div></div>
+    </div>
 
     <div class="sec">
       <div class="sec-head"><p class="h2">암송 구절 <span class="cnt" id="listCount"></span></p></div>
@@ -891,6 +941,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
       </div>
       <div class="filters" id="filters" role="group" aria-label="예배 구분"></div>
       <div class="list" id="list"></div>
+    </div>
     </div>
 
     <p class="notice">세종월드교회 설교 본문(개역개정 · NIV)을 설교 순서대로 담았어요. 예배 구분으로 골라 보고, 배움·채움·익힘·확인 네 단계로 익혀 보세요.</p>
@@ -2702,6 +2753,7 @@ html[data-theme="light"] .brand span{color:#6a6459}
   function show(screen) {
     if (shown && shown !== screen) FX.view($('screen-' + screen), screen === 'home' ? -1 : 1);   // 들어갈 때는 오른쪽, 돌아올 때는 왼쪽에서
     shown = screen;
+    document.body.setAttribute('data-screen', screen);   // 넓은 화면에서 화면마다 폭이 달라요
     $('screen-home').hidden = screen !== 'home';
     $('screen-study').hidden = screen !== 'study';
     $('screen-bible').hidden = screen !== 'bible';
