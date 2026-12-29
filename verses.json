@@ -1,10 +1,480 @@
 {
  "format": "recite-verses",
  "version": 2,
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
- "note": "세종월드교회 설교 본문 — 2026-10-11~2026-12-26 설교 40편(같은 본문은 최신 설교로 묶어 36개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
+ "note": "세종월드교회 설교 본문 — 2026-10-11~2027-01-02 설교 45편(같은 본문은 최신 설교로 묶어 41개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
+  {
+   "id": "dan7-1-14",
+   "title": "다니엘이 본 환상(14)",
+   "date": "2027-01-02",
+   "speaker": "임헌규 담임목사",
+   "worship": "2027-01-02 대학처예배",
+   "ref": "다니엘 7:1-14",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "바벨론 벨사살 왕 원년에 다니엘이 그의 침상에서 꿈을 꾸며 머리 속으로 환상을 받고 그 꿈을 기록하며 그 일의 대략을 진술하니라 다니엘이 진술하여 이르되 내가 밤에 환상을 보았는데 하늘의 네 바람이 큰 바다로 몰려 불더니 큰 짐승 넷이 바다에서 나왔는데 그 모양이 각각 다르더라 첫째는 사자와 같은데 독수리의 날개가 있더니 내가 보는 중에 그 날개가 뽑혔고 또 땅에서 들려서 사람처럼 두 발로 서게 함을 받았으며 또 사람의 마음을 받았더라 또 보니 다른 짐승 곧 둘째는 곰과 같은데 그것이 몸 한쪽을 들었고 그 입의 잇사이에는 세 갈빗대가 물렸는데 그것에게 말하는 자들이 있어 이르기를 일어나서 많은 고기를 먹으라 하였더라 그 후에 내가 또 본즉 다른 짐승 곧 표범과 같은 것이 있는데 그 등에는 새의 날개 넷이 있고 그 짐승에게 또 머리 넷이 있으며 권세를 받았더라 내가 밤 환상 가운데에 그 다음에 본 넷째 짐승은 무섭고 놀라우며 또 매우 강하며 또 쇠로 된 큰 이가 있어서 먹고 부서뜨리고 그 나머지를 발로 밟았으며 이 짐승은 전의 모든 짐승과 다르고 또 열 뿔이 있더라 내가 그 뿔을 유심히 보는 중에 다른 작은 뿔이 그 사이에서 나더니 첫 번째 뿔 중의 셋이 그 앞에서 뿌리까지 뽑혔으며 이 작은 뿔에는 사람의 눈 같은 눈들이 있고 또 입이 있어 큰 말을 하였더라 내가 보니 왕좌가 놓이고 옛적부터 항상 계신 이가 좌정하셨는데 그의 옷은 희기가 눈 같고 그의 머리털은 깨끗한 양의 털 같고 그의 보좌는 불꽃이요 그의 바퀴는 타오르는 불이며 불이 강처럼 흘러 그의 앞에서 나오며 그를 섬기는 자는 천천이요 그 앞에서 모셔 선 자는 만만이며 심판을 베푸는데 책들이 펴 놓였더라 그 때에 내가 작은 뿔이 말하는 큰 목소리로 말미암아 주목하여 보는 사이에 짐승이 죽임을 당하고 그의 시체가 상한 바 되어 타오르는 불에 던져졌으며 그 남은 짐승들은 그의 권세를 빼앗겼으나 그 생명은 보존되어 정한 시기가 이르기를 기다리게 되었더라 내가 또 밤 환상 중에 보니 인자 같은 이가 하늘 구름을 타고 와서 옛적부터 항상 계신 이에게 나아가 그 앞으로 인도되매 그에게 권세와 영광과 나라를 주고 모든 백성과 나라들과 다른 언어를 말하는 모든 자들이 그를 섬기게 하였으니 그의 권세는 소멸되지 아니하는 영원한 권세요 그의 나라는 멸망하지 아니할 것이니라",
+   "en": "In the first year of Belshazzar king of Babylon, Daniel had a dream, and visions passed through his mind as he was lying in bed. He wrote down the substance of his dream. Daniel said: “In my vision at night I looked, and there before me were the four winds of heaven churning up the great sea. Four great beasts, each different from the others, came up out of the sea. “The first was like a lion, and it had the wings of an eagle. I watched until its wings were torn off and it was lifted from the ground so that it stood on two feet like a human being, and the mind of a human was given to it. “And there before me was a second beast, which looked like a bear. It was raised up on one of its sides, and it had three ribs in its mouth between its teeth. It was told, ‘Get up and eat your fill of flesh!’ “After that, I looked, and there before me was another beast, one that looked like a leopard. And on its back it had four wings like those of a bird. This beast had four heads, and it was given authority to rule. “After that, in my vision at night I looked, and there before me was a fourth beast—terrifying and frightening and very powerful. It had large iron teeth; it crushed and devoured its victims and trampled underfoot whatever was left. It was different from all the former beasts, and it had ten horns. “While I was thinking about the horns, there before me was another horn, a little one, which came up among them; and three of the first horns were uprooted before it. This horn had eyes like the eyes of a human being and a mouth that spoke boastfully. “As I looked, “thrones were set in place, and the Ancient of Days took his seat. His clothing was as white as snow; the hair of his head was white like wool. His throne was flaming with fire, and its wheels were all ablaze. A river of fire was flowing, coming out from before him. Thousands upon thousands attended him; ten thousand times ten thousand stood before him. The court was seated, and the books were opened. “Then I continued to watch because of the boastful words the horn was speaking. I kept looking until the beast was slain and its body destroyed and thrown into the blazing fire. (The other beasts had been stripped of their authority, but were allowed to live for a period of time.) “In my vision at night I looked, and there before me was one like a son of man, coming with the clouds of heaven. He approached the Ancient of Days and was led into his presence. He was given authority, glory and sovereign power; all nations and peoples of every language worshiped him. His dominion is an everlasting dominion that will not pass away, and his kingdom is one that will never be destroyed.",
+   "koVerses": [
+    {
+     "c": 7,
+     "v": 1,
+     "t": "바벨론 벨사살 왕 원년에 다니엘이 그의 침상에서 꿈을 꾸며 머리 속으로 환상을 받고 그 꿈을 기록하며 그 일의 대략을 진술하니라"
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "다니엘이 진술하여 이르되 내가 밤에 환상을 보았는데 하늘의 네 바람이 큰 바다로 몰려 불더니"
+    },
+    {
+     "c": 7,
+     "v": 3,
+     "t": "큰 짐승 넷이 바다에서 나왔는데 그 모양이 각각 다르더라"
+    },
+    {
+     "c": 7,
+     "v": 4,
+     "t": "첫째는 사자와 같은데 독수리의 날개가 있더니 내가 보는 중에 그 날개가 뽑혔고 또 땅에서 들려서 사람처럼 두 발로 서게 함을 받았으며 또 사람의 마음을 받았더라"
+    },
+    {
+     "c": 7,
+     "v": 5,
+     "t": "또 보니 다른 짐승 곧 둘째는 곰과 같은데 그것이 몸 한쪽을 들었고 그 입의 잇사이에는 세 갈빗대가 물렸는데 그것에게 말하는 자들이 있어 이르기를 일어나서 많은 고기를 먹으라 하였더라"
+    },
+    {
+     "c": 7,
+     "v": 6,
+     "t": "그 후에 내가 또 본즉 다른 짐승 곧 표범과 같은 것이 있는데 그 등에는 새의 날개 넷이 있고 그 짐승에게 또 머리 넷이 있으며 권세를 받았더라"
+    },
+    {
+     "c": 7,
+     "v": 7,
+     "t": "내가 밤 환상 가운데에 그 다음에 본 넷째 짐승은 무섭고 놀라우며 또 매우 강하며 또 쇠로 된 큰 이가 있어서 먹고 부서뜨리고 그 나머지를 발로 밟았으며 이 짐승은 전의 모든 짐승과 다르고 또 열 뿔이 있더라"
+    },
+    {
+     "c": 7,
+     "v": 8,
+     "t": "내가 그 뿔을 유심히 보는 중에 다른 작은 뿔이 그 사이에서 나더니 첫 번째 뿔 중의 셋이 그 앞에서 뿌리까지 뽑혔으며 이 작은 뿔에는 사람의 눈 같은 눈들이 있고 또 입이 있어 큰 말을 하였더라"
+    },
+    {
+     "c": 7,
+     "v": 9,
+     "t": "내가 보니 왕좌가 놓이고 옛적부터 항상 계신 이가 좌정하셨는데 그의 옷은 희기가 눈 같고 그의 머리털은 깨끗한 양의 털 같고 그의 보좌는 불꽃이요 그의 바퀴는 타오르는 불이며"
+    },
+    {
+     "c": 7,
+     "v": 10,
+     "t": "불이 강처럼 흘러 그의 앞에서 나오며 그를 섬기는 자는 천천이요 그 앞에서 모셔 선 자는 만만이며 심판을 베푸는데 책들이 펴 놓였더라"
+    },
+    {
+     "c": 7,
+     "v": 11,
+     "t": "그 때에 내가 작은 뿔이 말하는 큰 목소리로 말미암아 주목하여 보는 사이에 짐승이 죽임을 당하고 그의 시체가 상한 바 되어 타오르는 불에 던져졌으며"
+    },
+    {
+     "c": 7,
+     "v": 12,
+     "t": "그 남은 짐승들은 그의 권세를 빼앗겼으나 그 생명은 보존되어 정한 시기가 이르기를 기다리게 되었더라"
+    },
+    {
+     "c": 7,
+     "v": 13,
+     "t": "내가 또 밤 환상 중에 보니 인자 같은 이가 하늘 구름을 타고 와서 옛적부터 항상 계신 이에게 나아가 그 앞으로 인도되매"
+    },
+    {
+     "c": 7,
+     "v": 14,
+     "t": "그에게 권세와 영광과 나라를 주고 모든 백성과 나라들과 다른 언어를 말하는 모든 자들이 그를 섬기게 하였으니 그의 권세는 소멸되지 아니하는 영원한 권세요 그의 나라는 멸망하지 아니할 것이니라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 7,
+     "v": 1,
+     "t": "In the first year of Belshazzar king of Babylon, Daniel had a dream, and visions passed through his mind as he was lying in bed. He wrote down the substance of his dream."
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "Daniel said: “In my vision at night I looked, and there before me were the four winds of heaven churning up the great sea."
+    },
+    {
+     "c": 7,
+     "v": 3,
+     "t": "Four great beasts, each different from the others, came up out of the sea."
+    },
+    {
+     "c": 7,
+     "v": 4,
+     "t": "“The first was like a lion, and it had the wings of an eagle. I watched until its wings were torn off and it was lifted from the ground so that it stood on two feet like a human being, and the mind of a human was given to it."
+    },
+    {
+     "c": 7,
+     "v": 5,
+     "t": "“And there before me was a second beast, which looked like a bear. It was raised up on one of its sides, and it had three ribs in its mouth between its teeth. It was told, ‘Get up and eat your fill of flesh!’"
+    },
+    {
+     "c": 7,
+     "v": 6,
+     "t": "“After that, I looked, and there before me was another beast, one that looked like a leopard. And on its back it had four wings like those of a bird. This beast had four heads, and it was given authority to rule."
+    },
+    {
+     "c": 7,
+     "v": 7,
+     "t": "“After that, in my vision at night I looked, and there before me was a fourth beast—terrifying and frightening and very powerful. It had large iron teeth; it crushed and devoured its victims and trampled underfoot whatever was left. It was different from all the former beasts, and it had ten horns."
+    },
+    {
+     "c": 7,
+     "v": 8,
+     "t": "“While I was thinking about the horns, there before me was another horn, a little one, which came up among them; and three of the first horns were uprooted before it. This horn had eyes like the eyes of a human being and a mouth that spoke boastfully."
+    },
+    {
+     "c": 7,
+     "v": 9,
+     "t": "“As I looked, “thrones were set in place, and the Ancient of Days took his seat. His clothing was as white as snow; the hair of his head was white like wool. His throne was flaming with fire, and its wheels were all ablaze."
+    },
+    {
+     "c": 7,
+     "v": 10,
+     "t": "A river of fire was flowing, coming out from before him. Thousands upon thousands attended him; ten thousand times ten thousand stood before him. The court was seated, and the books were opened."
+    },
+    {
+     "c": 7,
+     "v": 11,
+     "t": "“Then I continued to watch because of the boastful words the horn was speaking. I kept looking until the beast was slain and its body destroyed and thrown into the blazing fire."
+    },
+    {
+     "c": 7,
+     "v": 12,
+     "t": "(The other beasts had been stripped of their authority, but were allowed to live for a period of time.)"
+    },
+    {
+     "c": 7,
+     "v": 13,
+     "t": "“In my vision at night I looked, and there before me was one like a son of man, coming with the clouds of heaven. He approached the Ancient of Days and was led into his presence."
+    },
+    {
+     "c": 7,
+     "v": 14,
+     "t": "He was given authority, glory and sovereign power; all nations and peoples of every language worshiped him. His dominion is an everlasting dominion that will not pass away, and his kingdom is one that will never be destroyed."
+    }
+   ],
+   "order": 1,
+   "source": "다니엘이 본 환상(14) (2027-01-02)"
+  },
+  {
+   "id": "rom3-28",
+   "title": "신앙의 기초는 믿음이다(2)",
+   "date": "2027-01-01",
+   "speaker": "임헌규 담임목사",
+   "worship": "2027-01-01 금요예배",
+   "ref": "로마서 3:28",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "그러므로 사람이 의롭다 하심을 얻는 것은 율법의 행위에 있지 않고 믿음으로 되는 줄 우리가 인정하노라",
+   "en": "For we maintain that a person is justified by faith apart from the works of the law.",
+   "koVerses": [
+    {
+     "c": 3,
+     "v": 28,
+     "t": "그러므로 사람이 의롭다 하심을 얻는 것은 율법의 행위에 있지 않고 믿음으로 되는 줄 우리가 인정하노라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 3,
+     "v": 28,
+     "t": "For we maintain that a person is justified by faith apart from the works of the law."
+    }
+   ],
+   "order": 2,
+   "source": "신앙의 기초는 믿음이다(2) (2027-01-01)"
+  },
+  {
+   "id": "act20-24",
+   "title": "사명으로 일하자",
+   "date": "2026-12-31",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-31 송구영신예배",
+   "ref": "사도행전 20:24",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "내가 달려갈 길과 주 예수께 받은 사명 곧 하나님의 은혜의 복음을 증언하는 일을 마치려 함에는 나의 생명조차 조금도 귀한 것으로 여기지 아니하노라",
+   "en": "However, I consider my life worth nothing to me; my only aim is to finish the race and complete the task the Lord Jesus has given me—the task of testifying to the good news of God’s grace.",
+   "koVerses": [
+    {
+     "c": 20,
+     "v": 24,
+     "t": "내가 달려갈 길과 주 예수께 받은 사명 곧 하나님의 은혜의 복음을 증언하는 일을 마치려 함에는 나의 생명조차 조금도 귀한 것으로 여기지 아니하노라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 20,
+     "v": 24,
+     "t": "However, I consider my life worth nothing to me; my only aim is to finish the race and complete the task the Lord Jesus has given me—the task of testifying to the good news of God’s grace."
+    }
+   ],
+   "order": 3,
+   "source": "사명으로 일하자 (2026-12-31)"
+  },
+  {
+   "id": "2ki14-8-24",
+   "title": "이어지는 왕들의 죄 i (53)",
+   "date": "2026-12-30",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-30 수요예배",
+   "ref": "열왕기하 14:8-24",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "아마샤가 예후의 손자 여호아하스의 아들 이스라엘의 왕 요아스에게 사자를 보내 이르되 오라 우리가 서로 대면하자 한지라 이스라엘의 왕 요아스가 유다의 왕 아마샤에게 사람을 보내 이르되 레바논 가시나무가 레바논 백향목에게 전갈을 보내어 이르기를 네 딸을 내 아들에게 주어 아내로 삼게 하라 하였더니 레바논 들짐승이 지나가다가 그 가시나무를 짓밟았느니라 네가 에돔을 쳐서 파하였으므로 마음이 교만하였으니 스스로 영광을 삼아 왕궁에나 네 집으로 돌아가라 어찌하여 화를 자취하여 너와 유다가 함께 망하고자 하느냐 하나 아마샤가 듣지 아니하므로 이스라엘의 왕 요아스가 올라와서 그와 유다의 왕 아마샤가 유다의 벧세메스에서 대면하였더니 유다가 이스라엘 앞에서 패하여 각기 장막으로 도망한지라 이스라엘 왕 요아스가 벧세메스에서 아하시야의 손자 요아스의 아들 유다 왕 아마샤를 사로잡고 예루살렘에 이르러 예루살렘 성벽을 에브라임 문에서부터 성 모퉁이 문까지 사백 규빗을 헐고 또 여호와의 성전과 왕궁 곳간에 있는 금 은과 모든 기명을 탈취하고 또 사람을 볼모로 잡고서 사마리아로 돌아갔더라 요아스의 남은 사적과 그의 업적과 또 유다의 왕 아마샤와 싸운 일은 이스라엘 왕 역대지략에 기록되지 아니하였느냐 요아스가 그의 조상들과 함께 자매 이스라엘 왕들과 사마리아에 함께 장사되고 그의 아들 여로보암이 대신하여 왕이 되니라 이스라엘의 왕 여호아하스의 아들 요아스가 죽은 후에도 유다의 왕 요아스의 아들 아마샤가 십오 년간을 생존하였더라 아마샤의 남은 행적은 유다 왕 역대지략에 기록되지 아니하였느냐 예루살렘에서 무리가 그를 반역한 고로 그가 라기스로 도망하였더니 반역한 무리가 사람을 라기스로 따라 보내 그를 거기서 죽이게 하고 그 시체를 말에 실어다가 예루살렘에서 그의 조상들과 함께 다윗 성에 장사하니라 유다 온 백성이 아사랴를 그의 아버지 아마샤를 대신하여 왕으로 삼으니 그 때에 그의 나이가 십육 세라 아마샤가 그의 조상들과 함께 잔 후에 아사랴가 엘랏을 건축하여 유다에 복귀시켰더라 유다의 왕 요아스의 아들 아마샤 제십오년에 이스라엘의 왕 요아스의 아들 여로보암이 사마리아에서 왕이 되어 사십일 년간 다스렸으며 여호와 보시기에 악을 행하여 이스라엘에게 범죄하게 한 느밧의 아들 여로보암의 모든 죄에서 떠나지 아니하였더라",
+   "en": "Then Amaziah sent messengers to Jehoash son of Jehoahaz, the son of Jehu, king of Israel, with the challenge: “Come, let us face each other in battle.” But Jehoash king of Israel replied to Amaziah king of Judah: “A thistle in Lebanon sent a message to a cedar in Lebanon, ‘Give your daughter to my son in marriage.’ Then a wild beast in Lebanon came along and trampled the thistle underfoot. You have indeed defeated Edom and now you are arrogant. Glory in your victory, but stay at home! Why ask for trouble and cause your own downfall and that of Judah also?” Amaziah, however, would not listen, so Jehoash king of Israel attacked. He and Amaziah king of Judah faced each other at Beth Shemesh in Judah. Judah was routed by Israel, and every man fled to his home. Jehoash king of Israel captured Amaziah king of Judah, the son of Joash, the son of Ahaziah, at Beth Shemesh. Then Jehoash went to Jerusalem and broke down the wall of Jerusalem from the Ephraim Gate to the Corner Gate—a section about four hundred cubits long. He took all the gold and silver and all the articles found in the temple of the Lord and in the treasuries of the royal palace. He also took hostages and returned to Samaria. As for the other events of the reign of Jehoash, what he did and his achievements, including his war against Amaziah king of Judah, are they not written in the book of the annals of the kings of Israel? Jehoash rested with his ancestors and was buried in Samaria with the kings of Israel. And Jeroboam his son succeeded him as king. Amaziah son of Joash king of Judah lived for fifteen years after the death of Jehoash son of Jehoahaz king of Israel. As for the other events of Amaziah’s reign, are they not written in the book of the annals of the kings of Judah? They conspired against him in Jerusalem, and he fled to Lachish, but they sent men after him to Lachish and killed him there. He was brought back by horse and was buried in Jerusalem with his ancestors, in the City of David. Then all the people of Judah took Azariah, who was sixteen years old, and made him king in place of his father Amaziah. He was the one who rebuilt Elath and restored it to Judah after Amaziah rested with his ancestors. In the fifteenth year of Amaziah son of Joash king of Judah, Jeroboam son of Jehoash king of Israel became king in Samaria, and he reigned forty-one years. He did evil in the eyes of the Lord and did not turn away from any of the sins of Jeroboam son of Nebat, which he had caused Israel to commit.",
+   "koVerses": [
+    {
+     "c": 14,
+     "v": 8,
+     "t": "아마샤가 예후의 손자 여호아하스의 아들 이스라엘의 왕 요아스에게 사자를 보내 이르되 오라 우리가 서로 대면하자 한지라"
+    },
+    {
+     "c": 14,
+     "v": 9,
+     "t": "이스라엘의 왕 요아스가 유다의 왕 아마샤에게 사람을 보내 이르되 레바논 가시나무가 레바논 백향목에게 전갈을 보내어 이르기를 네 딸을 내 아들에게 주어 아내로 삼게 하라 하였더니 레바논 들짐승이 지나가다가 그 가시나무를 짓밟았느니라"
+    },
+    {
+     "c": 14,
+     "v": 10,
+     "t": "네가 에돔을 쳐서 파하였으므로 마음이 교만하였으니 스스로 영광을 삼아 왕궁에나 네 집으로 돌아가라 어찌하여 화를 자취하여 너와 유다가 함께 망하고자 하느냐 하나"
+    },
+    {
+     "c": 14,
+     "v": 11,
+     "t": "아마샤가 듣지 아니하므로 이스라엘의 왕 요아스가 올라와서 그와 유다의 왕 아마샤가 유다의 벧세메스에서 대면하였더니"
+    },
+    {
+     "c": 14,
+     "v": 12,
+     "t": "유다가 이스라엘 앞에서 패하여 각기 장막으로 도망한지라"
+    },
+    {
+     "c": 14,
+     "v": 13,
+     "t": "이스라엘 왕 요아스가 벧세메스에서 아하시야의 손자 요아스의 아들 유다 왕 아마샤를 사로잡고 예루살렘에 이르러 예루살렘 성벽을 에브라임 문에서부터 성 모퉁이 문까지 사백 규빗을 헐고"
+    },
+    {
+     "c": 14,
+     "v": 14,
+     "t": "또 여호와의 성전과 왕궁 곳간에 있는 금 은과 모든 기명을 탈취하고 또 사람을 볼모로 잡고서 사마리아로 돌아갔더라"
+    },
+    {
+     "c": 14,
+     "v": 15,
+     "t": "요아스의 남은 사적과 그의 업적과 또 유다의 왕 아마샤와 싸운 일은 이스라엘 왕 역대지략에 기록되지 아니하였느냐"
+    },
+    {
+     "c": 14,
+     "v": 16,
+     "t": "요아스가 그의 조상들과 함께 자매 이스라엘 왕들과 사마리아에 함께 장사되고 그의 아들 여로보암이 대신하여 왕이 되니라"
+    },
+    {
+     "c": 14,
+     "v": 17,
+     "t": "이스라엘의 왕 여호아하스의 아들 요아스가 죽은 후에도 유다의 왕 요아스의 아들 아마샤가 십오 년간을 생존하였더라"
+    },
+    {
+     "c": 14,
+     "v": 18,
+     "t": "아마샤의 남은 행적은 유다 왕 역대지략에 기록되지 아니하였느냐"
+    },
+    {
+     "c": 14,
+     "v": 19,
+     "t": "예루살렘에서 무리가 그를 반역한 고로 그가 라기스로 도망하였더니 반역한 무리가 사람을 라기스로 따라 보내 그를 거기서 죽이게 하고"
+    },
+    {
+     "c": 14,
+     "v": 20,
+     "t": "그 시체를 말에 실어다가 예루살렘에서 그의 조상들과 함께 다윗 성에 장사하니라"
+    },
+    {
+     "c": 14,
+     "v": 21,
+     "t": "유다 온 백성이 아사랴를 그의 아버지 아마샤를 대신하여 왕으로 삼으니 그 때에 그의 나이가 십육 세라"
+    },
+    {
+     "c": 14,
+     "v": 22,
+     "t": "아마샤가 그의 조상들과 함께 잔 후에 아사랴가 엘랏을 건축하여 유다에 복귀시켰더라"
+    },
+    {
+     "c": 14,
+     "v": 23,
+     "t": "유다의 왕 요아스의 아들 아마샤 제십오년에 이스라엘의 왕 요아스의 아들 여로보암이 사마리아에서 왕이 되어 사십일 년간 다스렸으며"
+    },
+    {
+     "c": 14,
+     "v": 24,
+     "t": "여호와 보시기에 악을 행하여 이스라엘에게 범죄하게 한 느밧의 아들 여로보암의 모든 죄에서 떠나지 아니하였더라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 14,
+     "v": 8,
+     "t": "Then Amaziah sent messengers to Jehoash son of Jehoahaz, the son of Jehu, king of Israel, with the challenge: “Come, let us face each other in battle.”"
+    },
+    {
+     "c": 14,
+     "v": 9,
+     "t": "But Jehoash king of Israel replied to Amaziah king of Judah: “A thistle in Lebanon sent a message to a cedar in Lebanon, ‘Give your daughter to my son in marriage.’ Then a wild beast in Lebanon came along and trampled the thistle underfoot."
+    },
+    {
+     "c": 14,
+     "v": 10,
+     "t": "You have indeed defeated Edom and now you are arrogant. Glory in your victory, but stay at home! Why ask for trouble and cause your own downfall and that of Judah also?”"
+    },
+    {
+     "c": 14,
+     "v": 11,
+     "t": "Amaziah, however, would not listen, so Jehoash king of Israel attacked. He and Amaziah king of Judah faced each other at Beth Shemesh in Judah."
+    },
+    {
+     "c": 14,
+     "v": 12,
+     "t": "Judah was routed by Israel, and every man fled to his home."
+    },
+    {
+     "c": 14,
+     "v": 13,
+     "t": "Jehoash king of Israel captured Amaziah king of Judah, the son of Joash, the son of Ahaziah, at Beth Shemesh. Then Jehoash went to Jerusalem and broke down the wall of Jerusalem from the Ephraim Gate to the Corner Gate—a section about four hundred cubits long."
+    },
+    {
+     "c": 14,
+     "v": 14,
+     "t": "He took all the gold and silver and all the articles found in the temple of the Lord and in the treasuries of the royal palace. He also took hostages and returned to Samaria."
+    },
+    {
+     "c": 14,
+     "v": 15,
+     "t": "As for the other events of the reign of Jehoash, what he did and his achievements, including his war against Amaziah king of Judah, are they not written in the book of the annals of the kings of Israel?"
+    },
+    {
+     "c": 14,
+     "v": 16,
+     "t": "Jehoash rested with his ancestors and was buried in Samaria with the kings of Israel. And Jeroboam his son succeeded him as king."
+    },
+    {
+     "c": 14,
+     "v": 17,
+     "t": "Amaziah son of Joash king of Judah lived for fifteen years after the death of Jehoash son of Jehoahaz king of Israel."
+    },
+    {
+     "c": 14,
+     "v": 18,
+     "t": "As for the other events of Amaziah’s reign, are they not written in the book of the annals of the kings of Judah?"
+    },
+    {
+     "c": 14,
+     "v": 19,
+     "t": "They conspired against him in Jerusalem, and he fled to Lachish, but they sent men after him to Lachish and killed him there."
+    },
+    {
+     "c": 14,
+     "v": 20,
+     "t": "He was brought back by horse and was buried in Jerusalem with his ancestors, in the City of David."
+    },
+    {
+     "c": 14,
+     "v": 21,
+     "t": "Then all the people of Judah took Azariah, who was sixteen years old, and made him king in place of his father Amaziah."
+    },
+    {
+     "c": 14,
+     "v": 22,
+     "t": "He was the one who rebuilt Elath and restored it to Judah after Amaziah rested with his ancestors."
+    },
+    {
+     "c": 14,
+     "v": 23,
+     "t": "In the fifteenth year of Amaziah son of Joash king of Judah, Jeroboam son of Jehoash king of Israel became king in Samaria, and he reigned forty-one years."
+    },
+    {
+     "c": 14,
+     "v": 24,
+     "t": "He did evil in the eyes of the Lord and did not turn away from any of the sins of Jeroboam son of Nebat, which he had caused Israel to commit."
+    }
+   ],
+   "order": 4,
+   "source": "이어지는 왕들의 죄 i (53) (2026-12-30)"
+  },
+  {
+   "id": "mat7-1-5",
+   "title": "비판은 좋은 관계를 깬다(30)",
+   "date": "2026-12-27",
+   "speaker": "임헌규 담임목사",
+   "worship": "2026-12-27 주일예배",
+   "ref": "마태복음 7:1-5",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "비판을 받지 아니하려거든 비판하지 말라 너희가 비판하는 그 비판으로 너희가 비판을 받을 것이요 너희가 헤아리는 그 헤아림으로 너희가 헤아림을 받을 것이니라 어찌하여 형제의 눈 속에 있는 티는 보고 네 눈 속에 있는 들보는 깨닫지 못하느냐 보라 네 눈 속에 들보가 있는데 어찌하여 형제에게 말하기를 나로 네 눈 속에 있는 티를 빼게 하라 하겠느냐 외식하는 자여 먼저 네 눈 속에서 들보를 빼어라 그 후에야 밝히 보고 형제의 눈 속에서 티를 빼리라",
+   "en": "“Do not judge, or you too will be judged. For in the same way you judge others, you will be judged, and with the measure you use, it will be measured to you. “Why do you look at the speck of sawdust in your brother’s eye and pay no attention to the plank in your own eye? How can you say to your brother, ‘Let me take the speck out of your eye,’ when all the time there is a plank in your own eye? You hypocrite, first take the plank out of your own eye, and then you will see clearly to remove the speck from your brother’s eye.",
+   "koVerses": [
+    {
+     "c": 7,
+     "v": 1,
+     "t": "비판을 받지 아니하려거든 비판하지 말라"
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "너희가 비판하는 그 비판으로 너희가 비판을 받을 것이요 너희가 헤아리는 그 헤아림으로 너희가 헤아림을 받을 것이니라"
+    },
+    {
+     "c": 7,
+     "v": 3,
+     "t": "어찌하여 형제의 눈 속에 있는 티는 보고 네 눈 속에 있는 들보는 깨닫지 못하느냐"
+    },
+    {
+     "c": 7,
+     "v": 4,
+     "t": "보라 네 눈 속에 들보가 있는데 어찌하여 형제에게 말하기를 나로 네 눈 속에 있는 티를 빼게 하라 하겠느냐"
+    },
+    {
+     "c": 7,
+     "v": 5,
+     "t": "외식하는 자여 먼저 네 눈 속에서 들보를 빼어라 그 후에야 밝히 보고 형제의 눈 속에서 티를 빼리라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 7,
+     "v": 1,
+     "t": "“Do not judge, or you too will be judged."
+    },
+    {
+     "c": 7,
+     "v": 2,
+     "t": "For in the same way you judge others, you will be judged, and with the measure you use, it will be measured to you."
+    },
+    {
+     "c": 7,
+     "v": 3,
+     "t": "“Why do you look at the speck of sawdust in your brother’s eye and pay no attention to the plank in your own eye?"
+    },
+    {
+     "c": 7,
+     "v": 4,
+     "t": "How can you say to your brother, ‘Let me take the speck out of your eye,’ when all the time there is a plank in your own eye?"
+    },
+    {
+     "c": 7,
+     "v": 5,
+     "t": "You hypocrite, first take the plank out of your own eye, and then you will see clearly to remove the speck from your brother’s eye."
+    }
+   ],
+   "order": 5,
+   "source": "비판은 좋은 관계를 깬다(30) (2026-12-27)"
+  },
   {
    "id": "dan6-16-28",
    "title": "사자 굴에 들어갈지라도(13)",
@@ -150,7 +620,7 @@
      "t": "So Daniel prospered during the reign of Darius and the reign of Cyrus the Persian."
     }
    ],
-   "order": 1,
+   "order": 6,
    "source": "사자 굴에 들어갈지라도(13) (2026-12-26)"
   },
   {
@@ -238,7 +708,7 @@
      "t": "“Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.”"
     }
    ],
-   "order": 2,
+   "order": 7,
    "source": "복음 (2026-12-25)"
   },
   {
@@ -416,7 +886,7 @@
      "t": "“Then they will go away to eternal punishment, but the righteous to eternal life.”"
     }
    ],
-   "order": 3,
+   "order": 8,
    "source": "양과 염소(3) (2026-12-24)"
   },
   {
@@ -514,7 +984,7 @@
      "t": "But he did not consummate their marriage until she gave birth to a son. And he gave him the name Jesus."
     }
    ],
-   "order": 4,
+   "order": 9,
    "source": "그 이름 예수 (2026-12-23)"
   },
   {
@@ -552,7 +1022,7 @@
      "t": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own."
     }
    ],
-   "order": 5,
+   "order": 10,
    "source": "지금이 중요하다(29) (2026-12-20)"
   },
   {
@@ -590,7 +1060,7 @@
      "t": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God."
     }
    ],
-   "order": 6,
+   "order": 11,
    "source": "낙심되고 불안할 때 (2026-12-18)"
   },
   {
@@ -778,7 +1248,7 @@
      "t": "And throw that worthless servant outside, into the darkness, where there will be weeping and gnashing of teeth.’"
     }
    ],
-   "order": 7,
+   "order": 12,
    "source": "충성된 종, 무익한 종(2) (2026-12-17)"
   },
   {
@@ -866,7 +1336,7 @@
      "t": "The time that Jehu reigned over Israel in Samaria was twenty-eight years."
     }
    ],
-   "order": 8,
+   "order": 13,
    "source": "잘한 것 같은데 망한 사람 (2026-12-16)"
   },
   {
@@ -924,7 +1394,7 @@
      "t": "But seek first his kingdom and his righteousness, and all these things will be given to you as well."
     }
    ],
-   "order": 9,
+   "order": 14,
    "source": "너희는 먼저 (2026-12-13)"
   },
   {
@@ -1092,7 +1562,7 @@
      "t": "Then the men went as a group to King Darius and said to him, “Remember, Your Majesty, that according to the law of the Medes and Persians no decree or edict that the king issues can be changed.”"
     }
    ],
-   "order": 10,
+   "order": 15,
    "source": "위기앞에서 대처능력 (2026-12-12)"
   },
   {
@@ -1120,7 +1590,7 @@
      "t": "In those days Israel had no king; everyone did as they saw fit."
     }
    ],
-   "order": 11,
+   "order": 16,
    "source": "자기 맘대로 사는 인생들 (2026-12-11)"
   },
   {
@@ -1268,7 +1738,7 @@
      "t": "“Therefore keep watch, because you do not know the day or the hour."
     }
    ],
-   "order": 12,
+   "order": 17,
    "source": "깨어있으라 (2026-12-10)"
   },
   {
@@ -1386,7 +1856,7 @@
      "t": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.’” Then he opened the door and ran."
     }
    ],
-   "order": 13,
+   "order": 18,
    "source": "죄인들의 운명 (2026-12-09)"
   },
   {
@@ -1484,7 +1954,7 @@
      "t": "For the pagans run after all these things, and your heavenly Father knows that you need them."
     }
    ],
-   "order": 14,
+   "order": 19,
    "source": "염려하지 마라 (2026-12-06)"
   },
   {
@@ -1652,7 +2122,7 @@
      "t": "and Darius the Mede took over the kingdom, at the age of sixty-two."
     }
    ],
-   "order": 15,
+   "order": 20,
    "source": "신비한 글자 (2026-12-05)"
   },
   {
@@ -1710,7 +2180,7 @@
      "t": "Everyone who saw it was saying to one another, “Such a thing has never been seen or done, not since the day the Israelites came up out of Egypt. Just imagine! We must do something! So speak up!”"
     }
    ],
-   "order": 16,
+   "order": 21,
    "source": "영향력 없는 공동체 (2026-12-04)"
   },
   {
@@ -1838,7 +2308,7 @@
      "t": "Then the devil left him, and angels came and attended him."
     }
    ],
-   "order": 17,
+   "order": 22,
    "source": "대가를 지불하라 (2026-12-03) · 낮아짐이 이긴다 (2026-11-26) · 시험을 이겨라 (2026-11-19)"
   },
   {
@@ -1946,7 +2416,7 @@
      "t": "But the next day he took a thick cloth, soaked it in water and spread it over the king’s face, so that he died. Then Hazael succeeded him as king."
     }
    ],
-   "order": 18,
+   "order": 23,
    "source": "세상 방법으로도 일하시다 (2026-12-02)"
   },
   {
@@ -2004,7 +2474,7 @@
      "t": "“No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and money."
     }
    ],
-   "order": 19,
+   "order": 24,
    "source": "하나에 집중하라 (2026-11-29)"
   },
   {
@@ -2212,7 +2682,7 @@
      "t": "Now I, Nebuchadnezzar, praise and exalt and glorify the King of heaven, because everything he does is right and all his ways are just. And those who walk in pride he is able to humble."
     }
    ],
-   "order": 20,
+   "order": 25,
    "source": "이기시는 하나님 (2026-11-28)"
   },
   {
@@ -2330,7 +2800,7 @@
      "t": "When you get there, you will find an unsuspecting people and a spacious land that God has put into your hands, a land that lacks nothing whatever.”"
     }
    ],
-   "order": 21,
+   "order": 26,
    "source": "단지파가 망한 이유 (2026-11-27)"
   },
   {
@@ -2468,7 +2938,7 @@
      "t": "The officer on whose arm the king was leaning said to the man of God, “Look, even if the Lord should open the floodgates of the heavens, could this happen?” “You will see it with your own eyes,” answered Elisha, “but you will not eat any of it!”"
     }
    ],
-   "order": 22,
+   "order": 27,
    "source": "비극의 역사 (2026-11-25)"
   },
   {
@@ -2516,7 +2986,7 @@
      "t": "For where your treasure is, there your heart will be also."
     }
    ],
-   "order": 23,
+   "order": 28,
    "source": "이익이 되는 쪽을 선택하라 (2026-11-22)"
   },
   {
@@ -2714,7 +3184,7 @@
      "t": "“This is the dream that I, King Nebuchadnezzar, had. Now, Belteshazzar, tell me what it means, for none of the wise men in my kingdom can interpret it for me. But you can, because the spirit of the holy gods is in you.”"
     }
    ],
-   "order": 24,
+   "order": 29,
    "source": "느부갓네살의 두번 째 꿈 (2026-11-21)"
   },
   {
@@ -2862,7 +3332,7 @@
      "t": "And Micah said, “Now I know that the Lord will be good to me, since this Levite has become my priest.”"
     }
    ],
-   "order": 25,
+   "order": 30,
    "source": "당신은 종교인인가? (2026-11-20)"
   },
   {
@@ -2960,7 +3430,7 @@
      "t": "Naaman’s leprosy will cling to you and to your descendants forever.” Then Gehazi went from Elisha’s presence and his skin was leprous—it had become as white as snow."
     }
    ],
-   "order": 26,
+   "order": 31,
    "source": "게하시의 태도 (2026-11-18)"
   },
   {
@@ -3008,7 +3478,7 @@
      "t": "so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen; and your Father, who sees what is done in secret, will reward you."
     }
    ],
-   "order": 27,
+   "order": 32,
    "source": "금식할때 (2026-11-15)"
   },
   {
@@ -3146,7 +3616,7 @@
      "t": "Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon."
     }
    ],
-   "order": 28,
+   "order": 33,
    "source": "맹렬히 타는 풀무불 (2026-11-14)"
   },
   {
@@ -3474,7 +3944,7 @@
      "t": "Then his brothers and his father’s whole family went down to get him. They brought him back and buried him between Zorah and Eshtaol in the tomb of Manoah his father. He had led Israel twenty years."
     }
    ],
-   "order": 29,
+   "order": 34,
    "source": "결국 이렇게 될줄 알았다 (2026-11-13)"
   },
   {
@@ -3502,7 +3972,7 @@
      "t": "And pray in the Spirit on all occasions with all kinds of prayers and requests. With this in mind, be alert and always keep on praying for all the Lord’s people."
     }
    ],
-   "order": 30,
+   "order": 35,
    "source": "구하라 (2026-11-12)"
   },
   {
@@ -3710,7 +4180,7 @@
      "t": "“Go in peace,” Elisha said. After Naaman had traveled some distance,"
     }
    ],
-   "order": 31,
+   "order": 36,
    "source": "나아만 이야기 (2026-11-11)"
   },
   {
@@ -3748,7 +4218,7 @@
      "t": "But if you do not forgive others their sins, your Father will not forgive your sins."
     }
    ],
-   "order": 32,
+   "order": 37,
    "source": "용서 (2026-11-08)"
   },
   {
@@ -3986,7 +4456,7 @@
      "t": "Samson led Israel for twenty years in the days of the Philistines."
     }
    ],
-   "order": 33,
+   "order": 38,
    "source": "사명을 잃으면 목적이 흐려진다 (2026-11-06)"
   },
   {
@@ -4014,7 +4484,7 @@
      "t": "Take the helmet of salvation and the sword of the Spirit, which is the word of God."
     }
    ],
-   "order": 34,
+   "order": 39,
    "source": "도움을 받자 (2026-11-05)"
   },
   {
@@ -4102,7 +4572,7 @@
      "t": "She went and told the man of God, and he said, “Go, sell the oil and pay your debts. You and your sons can live on what is left.”"
     }
    ],
-   "order": 35,
+   "order": 40,
    "source": "상식과 기적 (2026-11-04)"
   },
   {
@@ -4170,7 +4640,7 @@
      "t": "And lead us not into temptation, but deliver us from the evil one.’"
     }
    ],
-   "order": 36,
+   "order": 41,
    "source": "주기도문(3) (2026-11-01) · 주기도문 iii (2026-10-18) · 주기도문II (2026-10-11)"
   }
  ]
