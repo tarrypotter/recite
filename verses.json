@@ -1,9 +1,9 @@
 {
  "format": "recite-verses",
  "version": 2,
- "updated": "2026-12-29",
+ "updated": "2027-01-02",
  "source": "tarrypotter/qt-multinote captions/index.json + tarrypotter/QT captions/index.json",
- "note": "세종월드교회 설교 본문 — 2026-10-11~2027-01-02 설교 45편(같은 본문은 최신 설교로 묶어 41개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
+ "note": "세종월드교회 설교 본문 — 2026-10-11~2027-01-02 설교 46편(같은 본문은 최신 설교로 묶어 42개). 본문: 개역개정(대한성서공회) / NIV. 새 설교가 올라오면 index.json의 passage를 그대로 items에 더하면 앱에 반영됩니다.",
  "items": [
   {
    "id": "dan7-1-14",
@@ -160,8 +160,76 @@
      "t": "He was given authority, glory and sovereign power; all nations and peoples of every language worshiped him. His dominion is an everlasting dominion that will not pass away, and his kingdom is one that will never be destroyed."
     }
    ],
-   "order": 1,
+   "order": 2,
    "source": "다니엘이 본 환상(14) (2027-01-02)"
+  },
+  {
+   "id": "2co4-7-11",
+   "title": "26년도를 되돌아보며",
+   "date": "2027-01-02",
+   "speaker": "임헌규 담임목사",
+   "worship": "2027-01-02 대학처예배",
+   "ref": "고린도후서 4:7-11",
+   "koVersion": "개역개정",
+   "enVersion": "NIV",
+   "ko": "우리가 이 보배를 질그릇에 가졌으니 이는 심히 큰 능력은 하나님께 있고 우리에게 있지 아니함을 알게 하려 함이라 우리가 사방으로 욱여쌈을 당하여도 싸이지 아니하며 답답한 일을 당하여도 낙심하지 아니하며 박해를 받아도 버린 바 되지 아니하며 거꾸러뜨림을 당하여도 망하지 아니하고 우리가 항상 예수의 죽음을 몸에 짊어짐은 예수의 생명이 또한 우리 몸에 나타나게 하려 함이라 우리 살아 있는 자가 항상 예수를 위하여 죽음에 넘겨짐은 예수의 생명이 또한 우리 죽을 육체에 나타나게 하려 함이라",
+   "en": "But we have this treasure in jars of clay to show that this all-surpassing power is from God and not from us. We are hard pressed on every side, but not crushed; perplexed, but not in despair; persecuted, but not abandoned; struck down, but not destroyed. We always carry around in our body the death of Jesus, so that the life of Jesus may also be revealed in our body. For we who are alive are always being given over to death for Jesus’ sake, so that his life may also be revealed in our mortal body.",
+   "koVerses": [
+    {
+     "c": 4,
+     "v": 7,
+     "t": "우리가 이 보배를 질그릇에 가졌으니 이는 심히 큰 능력은 하나님께 있고 우리에게 있지 아니함을 알게 하려 함이라"
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "우리가 사방으로 욱여쌈을 당하여도 싸이지 아니하며 답답한 일을 당하여도 낙심하지 아니하며"
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "박해를 받아도 버린 바 되지 아니하며 거꾸러뜨림을 당하여도 망하지 아니하고"
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "우리가 항상 예수의 죽음을 몸에 짊어짐은 예수의 생명이 또한 우리 몸에 나타나게 하려 함이라"
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "우리 살아 있는 자가 항상 예수를 위하여 죽음에 넘겨짐은 예수의 생명이 또한 우리 죽을 육체에 나타나게 하려 함이라"
+    }
+   ],
+   "enVerses": [
+    {
+     "c": 4,
+     "v": 7,
+     "t": "But we have this treasure in jars of clay to show that this all-surpassing power is from God and not from us."
+    },
+    {
+     "c": 4,
+     "v": 8,
+     "t": "We are hard pressed on every side, but not crushed; perplexed, but not in despair;"
+    },
+    {
+     "c": 4,
+     "v": 9,
+     "t": "persecuted, but not abandoned; struck down, but not destroyed."
+    },
+    {
+     "c": 4,
+     "v": 10,
+     "t": "We always carry around in our body the death of Jesus, so that the life of Jesus may also be revealed in our body."
+    },
+    {
+     "c": 4,
+     "v": 11,
+     "t": "For we who are alive are always being given over to death for Jesus’ sake, so that his life may also be revealed in our mortal body."
+    }
+   ],
+   "order": 1,
+   "source": "26년도를 되돌아보며 (2027-01-02)"
   },
   {
    "id": "rom3-28",
@@ -188,7 +256,7 @@
      "t": "For we maintain that a person is justified by faith apart from the works of the law."
     }
    ],
-   "order": 2,
+   "order": 3,
    "source": "신앙의 기초는 믿음이다(2) (2027-01-01)"
   },
   {
@@ -216,7 +284,7 @@
      "t": "However, I consider my life worth nothing to me; my only aim is to finish the race and complete the task the Lord Jesus has given me—the task of testifying to the good news of God’s grace."
     }
    ],
-   "order": 3,
+   "order": 4,
    "source": "사명으로 일하자 (2026-12-31)"
   },
   {
@@ -404,7 +472,7 @@
      "t": "He did evil in the eyes of the Lord and did not turn away from any of the sins of Jeroboam son of Nebat, which he had caused Israel to commit."
     }
    ],
-   "order": 4,
+   "order": 5,
    "source": "이어지는 왕들의 죄 i (53) (2026-12-30)"
   },
   {
@@ -472,7 +540,7 @@
      "t": "You hypocrite, first take the plank out of your own eye, and then you will see clearly to remove the speck from your brother’s eye."
     }
    ],
-   "order": 5,
+   "order": 6,
    "source": "비판은 좋은 관계를 깬다(30) (2026-12-27)"
   },
   {
@@ -620,7 +688,7 @@
      "t": "So Daniel prospered during the reign of Darius and the reign of Cyrus the Persian."
     }
    ],
-   "order": 6,
+   "order": 7,
    "source": "사자 굴에 들어갈지라도(13) (2026-12-26)"
   },
   {
@@ -708,7 +776,7 @@
      "t": "“Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.”"
     }
    ],
-   "order": 7,
+   "order": 8,
    "source": "복음 (2026-12-25)"
   },
   {
@@ -886,7 +954,7 @@
      "t": "“Then they will go away to eternal punishment, but the righteous to eternal life.”"
     }
    ],
-   "order": 8,
+   "order": 9,
    "source": "양과 염소(3) (2026-12-24)"
   },
   {
@@ -984,7 +1052,7 @@
      "t": "But he did not consummate their marriage until she gave birth to a son. And he gave him the name Jesus."
     }
    ],
-   "order": 9,
+   "order": 10,
    "source": "그 이름 예수 (2026-12-23)"
   },
   {
@@ -1022,7 +1090,7 @@
      "t": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own."
     }
    ],
-   "order": 10,
+   "order": 11,
    "source": "지금이 중요하다(29) (2026-12-20)"
   },
   {
@@ -1060,7 +1128,7 @@
      "t": "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God."
     }
    ],
-   "order": 11,
+   "order": 12,
    "source": "낙심되고 불안할 때 (2026-12-18)"
   },
   {
@@ -1248,7 +1316,7 @@
      "t": "And throw that worthless servant outside, into the darkness, where there will be weeping and gnashing of teeth.’"
     }
    ],
-   "order": 12,
+   "order": 13,
    "source": "충성된 종, 무익한 종(2) (2026-12-17)"
   },
   {
@@ -1336,7 +1404,7 @@
      "t": "The time that Jehu reigned over Israel in Samaria was twenty-eight years."
     }
    ],
-   "order": 13,
+   "order": 14,
    "source": "잘한 것 같은데 망한 사람 (2026-12-16)"
   },
   {
@@ -1394,7 +1462,7 @@
      "t": "But seek first his kingdom and his righteousness, and all these things will be given to you as well."
     }
    ],
-   "order": 14,
+   "order": 15,
    "source": "너희는 먼저 (2026-12-13)"
   },
   {
@@ -1562,7 +1630,7 @@
      "t": "Then the men went as a group to King Darius and said to him, “Remember, Your Majesty, that according to the law of the Medes and Persians no decree or edict that the king issues can be changed.”"
     }
    ],
-   "order": 15,
+   "order": 16,
    "source": "위기앞에서 대처능력 (2026-12-12)"
   },
   {
@@ -1590,7 +1658,7 @@
      "t": "In those days Israel had no king; everyone did as they saw fit."
     }
    ],
-   "order": 16,
+   "order": 17,
    "source": "자기 맘대로 사는 인생들 (2026-12-11)"
   },
   {
@@ -1738,7 +1806,7 @@
      "t": "“Therefore keep watch, because you do not know the day or the hour."
     }
    ],
-   "order": 17,
+   "order": 18,
    "source": "깨어있으라 (2026-12-10)"
   },
   {
@@ -1856,7 +1924,7 @@
      "t": "As for Jezebel, dogs will devour her on the plot of ground at Jezreel, and no one will bury her.’” Then he opened the door and ran."
     }
    ],
-   "order": 18,
+   "order": 19,
    "source": "죄인들의 운명 (2026-12-09)"
   },
   {
@@ -1954,7 +2022,7 @@
      "t": "For the pagans run after all these things, and your heavenly Father knows that you need them."
     }
    ],
-   "order": 19,
+   "order": 20,
    "source": "염려하지 마라 (2026-12-06)"
   },
   {
@@ -2122,7 +2190,7 @@
      "t": "and Darius the Mede took over the kingdom, at the age of sixty-two."
     }
    ],
-   "order": 20,
+   "order": 21,
    "source": "신비한 글자 (2026-12-05)"
   },
   {
@@ -2180,7 +2248,7 @@
      "t": "Everyone who saw it was saying to one another, “Such a thing has never been seen or done, not since the day the Israelites came up out of Egypt. Just imagine! We must do something! So speak up!”"
     }
    ],
-   "order": 21,
+   "order": 22,
    "source": "영향력 없는 공동체 (2026-12-04)"
   },
   {
@@ -2308,7 +2376,7 @@
      "t": "Then the devil left him, and angels came and attended him."
     }
    ],
-   "order": 22,
+   "order": 23,
    "source": "대가를 지불하라 (2026-12-03) · 낮아짐이 이긴다 (2026-11-26) · 시험을 이겨라 (2026-11-19)"
   },
   {
@@ -2416,7 +2484,7 @@
      "t": "But the next day he took a thick cloth, soaked it in water and spread it over the king’s face, so that he died. Then Hazael succeeded him as king."
     }
    ],
-   "order": 23,
+   "order": 24,
    "source": "세상 방법으로도 일하시다 (2026-12-02)"
   },
   {
@@ -2474,7 +2542,7 @@
      "t": "“No one can serve two masters. Either you will hate the one and love the other, or you will be devoted to the one and despise the other. You cannot serve both God and money."
     }
    ],
-   "order": 24,
+   "order": 25,
    "source": "하나에 집중하라 (2026-11-29)"
   },
   {
@@ -2682,7 +2750,7 @@
      "t": "Now I, Nebuchadnezzar, praise and exalt and glorify the King of heaven, because everything he does is right and all his ways are just. And those who walk in pride he is able to humble."
     }
    ],
-   "order": 25,
+   "order": 26,
    "source": "이기시는 하나님 (2026-11-28)"
   },
   {
@@ -2800,7 +2868,7 @@
      "t": "When you get there, you will find an unsuspecting people and a spacious land that God has put into your hands, a land that lacks nothing whatever.”"
     }
    ],
-   "order": 26,
+   "order": 27,
    "source": "단지파가 망한 이유 (2026-11-27)"
   },
   {
@@ -2938,7 +3006,7 @@
      "t": "The officer on whose arm the king was leaning said to the man of God, “Look, even if the Lord should open the floodgates of the heavens, could this happen?” “You will see it with your own eyes,” answered Elisha, “but you will not eat any of it!”"
     }
    ],
-   "order": 27,
+   "order": 28,
    "source": "비극의 역사 (2026-11-25)"
   },
   {
@@ -2986,7 +3054,7 @@
      "t": "For where your treasure is, there your heart will be also."
     }
    ],
-   "order": 28,
+   "order": 29,
    "source": "이익이 되는 쪽을 선택하라 (2026-11-22)"
   },
   {
@@ -3184,7 +3252,7 @@
      "t": "“This is the dream that I, King Nebuchadnezzar, had. Now, Belteshazzar, tell me what it means, for none of the wise men in my kingdom can interpret it for me. But you can, because the spirit of the holy gods is in you.”"
     }
    ],
-   "order": 29,
+   "order": 30,
    "source": "느부갓네살의 두번 째 꿈 (2026-11-21)"
   },
   {
@@ -3332,7 +3400,7 @@
      "t": "And Micah said, “Now I know that the Lord will be good to me, since this Levite has become my priest.”"
     }
    ],
-   "order": 30,
+   "order": 31,
    "source": "당신은 종교인인가? (2026-11-20)"
   },
   {
@@ -3430,7 +3498,7 @@
      "t": "Naaman’s leprosy will cling to you and to your descendants forever.” Then Gehazi went from Elisha’s presence and his skin was leprous—it had become as white as snow."
     }
    ],
-   "order": 31,
+   "order": 32,
    "source": "게하시의 태도 (2026-11-18)"
   },
   {
@@ -3478,7 +3546,7 @@
      "t": "so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen; and your Father, who sees what is done in secret, will reward you."
     }
    ],
-   "order": 32,
+   "order": 33,
    "source": "금식할때 (2026-11-15)"
   },
   {
@@ -3616,7 +3684,7 @@
      "t": "Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon."
     }
    ],
-   "order": 33,
+   "order": 34,
    "source": "맹렬히 타는 풀무불 (2026-11-14)"
   },
   {
@@ -3944,7 +4012,7 @@
      "t": "Then his brothers and his father’s whole family went down to get him. They brought him back and buried him between Zorah and Eshtaol in the tomb of Manoah his father. He had led Israel twenty years."
     }
    ],
-   "order": 34,
+   "order": 35,
    "source": "결국 이렇게 될줄 알았다 (2026-11-13)"
   },
   {
@@ -3972,7 +4040,7 @@
      "t": "And pray in the Spirit on all occasions with all kinds of prayers and requests. With this in mind, be alert and always keep on praying for all the Lord’s people."
     }
    ],
-   "order": 35,
+   "order": 36,
    "source": "구하라 (2026-11-12)"
   },
   {
@@ -4180,7 +4248,7 @@
      "t": "“Go in peace,” Elisha said. After Naaman had traveled some distance,"
     }
    ],
-   "order": 36,
+   "order": 37,
    "source": "나아만 이야기 (2026-11-11)"
   },
   {
@@ -4218,7 +4286,7 @@
      "t": "But if you do not forgive others their sins, your Father will not forgive your sins."
     }
    ],
-   "order": 37,
+   "order": 38,
    "source": "용서 (2026-11-08)"
   },
   {
@@ -4456,7 +4524,7 @@
      "t": "Samson led Israel for twenty years in the days of the Philistines."
     }
    ],
-   "order": 38,
+   "order": 39,
    "source": "사명을 잃으면 목적이 흐려진다 (2026-11-06)"
   },
   {
@@ -4484,7 +4552,7 @@
      "t": "Take the helmet of salvation and the sword of the Spirit, which is the word of God."
     }
    ],
-   "order": 39,
+   "order": 40,
    "source": "도움을 받자 (2026-11-05)"
   },
   {
@@ -4572,7 +4640,7 @@
      "t": "She went and told the man of God, and he said, “Go, sell the oil and pay your debts. You and your sons can live on what is left.”"
     }
    ],
-   "order": 40,
+   "order": 41,
    "source": "상식과 기적 (2026-11-04)"
   },
   {
@@ -4640,7 +4708,7 @@
      "t": "And lead us not into temptation, but deliver us from the evil one.’"
     }
    ],
-   "order": 41,
+   "order": 42,
    "source": "주기도문(3) (2026-11-01) · 주기도문 iii (2026-10-18) · 주기도문II (2026-10-11)"
   }
  ]
